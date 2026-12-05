@@ -69,10 +69,12 @@ Thư mục bổ sung (27/11/2026): `qa_link_qa5m` (nối thêm 180 run Mantis ch
 | `qa_tables_v2_v3/build_qa_v2.py` | `7e5538e053c1c90ef3c6a334a6fd6c1a1de2b1e9c0b002d958236da11951611a` | `7e5538e053c1c90ef3c6a334a6fd6c1a1de2b1e9c0b002d958236da11951611a` |
 | `qa_tables_v2_v3/build_qa_v3.py` | `8066d6a46a60a7aff86554c05659f1dedb0dd9e81064e3afe9723a4f64d594b0` | `8066d6a46a60a7aff86554c05659f1dedb0dd9e81064e3afe9723a4f64d594b0` |
 | `qa_tables_v2_v3/build_qa23_decision_support.py` | `96b66b905b9084323f17c01e4703f3f906cb5166ae5ca8f33307667c3e8ee08f` | `96b66b905b9084323f17c01e4703f3f906cb5166ae5ca8f33307667c3e8ee08f` |
-| `qa13_checkpoints/s1_pick_sources.py` | `acb5535690044712703dc123e437241b6b4e3728a968006e3756047dd4af57b4` | `acb5535690044712703dc123e437241b6b4e3728a968006e3756047dd4af57b4` |
-| `qa13_checkpoints/s2_scan_tars.py` | `371e6b228d0e1e1f5c686256177117e9918e3262e6e239ed0408697cc326a501` | `371e6b228d0e1e1f5c686256177117e9918e3262e6e239ed0408697cc326a501` |
-| `qa13_checkpoints/s2b_rescan_errors.py` | `b0f4a699c1fb5ce55d8b6357d2b52746a14cec1c40f05c834bc05ffe117ae44e` | `b0f4a699c1fb5ce55d8b6357d2b52746a14cec1c40f05c834bc05ffe117ae44e` |
-| `qa13_checkpoints/s3_build_coverage.py` | `8d697ac8274c4761105e3e9b942475bf94507f9af7dee6f91581e800ef94190d` | `8d697ac8274c4761105e3e9b942475bf94507f9af7dee6f91581e800ef94190d` |
-| `qa13_checkpoints/tarlist.py` | `9c77f331caf0422a56bb7cfa3533c7b5d2bddfaddd2617ffddc38bd7bb57d1f6` | `9c77f331caf0422a56bb7cfa3533c7b5d2bddfaddd2617ffddc38bd7bb57d1f6` |
+| `qa13_checkpoints/s1_pick_sources.py` | `acb5535690044712703dc123e437241b6b4e3728a968006e3756047dd4af57b4` | `689a6054e897a53d97ef2e53d1c876d0e714bbd99c4da51667964269fea88502` |
+| `qa13_checkpoints/s2_scan_tars.py` | `371e6b228d0e1e1f5c686256177117e9918e3262e6e239ed0408697cc326a501` | `264b23bdcea9b4d4575dd861ea3dccc480e6eaf7bf8e79a343a7198cff3afb5f` |
+| `qa13_checkpoints/s2b_rescan_errors.py` | `b0f4a699c1fb5ce55d8b6357d2b52746a14cec1c40f05c834bc05ffe117ae44e` | `248ebf1612668fcca19cc43ddd78c8a117a8781a37aa3c6fb6cbd4f2aefd2769` |
+| `qa13_checkpoints/s3_build_coverage.py` | `8d697ac8274c4761105e3e9b942475bf94507f9af7dee6f91581e800ef94190d` | `006ca86d34c6b98778a7c8b4151b06a658c23e3ce56f284b3b1b56bed1bb26f6` |
+| `qa13_checkpoints/tarlist.py` | `9c77f331caf0422a56bb7cfa3533c7b5d2bddfaddd2617ffddc38bd7bb57d1f6` | `a57f7ea225f8f22f0f62cb0600b091c2dd36d341811e636df10e68d91623118d` |
 | `qa_tables_v2_v3/build_qa_v4.py` | `f189f9cf3dd14d4dc4ea61ad21666ef91097ce741e0ce1c614eb4425960ee083` | `f189f9cf3dd14d4dc4ea61ad21666ef91097ce741e0ce1c614eb4425960ee083` |
 | `qa_tables_v2_v3/build_qa_v5.py` | `fc7348500d1be6052d6d2a77c7f4136483847bb7bd068e577fba9f43e8dc3885` | `fc7348500d1be6052d6d2a77c7f4136483847bb7bd068e577fba9f43e8dc3885` |
+
+Ghi chú (06/12/2026): với năm file của `qa13_checkpoints`, cột "bản đã chạy" là sha256 của bản xuống dòng CRLF đã chạy trên máy; cột "blob đã commit" là sha256 của blob LF (thư mục này đặt `text eol=lf`). Bản trước ghi nhầm hash CRLF ở cả hai cột.
