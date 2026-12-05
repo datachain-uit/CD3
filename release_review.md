@@ -50,3 +50,37 @@ The tracked tree contains the code that reads the source dataset and the registr
 - Commit 1: `metamodel/` (0.3.1) and `tempo_fix/` (registry revision 2026-11-26b) from the delivered package, 120 files; the blobs equal the sha256 list `handoff_2026-11-26_tree_sha256.txt` (checked file by file); `.gitattributes` (`-text` for the two folders) keeps the bytes as delivered.
 - Commit 2: `run_negative_control_r2.py`, `phaseC_frozen_configurations_r2.json`, `handoff_2026-11-26_tree_sha256.txt`, `checks/` (post hoc script and the reference tables of the writing side), `requirements-meta.txt`, `meta_analysis/README.md` (reproduction), `tools/mq08_dtype_finding/` (scripts of the 24/11/2026 dtype investigation) and `tools/m15_3seed/verify_m18_vs_facts_seed44.py` (per-cell check of the M-18 package).
 - Not committed: the release tables and the results of the ten runs of phase C (see the release asset plan, `RELEASE_ASSETS_PLAN.md` at the repository root).
+
+## 7. Update of 06/12/2026: review of every pushed commit (request of 05/12, A2)
+
+Added lines of each commit, scanned for: absolute drive paths, home directories, the local user name, e-mail addresses, tokens and keys, private-key file paths, assigned salt values. The same patterns run on the tree before the clean-up of section 8 find 41 files with drive paths and 10 files with the home directory and user name, so the zero counts are not an artefact of the patterns (the key-file pattern did not match the older `ssh -i` lines; those files are listed in section 8).
+
+| Commit | Branch | Added lines | Matches |
+|---|---|---|---|
+| `45294d5` | main | 314 | 0 |
+| `9fc1fe5` | main | 13 | 0 |
+| `b46ec9f` | release-prep | 27,831 | 0 |
+| `f56bb82` | release-prep | 1,526 | 0 |
+| `3174942` | release-prep | 52 | 0 |
+| `48890d6` | release-prep | 23 | 0 |
+| `67bccb2` | release-prep | 3,491 | 0 |
+| `e21dfd0` | release-prep | 594 | 0 |
+| `3165352` | release-prep | 1,253 | 0 |
+| `f64cdd4` | release-prep | 421 | 0 |
+| `ac520ed` | release-prep | 38 | 0 |
+| `966283f` | release-prep | 7 | 0 |
+| `d77ebba` | release-prep | 6,496 | 0 |
+| `20b15a8` | release-prep | 2 | 0 |
+| `554600b` | release-prep | 3 | 0 |
+
+## 8. Update of 06/12/2026: clean-up of the public tree (E4) and venue neutrality (R1)
+
+New commits only; nothing is rewritten, `main` is unchanged, the branch is not merged and not tagged. Files removed from this branch remain in the history and on `main`.
+
+- Removed from the tree (commit `20b15a8`, 232 files): `docs/` (21 files); the shell, PowerShell and tmux configuration files of `tools/` and `tools/ops_20261109/` used for backup, storage organisation, relay and launch; and the Python scripts for clean-up, deployment, transfer, queueing and watching. All ten files named in section 1 are among the removed files, so no path had to be replaced in them.
+- Kept on purpose: `tools/delivery_20261126/`, `tools/m15_3seed/`, `tools/mq08_dtype_finding/`, `tools/seed43_44_pipeline/`, `tools/subgroups_phaseB/` (reproduction and traceability), the `tools/vastai_*.sh` run entry points, and the runner `.py` files of `tools/ops_20261109/`. Some kept files mention names of removed scripts in comments or strings.
+- Host addresses: `tools/seed43_44_pipeline/phaseB_orch.py` held the public addresses of rented machines; they are replaced by a placeholder (the file on `main` and in the history still holds them).
+- `ssh` use: `cq_workers44.py`, `lo_workers44.py` and `tempo_paths.py` of `tools/seed43_44_pipeline/` run `ssh` between rented hosts; they name no key file of a person.
+- Absolute drive paths: 41 files before, **14 files after** (14 lines), all under `tools/`: `audit_cq_label_view_consistency_20261031.py`, `audit_cq_primary_risk_set_v1.py`, `audit_lo_offering_bootstrap_grid_20261106.py`, `audit_lo_offering_bootstrap_pilot_20261106.py`, `audit_r21_s2_ledger_inventory_20261031.py`, `build_cq_patchtst_v0_current_r21_report.py`, `export_lo_s2_sampling_20261106.py`, `export_lo_split_evidence_20261106.py`, `generate_split_v22_overall_closure_report.py`, `inspect_c_storage_20261031.py`, `seed43_44_pipeline/m43_build_m18.py`, `m44_build_m18.py`, `m44_build_m18_repair.py`, `stage_r21_evidence_20261031.py`. No remaining file holds a home directory or the local user name.
+- `tempo_fix/` replaced by the hand-over of 05/12 (commit `d77ebba`): 125 files, blobs equal to the delivered sha256 list; 48 tests pass.
+- `tests/` (without `test_dedup_zstd_store.py`, whose library is not installed on the machine used) gives the same result before and after the clean-up: 92 passed, 3 failed, 16 errors, 1 skipped.
