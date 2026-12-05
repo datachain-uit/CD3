@@ -84,3 +84,9 @@ New commits only; nothing is rewritten, `main` is unchanged, the branch is not m
 - Absolute drive paths: 41 files before, **14 files after** (14 lines), all under `tools/`: `audit_cq_label_view_consistency_20261031.py`, `audit_cq_primary_risk_set_v1.py`, `audit_lo_offering_bootstrap_grid_20261106.py`, `audit_lo_offering_bootstrap_pilot_20261106.py`, `audit_r21_s2_ledger_inventory_20261031.py`, `build_cq_patchtst_v0_current_r21_report.py`, `export_lo_s2_sampling_20261106.py`, `export_lo_split_evidence_20261106.py`, `generate_split_v22_overall_closure_report.py`, `inspect_c_storage_20261031.py`, `seed43_44_pipeline/m43_build_m18.py`, `m44_build_m18.py`, `m44_build_m18_repair.py`, `stage_r21_evidence_20261031.py`. No remaining file holds a home directory or the local user name.
 - `tempo_fix/` replaced by the hand-over of 05/12 (commit `d77ebba`): 125 files, blobs equal to the delivered sha256 list; 48 tests pass.
 - `tests/` (without `test_dedup_zstd_store.py`, whose library is not installed on the machine used) gives the same result before and after the clean-up: 92 passed, 3 failed, 16 errors, 1 skipped.
+
+## 9. Update of 06/12/2026 (later the same day): the same clean-up applied to `main`
+
+At the request of the code team, the two clean-up commits of section 8 were applied to `main` as new commits (`97ab16e`, `8f47518`; the same 232 files removed, the same placeholder in `phaseB_orch.py`). Sections 7 and 8 say that `main` is unchanged: that was true when they were written. `main` was not merged with `release-prep`, was not tagged and its history is not rewritten, so the removed files and host addresses remain readable in older commits.
+
+On the tree of `main` after the commits: absolute drive paths 14 files (41 before), home directories 0, local user name 0, host addresses 0, venue scan 0 lines.
