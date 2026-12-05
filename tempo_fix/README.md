@@ -204,6 +204,48 @@ kèm thống kê RevIN sau patch 12/10 vì mã hóa đệm phải cho embedding 
 - `OPEN_AUTHOR_QUESTIONS_2026_11_13['Q-14']`: `executed_by_author`, `status` CLOSED 2026-11-13.
 - Patch script: `Progress/Ver 3/2026-11-13_M15_seed43_receipts/_build/patch_registry_r28b_check42.py`. Tests: 32 passed (`test_registries_round28b_check42`). Export `examples/registries_v1.6/` regenerated: only `post_materialize_checks.*`, `open_author_questions_2026_11_13.*` and `registry_manifest.json` changed.
 
+## Revision 2026-12-05b (round 39)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-12-05b'`; no locked parameter changes.
+- Answers of the author of 2026-12-05 to the consolidated list D1 to D14 (`AUTHOR_RATIFICATIONS_2026_12_05B`): decisions 69, 70 and 71 decided with option (a) (`decided_2026-12-05b`); decision 72 decided with option (a) and the answers D4 to D10; the three corrected manuscript passages approved (`followup_2026-12-05b` on decision 67, with the code read of the CQ builder).
+- New decision 73, instruction of the author: venue neutrality. The repository and the packages handed to the code team name no publication venue. This revision replaces 28 occurrences of venue-specific wording in `registries.py`, `README.md` and one test by neutral wording; the venue facts recorded on 2026-12-05 are kept by the writing side, outside this package. No decision, locked parameter or figure changes. `test_package_names_no_publication_venue` guards the rule.
+- Check 50: `status_2026-12-05b` and `criteria_2026-12-05b` (second issue of the request of 2026-12-05: the nine items unchanged; E3, E4 and R1 added).
+- `OPEN_AUTHOR_QUESTIONS_2026_12_05B`; still open: Q-20, Q-22, Q-23, Q-24, Q-62. `GRID_POLICY['execution_status_2026-12-05b']`. 45 registries, 74 decision entries, 51 checks, 48 tests.
+
+## Revision 2026-12-05 (round 38)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-12-05'`; no locked parameter changes.
+- Re-check of 2026-11-30 (round 37): the figures of revisions 2026-11-26c, 2026-11-26d and 2026-11-28 were recomputed from the files of the code team and from the public repository and agree. Recorded as `recheck_2026-11-30` on decisions 62, 64, 65, 66 and on checks 48 and 49, and as `followup_2026-12-05` on decision 63. Two additions for the reader of the negative control: 11 of the 115 folds of the registered control are ties (all in E3; 52 of 115 passes with a strict inequality), and the mixed class of the five-permutation table holds 3 folds that are zero in all five permutations.
+- Answers of the author of 2026-12-05 (`AUTHOR_RATIFICATIONS_2026_12_05`): the author changed the target journal (name kept outside this package); decision 67 decided (`decided_2026-12-05`: the coverage families are kept as inputs observed up to the phase cutoff, the inputs are described as executed, no ablation, no re-run); decision 68 closed (`closed_2026-12-05`).
+- New decision 72 (Q-61): writing plan for the new target journal. `OPEN_AUTHOR_QUESTIONS_2026_12_05`; still open: Q-20, Q-22, Q-23, Q-24, Q-58, Q-59, Q-60, Q-61.
+- Check 50: `status_2026-12-05` and `criteria_2026-12-05` (the request of 2026-11-28 was never sent; check 50 accepts the deliveries of the request of 2026-12-05).
+- `CODE_REFERENCE['review_2026-11-30']`; `GRID_POLICY['execution_status_2026-12-05']`. 43 registries, 73 decision entries, 51 checks, 45 tests.
+- Source of every figure: `input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json`.
+- Correction of the same day (same revision string): `correction_2026-12-05` on decision 63. The layout text written on 2026-11-28 named `NO feature_layout.j...` as the layout shared by the six LO model families; that string is a cell of the MANTIS_V2 row of `lo_feature_layout_by_family.csv`, not a hash. As read on 2026-12-05: RNN, LSTM, GRU, BILSTM, PATCHTST share `feature_layout.json` sha256:847617755f0d… (72 dynamic bases), the same hash is recorded for 18 of 18 LO units (918 runs), and MANTIS_V2 receives the same arrays through its channel adapter. No figure and no decision changes. One test added (46 tests).
+
+## Revision 2026-11-28 (round 36: check 49 passed; QA table version 5; decisions 67 to 71 opened)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-11-28'`; no locked parameter changes; no author answer in this pass.
+- `CODE_REFERENCE`: commit `9fc1fe5` (origin/main, checked 2026-11-28); `previous_reference` `acd11c1`; `review_2026-11-28` (release-prep `ac520ed`, pull request 1 open and not merged, no tag, blob table 53/58, review scope).
+- `POST_MATERIALIZE_CHECKS`: **49** PASSED (a) to (f) (`acceptance_2026-11-28`); **46** `followup_2026-11-28` (QA table version 5: 18 PASS, 5 FAIL, 1 NOT_RUN; readings of the writing side); new **50** (request of 28/11), PENDING.
+- `PENDING_DECISIONS`: 63 `followup_2026-11-28` (provenance outcome, CQ extension, correction of the imputer-predictor statement); new **67** to **71** (Q-56 to Q-60), OPEN.
+- `OPEN_AUTHOR_QUESTIONS_2026_11_28` (exported); `GRID_POLICY['execution_status_2026-11-28']`.
+
+## Revision 2026-11-26d (round 35, fourth pass: the author answers Q-51 to Q-55, all (a); check 49 opened)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-11-26d'`; no locked parameter changes.
+- `PENDING_DECISIONS` 62 to 66: `ratified_2026-11-26d` (all (a)); options and status kept as written. Decision 64 gets `result_2026-11-26d`: the labelled sensitivity computed by the writing side (MacroF1: the four mixed-layout CQ recurrent families 0.8028 to 0.9791, the eight shared-layout families 0.8220 to 0.9928; M3 cal: 0.8418 to 1.0006 against 0.7569 to 1.0090; no mixed-layout family lies above the largest shared-layout value; the mean signed difference of seed 42 from the mean of seeds 43 and 44 is at most 0.00121 (MacroF1) and 0.00083 (M3 cal) in absolute value).
+- `AUTHOR_RATIFICATIONS_2026_11_26D`, `OPEN_AUTHOR_QUESTIONS_2026_11_26D` (exported); `GRID_POLICY['execution_status_2026-11-26d']`.
+- `POST_MATERIALIZE_CHECKS`: new **49** (deliveries of the request of 26/11, third pass, version 2: five-permutation table, provenance of the LO coverage families, errata of release r2, push, QA table version 2, seed-44 S2 set), PENDING.
+
+## Revision 2026-11-26c (round 35 = round 34, third pass: check 48 passed; QA outcomes of release r2; decisions 63 to 66 opened)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-11-26c'`; no locked parameter changes; no author decision in this pass.
+- `POST_MATERIALIZE_CHECKS`: **48** `status` PASSED (a) to (h), the pending text kept as `status_2026-11-26b`, new `acceptance_2026-11-26c` (dtype-preserved control 63/115, E1-B 6/19); **46** gets `followup_2026-11-26c` (QA outcomes of release r2: 12 PASS, 3 FAIL, 9 NOT_RUN).
+- `PENDING_DECISIONS`: new 63 (Q-52, QA23 label-proxy linkage), 64 (Q-53, mixed static layouts of the CQ recurrent families), 65 (Q-54, push of the local commits of the team), 66 (Q-55, QA18 and QA19 of release r2); all OPEN.
+- `CODE_REFERENCE['review_2026-11-26c']`: origin/main unchanged at acd11c1; the deliveries cite the local commit 45294d5; CRLF and LF hashes of the phase C controller.
+- `OPEN_AUTHOR_QUESTIONS_2026_11_26C` (exported); `GRID_POLICY['execution_status_2026-11-26c']`.
+
 ## Revision 2026-11-26b (round 34, second pass: decisions 59 (b), 60 (a), 61 (a); metamodel 0.3.1; check 48 opened; decision 62 opened)
 
 - `REGISTRY_REVISION = 'registries_rev_2026-11-26b'`; no locked parameter changes.

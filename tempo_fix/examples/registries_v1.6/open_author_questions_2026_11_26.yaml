@@ -23,12 +23,12 @@ answered_2026-11-26:
   Q-21: T17 and T18 stay in the main text (answer 6, plan section 4)
 for_the_author_2026-11-26:
 - 'Method v0.5 and Online Resource 1 (S1 to S4) are written and wait for approval;
-  measured length of the Method in the acmsmall layout: about fourteen pages with
-  four tables and two figures, above the estimate of the plan'
-- 'scope of TOIS: the reframed paper is arguable under the charter items on evaluation
-  methodology and on applications that expose weaknesses of techniques, but it stays
-  at the edge of information retrieval; a pre-submission inquiry to the Editor-in-Chief
-  is the way to know'
+  measured length of the Method in the journal layout: about fourteen pages with four
+  tables and two figures, above the estimate of the plan'
+- 'scope of the target journal: the reframed paper is arguable under the charter items
+  on evaluation methodology and on applications that expose weaknesses of techniques,
+  but it stays at the edge of the field of the journal; a pre-submission inquiry to
+  the Editor-in-Chief is the way to know'
 - 'open comments of Method v0.5: outcome table of QA01 to QA24 for release r2, interpreter
   version of the phase C environment, static layout of the CQ recurrent runs of seed
   42, Radius-SMOTE fallback rates for the three seeds'

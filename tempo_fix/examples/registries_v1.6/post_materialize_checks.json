@@ -353,6 +353,121 @@
   },
   {
     "id": 46,
+    "followup_2026-11-28": {
+      "what": "QA table of release r2, version 5 (qa_outcomes_release_r2_v5_20261128; 24 rows; code_commit ac520ed on release-prep); versions 2 to 4 superseded and kept on Drive",
+      "status_counts": {
+        "PASS": 18,
+        "FAIL": 5,
+        "NOT_RUN": 1
+      },
+      "by_status": {
+        "PASS": [
+          "QA01",
+          "QA02",
+          "QA03",
+          "QA04",
+          "QA06",
+          "QA07",
+          "QA08",
+          "QA09",
+          "QA10",
+          "QA11",
+          "QA12",
+          "QA13",
+          "QA15",
+          "QA16",
+          "QA17",
+          "QA20",
+          "QA22",
+          "QA24"
+        ],
+        "FAIL": [
+          "QA05",
+          "QA18",
+          "QA19",
+          "QA21",
+          "QA23"
+        ],
+        "NOT_RUN": [
+          "QA14"
+        ]
+      },
+      "writing_side_readings": {
+        "QA11": "accepted as PASS: future_imputed_cells of the S1 manifest is the registered n_cells_imputed_in_unavailable; 1,836/1,836 runs linked (1,656 by model_parent_pipeline, 180 Mantis runs through S2 and a mapping, 108/108 parent fields equal, 72 seed-44 runs through item B4 prime); 0 cells",
+        "QA12": "accepted as PASS: every enrollment_id_hash of the 14,688 VALIDATION/TEST prediction files belongs to a real enrollment of its window, split and phase, row counts equal the manifests and no file has a synthetic-sample column; this tests the registered condition directly, although no file carries a synthetic flag",
+        "QA13": "accepted as PASS at the file level: 1836/1836 runs with exactly one checkpoint file ({'model.pt': 1530, 'probe_head.pt': 306}), 1836 distinct full sha256, one S1 preprocessor hash per (task, window, pipeline) (102 combinations); the manifest fields checkpoint_sha256 and preprocessor_sha256 are absent (0/1,836); the files do not prove that the predictions were derived from them; for MANTIS_V2 the checkpoint is probe_head.pt with backbone_pin.json (proposal of the team)",
+        "QA14": "NOT_RUN kept (decision 69, Q-58)",
+        "QA21": "FAIL: condition 5 fails under the registered phase-variant rule (design report section 2.6: every _P1 to _P4 variant inherits the flag; LO contract suffix_policy apply_to_unsuffixed_and_all_phase_suffix_variants); conditions 1, 3 and 4 pass; condition 2 is accepted under its literal reading (registered embargo 0 days, train_cutoff = tau_w; the per-row reading fails by design on OVERLAP rows, which the design keeps as a slice instead of a purge)",
+        "QA23": "FAIL under the registered rule: CQ 8/12 slices, LO 0/12; decision 67 (Q-56)",
+        "QA05": "FAIL as delivered: eight F1 seed-42 units exceed 1e-6 on report-only metrics (largest multiclass_nll 4.6e-3); recorded since round 32, not recomputed",
+        "QA18_QA19": "FAIL in the table; overlay of the errata PASS on condition that the proposals are accepted (decision 70, Q-59)"
+      },
+      "author_may_overrule": [
+        "QA11",
+        "QA12",
+        "QA13",
+        "QA21 condition 2"
+      ],
+      "evidence": "input/results/GD5_meta_release_r2_qa_outcomes_v5_20261128/",
+      "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261128/checks/r36_facts.json"
+    },
+    "followup_2026-11-26c": {
+      "what": "QA outcomes of release r2 (request of 26/11, second pass, item B.2), delivered on 26/11 by the team: qa_outcomes_release_r2.csv with the 13 requested columns, 16 evidence files, two scripts; code_commit 45294d5 (local)",
+      "status_counts": {
+        "PASS": 12,
+        "NOT_RUN": 9,
+        "FAIL": 3
+      },
+      "by_status": {
+        "PASS": [
+          "QA01",
+          "QA02",
+          "QA03",
+          "QA04",
+          "QA06",
+          "QA08",
+          "QA09",
+          "QA10",
+          "QA15",
+          "QA16",
+          "QA20",
+          "QA24"
+        ],
+        "FAIL": [
+          "QA05",
+          "QA18",
+          "QA19"
+        ],
+        "NOT_RUN": [
+          "QA07",
+          "QA11",
+          "QA12",
+          "QA13",
+          "QA14",
+          "QA17",
+          "QA21",
+          "QA22",
+          "QA23"
+        ]
+      },
+      "QA18": "3940554 NULL cells without a reason key (wildcard-aware) in 162 columns; 244 non-reason columns hold a NULL (the progress report gives 244 as the column count of the failure)",
+      "QA19": "54 of 561 columns have role UNASSIGNED; the repository function (role not empty) returns True",
+      "report_only": {
+        "QA17": "PASS 96/96 (report §5; no file)",
+        "QA22": "PASS 6/6 (report §5; no file)",
+        "QA23": "FAIL 8/24 (report §3.4-3.5, §5; no file)",
+        "QA14": "NOT_RUN"
+      },
+      "running": [
+        "QA07",
+        "QA11",
+        "QA12",
+        "QA13",
+        "QA21"
+      ],
+      "reading": "per check with its status; a summary sentence states the FAIL and NOT_RUN counts; the release keeps its role as the input of phase C (decision 66 open)",
+      "evidence": "input/results/GD5_meta_release_r2_qa_outcomes_20261126/"
+    },
     "status_2026-11-26": "CLOSED 2026-11-26: the four questions left open on 24/11 are answered in the reply of the team (PHAN_HOI_REVIEW_PHA_C_2026-11-24.md, accepted/); the acceptance of 23/11 and 24/11 stands unchanged",
     "closure_2026-11-26": {
       "status": "CLOSED 2026-11-26: the four questions left open on 24/11 are answered in the reply of the team (PHAN_HOI_REVIEW_PHA_C_2026-11-24.md, accepted/); the acceptance of 23/11 and 24/11 stands unchanged",
@@ -1066,7 +1181,57 @@
   {
     "id": 48,
     "name": "control-only re-run of the negative control of the ten full-design runs with metamodel 0.3.1, by the code team in the environment of record (decision 59 (b), Q-48)",
-    "status": "PENDING 2026-11-26: hand-off metamodel_handoff_2026-11-26.zip and the request of 26/11 (second pass) are with the author for the code team; nothing was delivered yet",
+    "status": "PASSED 2026-11-26 (third pass), items (a) to (h)",
+    "status_2026-11-26b": "PENDING 2026-11-26: hand-off metamodel_handoff_2026-11-26.zip and the request of 26/11 (second pass) are with the author for the code team; nothing was delivered yet",
+    "acceptance_2026-11-26c": {
+      "delivery": "phaseC_negative_control_r2_20261126 (Drive work_in_progress; 100 files, sha256 equal to the list of the team); input/results/GD7_meta_negative_control_r2_20261126/",
+      "run": "2026-11-26 12:46-13:13 UTC on the machine of record of the team (Windows 11, Python 3.12.1, pandas 3.1.0, LightGBM 4.7.0, env_id 630fd3df27b9272a, one learner thread); commands all, tests, report; no --permutations",
+      "criteria": {
+        "a": "package tree: 133 files listed, 0 not equal; 55 passed, 50 warnings in 623.26s (0:10:23)",
+        "b": "10 exit codes 0; 115/115 folds OK; replays 0 and 0; digests equal; dtypes kept",
+        "c": "delivered passes 57/115, equal per configuration",
+        "d": "verify-bootstrap PASS 10/10, difference 0",
+        "e": "286 files unchanged; 286/286 equal to the accepted SHA256SUMS of phase C",
+        "f": "pip freeze IDENTICAL and byte-equal to the phase C delivery; env_id equal to the phase C run registry; Python 3.12.1 for phase C (same interpreter)",
+        "g": "four post hoc tables equal to the writing side (largest difference 1.1e-16)",
+        "h": "writing side: 115 folds, 1955 numeric cells, largest difference 0.0, no text or flag differs; also equal to the separate 115-fold table of 24/11 (flags 115/115)"
+      },
+      "results": {
+        "dtype_preserved_passes": "63/115 (22 flags change against the delivered 57/115)",
+        "by_protocol": {
+          "E1-A": "9/19",
+          "E1-B": "6/19",
+          "E2": "13/20",
+          "E3": "35/57"
+        },
+        "E1B_by_configuration": {
+          "full_main_cal_time": "0/2",
+          "full_sens_v1": "0/2",
+          "full_sens_energy": "0/2",
+          "full_sens_conservative": "1/2",
+          "full_obj_perf": "1/2",
+          "full_obj_macrof1": "2/2",
+          "var_all_only_main": "0/2",
+          "var_task_pooled_main": "0/1",
+          "var_all_rows_baselines_main": "1/2",
+          "var_drop_small_main": "1/2"
+        },
+        "main_configuration_E1B": {
+          "CQ": {
+            "model": "0.005500",
+            "dtype_preserved_control": "0.005137",
+            "pass": false
+          },
+          "LO": {
+            "model": "0.047145",
+            "dtype_preserved_control": "0.015093",
+            "pass": false
+          }
+        }
+      },
+      "after_acceptance": "the table of the team is the table of record of the negative control; 03_claims section D.11; the manuscript comments [PENDING check 48] are resolved at the next writing step with the label: computed after the runs with metamodel 0.3.1 in the environment of record; the delivered mm_negative_control tables stay as evidence of the defect",
+      "to_do_for_the_team": "copy the delivery to cross_task_meta/accepted/ unchanged (request of 26/11, third pass, item A1)"
+    },
     "criteria": {
       "a": "the tree of the hand-off equals its sha256 list (handoff_tree_check.txt) and the test suite of the package passes in the environment of the run (55 tests)",
       "b": "the ten commands exit 0; in every summary: verdict PASS, folds_ok = folds (12; 7 for var_task_pooled_main; 115 in all), config_sha256 equal to the frozen digest, replay_max_abs_diff and replay_model_max_abs_diff at most 1e-10, all_state_dtypes_kept true, delivered_control_permutation LEGACY_MIXED_BLOCK_UP_TO_0_3_0, metamodel_version 0.3.1",
@@ -1078,6 +1243,216 @@
       "h": "writing side: the delivered table equals the table of its own container run fold by fold (tolerance 1e-10), or every difference is explained before acceptance"
     },
     "after_acceptance": "the values of the dtype-preserved control of the 115 folds enter 03_claims and the manuscript from the output of the team; the delivered mm_negative_control tables stay in the record as evidence of the defect and are not quoted as a measurement",
-    "not_part_of_the_check": "the labelled exploratory table of several permutations (decision 62, Q-51): run only after the author confirms"
+    "not_part_of_the_check": "the labelled exploratory table of several permutations (decision 62, Q-51): run only after the author confirms",
+    "recheck_2026-11-30": {
+      "figures": "figures reproduced on 2026-11-30 from the files of the code team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json)",
+      "folds": 115,
+      "delivered_passes": 57,
+      "registered_passes": 63,
+      "flags_changed": 22,
+      "by_protocol": {
+        "E1-A": [
+          9,
+          19
+        ],
+        "E1-B": [
+          6,
+          19
+        ],
+        "E2": [
+          13,
+          20
+        ],
+        "E3": [
+          35,
+          57
+        ]
+      },
+      "ties": {
+        "folds": 11,
+        "by_protocol": {
+          "E3": 11
+        },
+        "strict_passes": 52,
+        "strict_E3": [
+          24,
+          57
+        ],
+        "reading": "a control regret equal to the model regret counts as a pass under the registered rule (>=); it shows that permuting the state block did not change the regret of the recommendation in that fold; the registered count stays 63 of 115 and 35 of 57 in E3, and every sentence that quotes the E3 rate also gives the number of ties; E1-A, E1-B and E2 hold no tie"
+      },
+      "criterion_h": "115 folds, 1955 numeric cells, largest absolute difference 0 against the table computed by the writing side",
+      "accepted_runs": "286 of 286 files equal the sha256 list of the phase C package; 158 of them are held locally and equal byte for byte",
+      "source": "input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json"
+    }
+  },
+  {
+    "id": 49,
+    "name": "deliveries of the request of 26/11 (third pass, version 2)",
+    "opened": "2026-11-26 (fourth pass)",
+    "what": "acceptance of the items that the code team delivers after the answers of the author of 26/11 (decisions 62 to 66 ratified (a))",
+    "criteria": {
+      "a": "five-permutation table (decision 62): a new folder phaseC_negative_control_r2_perm5_<date> with the table mm_negative_control_r2_permutations for the ten configurations, every row labelled EXPLORATORY_POST_HOC_NOT_THE_REGISTERED_CONTROL; the registered table recomputed by the same command equals GD7_meta_negative_control_r2_20261126 fold by fold; the main configuration equals five_permutations_dtype_preserved/fold_summary.csv of 24/11 in 12 of 12 folds (tolerance 1e-10); environment of record (env_id 630fd3df27b9272a)",
+      "b": "provenance of the LO coverage families (decision 63): a written statement for video_catalog_coverage, problem_catalog_coverage and problem_score_catalog_coverage and each phase suffix (formula, source table and column, time window against the phase cutoff, enrollment or catalogue level, file and line with commit); the is_label_proxy flags of the release dictionary; one feature_layout.json per LO model family; qa23_detail_CQ.csv and qa23_detail_LO.csv with sha256; a cost estimate for the labelled ablation; nothing re-run, no contract or release changed",
+      "c": "errata of release r2 (decision 66): two files with sha256: a role for each of the 54 UNASSIGNED columns; a reason code for the NULL cells of each of the 162 columns; the release tables and their digests unchanged",
+      "d": "public repository (decision 65): release_review.md before the push; origin/main holds the local commits, 45294d5 included; branch release-prep pushed; a pull request release-prep -> main open and not merged; no tag; no file deleted; the scripts of B.2, B.3, B.4, D and QA23 committed with .gitattributes; sha256 of the committed blobs reported",
+      "e": "QA table of release r2, version 2 (follow-up of check 46): QA17, QA22, QA23 with evidence files; QA07, QA11, QA12, QA13, QA21 on the 36 units; QA14 answered; the QA18 column count corrected (162)",
+      "f": "seed-44 S2 set: s2_seed44_consumption.csv shows which S2 run every seed-44 model run read, and whether each belongs to seed44_17429_20261114"
+    },
+    "status": "PASSED 2026-11-28, items (a) to (f), with follow-ups in check 50",
+    "status_2026-11-26d": "PENDING 2026-11-26 (fourth pass): request version 2 with the author for the code team",
+    "acceptance_2026-11-28": {
+      "date": "2026-11-28",
+      "request": "Yeu_cau_doi_code_2026-11-26_luot3_ban2",
+      "report_of_the_team": "a3f2a1de-BAO_CAO_TIEN_DO_VAN_DE_CAP_NHAT_2026-11-28.docx (sha256 646d518d9ffc9acb...)",
+      "criteria": {
+        "a": "PASSED: phaseC_negative_control_r2_perm5_20261126 (78 files listed, 26 held by the writing side, all equal); registered table recomputed equal to GD7_meta_negative_control_r2_20261126 (file sha256 and every cell); 575 exploratory rows (60 per configuration, var_task_pooled_main 35), every row EXPLORATORY_POST_HOC_NOT_THE_REGISTERED_CONTROL, strategy L3-FS3, 5 learner seeds, permutations 0 to 4 in all 115 folds; main configuration equal to the run of the writing side (largest difference 0.0) and to fold_summary.csv of 24/11 in 12/12 folds; model regret equal to the registered table (largest difference 0.0); env_id 630fd3df27b9272a, Python 3.12.1, pandas 3.1.0, LightGBM 4.7.0 in 10/10 summaries; folds OK, replays 0, dtypes kept, verdict PASS in all; delivered passes 57/115 and dtype-preserved passes 63/115 as in check 48; accepted run lists before and after equal to those of check 48 (b5371cc4...)",
+        "b": "PASSED: provenance_lo_catalog_coverage.md (formula, source, window against the cutoff, level, file and line with commit, empirical checks, unverified points), lo_proxy_flag_check.csv (15 names), lo_feature_layout_by_family.csv (one feature_layout.json per family with path and hash; MANTIS_V2 through its channel adapter), qa23_detail_CQ.csv and qa23_detail_LO.csv with sha256, ablation cost estimate; read-only (nothing re-run, no contract or release changed); outcome in decision 63 followup_2026-11-28",
+        "c": "PASSED: release_r2_errata_column_roles.csv (54 rows) and release_r2_errata_null_reasons.csv (162 rows; 3,940,554 cells, 0 not explained) bound to the dictionary of the release (sha256 162ff20d025b6e5d..., equal to the accepted copy); release tables untouched; overlay PASS on condition of acceptance; decision 70",
+        "d": "PASSED with two follow-ups: origin/main 9fc1fe5 holds 45294d5; release-prep ac520ed pushed; pull request 1 not merged (head not in main; merge ref present); no tag; no file deleted ({'A': 209} on release-prep, {'A': 12, 'M': 1} on main); scripts committed with .gitattributes; blob table 53/58 equal, five rows list a CRLF hash; the pre-push review covers five of the eleven pushed commits; writing-side scan of the added lines: 0 hits",
+        "e": "PASSED: version 5 delivered (rows 24, {'PASS': 18, 'FAIL': 5, 'NOT_RUN': 1}); QA17, QA22, QA23 with evidence files; QA07, QA11, QA12, QA13, QA21 run on the 36 units; QA14 answered (NOT_RUN with reasons); QA18 column count 162; readings of the writing side in check 46 followup_2026-11-28",
+        "f": "PASSED: 612 run manifests read; 432/432 balanced runs linked through the download manifest (sha256 recomputed equal), all 432 in seed44_17429_20261114, 72 S2 cells each read by 6 model runs, 0 outside the set; train_rows equal rows_balanced in 360/360; MANTIS_V2 LO train sha256 equal in 36/36; evidence level INDIRECT_VIA_DOWNLOAD_MANIFEST_SHA256; both download manifests are in the package"
+      },
+      "findings": [
+        "CQ: video_catalog_coverage and commented_resource_catalog_coverage (rule (a) of is_label_proxy, not among the eight bases of decision 21) are imputer predictors in the 6 CQ states with predictors (QA21 part 5, reading B); the CQ dictionary used by QA23 gives their phase-suffixed names flagged_by_rule 0; a CQ feature_layout.json was not opened in the deliveries",
+        "the statement 'no proxy among the imputer predictors in 24 of 24 slices' (QA23, recorded in decision 63 from the progress report of 26/11) rests on the assumed dictionary; QA21 part 5 read the fitted imputers and finds proxies under the registered phase-variant rule in 12 of 12 states with predictors",
+        "QA14: the registered gate (six sanity tests before the main grid, results in the manifest) was not recorded; the conformance_checks table of the phase builder is no longer on the Volume"
+      ],
+      "statements_of_the_report_checked": [
+        {
+          "statement": "main acd11c1 -> 45294d5 (section 2.7)",
+          "check": "origin/main is 9fc1fe5 (9fc1fe5 2026-11-27T15:41:29+07:00 Phase B unit runner: retry...); 45294d5 is an ancestor",
+          "verdict": "OUTDATED"
+        },
+        {
+          "statement": "every commit scanned before the push (section 2.7)",
+          "check": "the pre-push note covers five commits; the writing-side pattern scan of the added lines of both branches found 0 hits",
+          "verdict": "PARTLY DOCUMENTED"
+        },
+        {
+          "statement": "tools/delivery_20261126/README.md records the sha256 of the run copy and of the committed blob",
+          "check": "53/58 equal; 5 rows of qa13_checkpoints list the CRLF hash",
+          "verdict": "5 ROWS WRONG"
+        },
+        {
+          "statement": "QA14 builder checks re-run on a 2% sample (27/11) with 0 violations; comment features rebuilt 941/941 rows",
+          "check": "no file of this run on Drive",
+          "verdict": "NOT VERIFIABLE (no file)"
+        },
+        {
+          "statement": "same venv and pip freeze as check 48 for the perm5 run",
+          "check": "env_id 630fd3df27b9272a, Python 3.12.1, pandas 3.1.0, LightGBM 4.7.0 in 10/10 summaries; pip freeze not in the folder",
+          "verdict": "CONSISTENT"
+        }
+      ],
+      "after_acceptance": "the five-permutation table enters item D5 of Online Resource 1 with its label (decision 62); the QA statuses enter item S2 with the readings of check 46 followup_2026-11-28; item P feeds decisions 67 and 68",
+      "to_do_for_the_team": "request of 28/11 (check 50)",
+      "evidence": "input/results/GD6_delivery_receipts_and_checks_20261128/",
+      "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261128/checks/r36_facts.json"
+    },
+    "recheck_2026-11-30": {
+      "figures": "figures reproduced on 2026-11-30 from the files of the code team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json)",
+      "a": {
+        "classes": {
+          "all_negative": 36,
+          "all_positive": 29,
+          "mixed": 50
+        },
+        "mixed_breakdown": {
+          "zero_in_all_five": 3,
+          "never_positive": 4,
+          "never_negative": 3,
+          "sign_changes": 40
+        },
+        "E1_B": [
+          10,
+          2,
+          7
+        ],
+        "E1_B_sign_of_mean_delta": {
+          "negative": 14,
+          "positive": 5
+        },
+        "note": "acceptance_report.json of the five-permutation package says FAIL because four criteria are not evaluated by the commands run; README of the package and rule 75 of README_results.md"
+      },
+      "files_held_over_files_listed": {
+        "five_permutations": [
+          26,
+          78
+        ],
+        "qa_table_v5": [
+          52,
+          168
+        ],
+        "qa13": [
+          3,
+          897
+        ],
+        "qa21": [
+          10,
+          53
+        ],
+        "mantis_link": [
+          5,
+          37
+        ],
+        "qa14_views": [
+          4,
+          9
+        ],
+        "qa14_databricks": [
+          4,
+          6
+        ],
+        "slices_D": [
+          12,
+          13
+        ]
+      },
+      "consequence": "QA07, QA11, QA12, QA13 and QA21 were accepted on the summary tables of the code team, not on the per-unit or per-state files; for QA21 part 5 the predictor lists per state (c_out/*.json) are not held locally",
+      "b": "LO layout table: 6 of 6 families and one layout hash for the 18 LO units; code read on the public repository (decision 63 followup_2026-12-05)",
+      "d": "repository unchanged on 2026-11-30 (CODE_REFERENCE review_2026-11-30)",
+      "source": "input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json"
+    }
+  },
+  {
+    "id": 50,
+    "name": "deliveries of the request of 28/11 (Yeu_cau_doi_code_2026-11-28)",
+    "opened": "2026-11-28",
+    "criteria": {
+      "a": "tools/delivery_20261126/README.md: the five rows of qa13_checkpoints list the committed LF blob hashes (689a6054..., 264b23bd..., 248ebf16..., 006ca86d..., a57f7ea2...), in a new commit on release-prep; no other change",
+      "b": "release_review.md extended to every pushed commit (9fc1fe5 on main; 67bccb2, e21dfd0, 3165352, f64cdd4, ac520ed on release-prep) with the same pattern list; the progress report names origin/main 9fc1fe5",
+      "c": "files of the 2% Databricks sample re-run of 27/11 on Drive: script or notebook, output per check with counts, identifiers of the inputs with sha256",
+      "d": "CQ layout: one feature_layout.json per CQ model family and layout lineage, with the columns flagged by the registered rule (decision 21 exemptions applied) in model inputs and imputer predictors; provenance of video_catalog_coverage and commented_resource_catalog_coverage in CQ (file, line, commit, cutoff filter)",
+      "e": "CQ score_sum decreases (QA14 prefix-nesting proxy): the probe of item P run on the CQ views",
+      "f": "estimates only: ablation option (b) (imputers and S2 also) per task for one seed; a full run of the six QA14 tests on Databricks",
+      "g": "copy of the accepted deliveries of check 49 to cross_task_meta/accepted/ unchanged, with an rclone check receipt",
+      "conditional": "after the answers of the author: ablation (decision 68), QA23 dictionaries with review notes and QA table version 6 (decision 67), roles errata version 2 (decision 70), repository clean-up and Release assets (decision 71)"
+    },
+    "status": "PENDING 2026-11-28: request with the author for the code team",
+    "status_2026-12-05": "the request of 2026-11-28 was never sent; it is superseded by the request of 2026-12-05 (Yeu_cau_doi_code_2026-12-05.docx), and check 50 now accepts the deliveries of that request",
+    "criteria_2026-12-05": {
+      "A1": "the five rows of qa13_checkpoints in tools/delivery_20261126/README.md list the committed blob hashes (new commit on release-prep)",
+      "A2": "release_review.md covers every pushed commit; the reference to main in the progress report is corrected",
+      "A3": "the files of the 2 percent re-run on Databricks of 2026-11-27 are on Drive with sha256",
+      "A4": "the packages accepted in check 49 are copied to accepted/ with receipts",
+      "B1": "one feature_layout.json per CQ model family and layout hash, with the list of dynamic bases and static fields, and the full list of the LO layout; read only",
+      "B2": "probe of decreasing score_sum between phases for CQ",
+      "B4": "estimate of one complete run of the six QA14 tests",
+      "C1": "QA14: the logs of the six sanity tests of the G0 step of October 2026, bound to the release by date, commit and sha256, or the statement that no log exists",
+      "C2": "per-phase linkage table (n_obs, Spearman rho, NMI by window, phase and prefix column) of the LO and CQ coverage families, exported from the existing QA23 audit",
+      "waiting_for_the_author": "E3 roles errata version 2 (decision 70), E4 repository clean-up and Release assets (decision 71)",
+      "dropped": "B3 and E1 (ablation, decision 68 closed), E2 (QA table version 6)"
+    },
+    "status_2026-12-05b": "the request of 2026-12-05 was approved by the author on 2026-12-05 (answer D11, with the three additions of the writing side) and reissued the same day as a second issue: the nine items are unchanged; the items opened by her answers are added (E3: decision 70; E4: decision 71; R1: decision 73)",
+    "criteria_2026-12-05b": {
+      "unchanged": "A1, A2, A3, A4, B2, B4, C1 as in criteria_2026-12-05",
+      "B1": "as in criteria_2026-12-05, and in addition: the columns of the model inputs and of the imputer predictors of CQ that the registered is_label_proxy rule flags, after the eight bases of decision 21; the confirmation that the CQ phase views of the runs were built by the CQ builder read on 2026-12-05 (commit named), with the two view-level checks done for LO in item P (denominators constant per course, prefix values consistent between phases)",
+      "C2": "one CSV with sha256: task, window, phase, column, non-null observations, Spearman rho, NMI, target; rows for the LO families video, problem, problem-score and commented-resource catalogue coverage and for the CQ families video and commented-resource catalogue coverage, every _P1 to _P4 variant, 3 windows x 4 phases per task; every row of qa23_detail_columns.csv of these families appears with the same rho and NMI",
+      "E3": "version 2 of release_r2_errata_column_roles.csv with the role DIAG for the eight evpool_* columns, the other rows unchanged; the overlay of QA18 and QA19 re-run and delivered with sha256; release r2 and phase C unchanged",
+      "E4": "new commits on release-prep: the home-directory paths, the user name and the key path replaced in the ten files of section 1 of the release review; docs/ and the operational scripts of October and November 2026 moved out of the public tree; no rewrite of the history; no tag and no Release before the author says so; the list of files that still hold an absolute drive path is delivered",
+      "R1": "tempo_fix/ on release-prep replaced by the handoff of 2026-12-05 (registry revision 2026-12-05b) in a new commit, blobs equal to the sha256 list of the handoff, tests of the package pass; the venue scan of the request returns 0 lines on the tree of release-prep; the repository description, topics, pull request 1, issues and the names planned for the Release assets are checked for venue terms; the scan pattern and its output are delivered on Drive and not committed",
+      "waiting_for_the_author": "Q-62: licences, terms of the source dataset, Release assets, way of merging release-prep into main, date of the tag; a complete run of QA14 after C1 and B4",
+      "dropped": "as in criteria_2026-12-05; the history of the repository is not rewritten"
+    }
   }
 ]

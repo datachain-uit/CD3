@@ -56,7 +56,7 @@ def test_pipeline_registry_matches_plan(tmp_path):
     assert md['class_index']['CQ'] == {'c0': 'W', 'c1': 'A', 'c2': 'G'}
     assert [m for m in registries.MODEL_REGISTRY if m['model_name'] == 'RNN'][0]['selection_metric'] == 'MEAN_PHASE_MACRO_F1'
     assert set(man) >= {'label_artifacts', 'split_registry', 'sampling_strategy', 'pending_decisions'}
-    assert man['registry_revision'] == registries.REGISTRY_REVISION == 'registries_rev_2026-11-26b'
+    assert man['registry_revision'] == registries.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
     # N10 (2026-10-24): imputation-only pipelines are their own imputer-only reference
     assert by['V1']['imputer_only_ref'] == 'V1' and by['V5']['imputer_only_ref'] == 'V5' and by['V13']['imputer_only_ref'] == 'V13'
     assert 'author_ratifications_2026_10_24' in man and 'author_ratifications_2026_11_01' in man and 'author_ratifications_2026_11_02' in man
@@ -140,7 +140,7 @@ def test_registries_rev_2026_10_05_locked_values():
     assert es['role_seeds']['seed_preprocess'] == 20260922
     assert r.GRID_POLICY['status'].startswith('LOCKED') and r.GRID_POLICY['legacy_quarantine']['rule'].startswith('kept on the Volume')
     ids = [d['id'] for d in r.PENDING_DECISIONS]
-    assert ids == list(range(63)) and len(set(ids)) == 63   # 62 added 2026-11-26, second pass (OPEN); 59, 60, 61 added 2026-11-26; 57, 58 added 2026-11-24 (OPEN); 48-51 added 2026-11-20 (OPEN); 46, 47 added 2026-11-16 (OPEN); 44, 45 added 2026-11-13 (OPEN);   # 35, 36 added and closed 2026-11-04; 37 added and closed 2026-11-06; 38-41 added 2026-11-09 (OPEN); 42, 43 added 2026-11-10 (OPEN)
+    assert ids == list(range(74)) and len(set(ids)) == 74   # 62 added 2026-11-26, second pass (OPEN); 59, 60, 61 added 2026-11-26; 57, 58 added 2026-11-24 (OPEN); 48-51 added 2026-11-20 (OPEN); 46, 47 added 2026-11-16 (OPEN); 44, 45 added 2026-11-13 (OPEN);   # 35, 36 added and closed 2026-11-04; 37 added and closed 2026-11-06; 38-41 added 2026-11-09 (OPEN); 42, 43 added 2026-11-10 (OPEN)
     assert all(r.PENDING_DECISIONS[i]['status'].startswith('OPEN') for i in (11, 13, 14, 15, 17, 18, 19, 20, 21, 22))
     assert r.PENDING_DECISIONS[16]['recommendation'].startswith('(a)') and 'single offering' in r.PENDING_DECISIONS[17]['topic']
     assert 's_ent' in r.PENDING_DECISIONS[18]['topic'] and 'AccTEMPO_M4' in r.PENDING_DECISIONS[18]['options'][1]
@@ -154,10 +154,10 @@ def test_registries_rev_2026_10_05_locked_values():
     assert r.SPLIT_REGISTRY['tasks']['CQ']['phase_version'] == 'wide_prefix_v2_2' and r.SPLIT_REGISTRY['tasks']['LO']['release_id'] == 'LO_V3_1'
     assert r.FEATURE_SOURCE['active'] == 'cumulative_phase_features_v2' and 'cumulative_phase_features_v1' in r.FEATURE_SOURCE['forbidden']
     assert 'augmentation_seed' in r.SPLIT_REGISTRY['run_manifest_required'] and 'model_revision' in r.SPLIT_REGISTRY['run_manifest_required']
-    assert [c['id'] for c in r.POST_MATERIALIZE_CHECKS] == list(range(49))   # checks 44, 45 added 2026-11-20; check 43 added 2026-11-16;   # check 36 added 2026-11-04, check 37 2026-11-06, checks 38-40 2026-11-09, check 41 2026-11-10
+    assert [c['id'] for c in r.POST_MATERIALIZE_CHECKS] == list(range(51))   # checks 44, 45 added 2026-11-20; check 43 added 2026-11-16;   # check 36 added 2026-11-04, check 37 2026-11-06, checks 38-40 2026-11-09, check 41 2026-11-10
     assert r.POST_MATERIALIZE_CHECKS[9]['status'].startswith('CLOSED')
     assert r.POST_MATERIALIZE_CHECKS[15]['status'].startswith('CLOSED 2026-10-25') and len(r.POST_MATERIALIZE_CHECKS[15]['remaining']) == 7
-    assert all(r.POST_MATERIALIZE_CHECKS[i]['status'].startswith('CLOSED 2026-10-21') for i in (16, 19, 20, 21)) and r.CODE_REFERENCE['commit'] == 'acd11c1' and r.CODE_REFERENCE['previous_reference'].startswith('ecad59d') and r.CODE_REFERENCE['previous_reference_2026-11-24'].startswith('fc361b6') and r.CODE_REFERENCE['previous_reference_2026-11-21'].startswith('6274591') and r.CODE_REFERENCE['previous_reference_2026-11-20'].startswith('cb575df') and r.CODE_REFERENCE['previous_reference_2026-11-16'].startswith('7cad8b1') and r.CODE_REFERENCE['previous_reference_2026-11-09'].startswith('5872cac') and r.CODE_REFERENCE['previous_reference_2026-11-03'].startswith('3bdb8b6')
+    assert all(r.POST_MATERIALIZE_CHECKS[i]['status'].startswith('CLOSED 2026-10-21') for i in (16, 19, 20, 21)) and r.CODE_REFERENCE['commit'] == '9fc1fe5' and r.CODE_REFERENCE['previous_reference'].startswith('acd11c1') and r.CODE_REFERENCE['previous_reference_2026-11-26'].startswith('ecad59d') and r.CODE_REFERENCE['previous_reference_2026-11-24'].startswith('fc361b6') and r.CODE_REFERENCE['previous_reference_2026-11-21'].startswith('6274591') and r.CODE_REFERENCE['previous_reference_2026-11-20'].startswith('cb575df') and r.CODE_REFERENCE['previous_reference_2026-11-16'].startswith('7cad8b1') and r.CODE_REFERENCE['previous_reference_2026-11-09'].startswith('5872cac') and r.CODE_REFERENCE['previous_reference_2026-11-03'].startswith('3bdb8b6')
     assert all(r.POST_MATERIALIZE_CHECKS[i]['status'].startswith('OPEN 2026-10-23') for i in (22, 23)) and r.POST_MATERIALIZE_CHECKS[24]['status'].startswith('OPEN 2026-10-25')
     assert r.POST_MATERIALIZE_CHECKS[15]['status'].startswith('CLOSED 2026-10-25') and r.POST_MATERIALIZE_CHECKS[25]['status'].startswith('OPEN 2026-10-25')
     assert all(r.POST_MATERIALIZE_CHECKS[i]['status'].startswith('OPEN 2026-10-27') for i in (26, 27))
@@ -176,7 +176,7 @@ def test_registries_rev_2026_10_05_locked_values():
     assert r.PENDING_DECISIONS[19]['recommendation'].startswith('(b)') and 'contract' in r.POST_MATERIALIZE_CHECKS[18]['status']
     assert r.PENDING_DECISIONS[16]['status_2026-10-19'].startswith('RESOLVED BY RERUN') and r.PENDING_DECISIONS[20]['status'].startswith('OPEN')
     assert 'execution_status_2026-10-27' in r.GRID_POLICY and r.POST_MATERIALIZE_CHECKS[20]['status'].startswith('CLOSED 2026-10-21')
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and r.CODE_REFERENCE['review_patch_2026-10-25_status'].startswith('adopted')
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and r.CODE_REFERENCE['review_patch_2026-10-25_status'].startswith('adopted')
     # revision 2026-10-28: team lock of decision 23, LO v2 grid complete, pilot-runner mismatch (decision 25), checks 28/29
     assert r.CODE_REFERENCE['review_patch_2026-10-27_status'].startswith('adopted') and len(r.CODE_REFERENCE['not_in_repository_2026-10-28']) == 10
     assert r.PENDING_DECISIONS[23]['status_2026-10-28'].startswith('TEAM-LOCKED (a)') and r.PENDING_DECISIONS[20]['status_2026-10-28'].startswith('READY FOR RATIFICATION (a-v2)')
@@ -232,7 +232,7 @@ def test_registries_rev_2026_10_05_locked_values():
     assert len(cr['commits_reviewed_2026-11-03']) == 3 and cr['review_patch_2026-10-31_status'].startswith('adopted') and cr['registry_drift_2026-11-03']['augmentation_policy'].startswith('DIVERGED')
     assert cr['registry_drift_2026-11-03']['s_eff_s_leak'].startswith('CONVERGED') and len(cr['not_in_repository_2026-11-03']) == 9 and 'seed_policy_consistency_2026-11-03' in cr
     regs = r.all_registries()
-    assert 'author_ratifications_2026_11_01' in regs and 'author_ratifications_2026_11_02' in regs and len(regs) == 37   # + 2026_11_04, 2026_11_06, open_author_questions_2026_11_10 ... 2026_11_20
+    assert 'author_ratifications_2026_11_01' in regs and 'author_ratifications_2026_11_02' in regs and len(regs) == 45   # + 2026_11_04, 2026_11_06, open_author_questions_2026_11_10 ... 2026_11_20
     lo = r.SPLIT_REGISTRY['tasks']['LO']
     shares = lo['derived_minority_shares_pct']
     for block, counts in lo['block_classes'].items():
@@ -267,7 +267,7 @@ def test_registries_rev_2026_11_04_author_ratifications(tmp_path):
     assert 'kosolwattana2023selfinspected' in a4['decisions']['D-S1-6'] and 'MATCH_MASTER_SEED' in a4['decisions']['32']
     assert 'nearest-neighbour fallback' in a4['decisions']['33'] and 'single_offering_dominant' in a4['decisions']['34'] and '0.4967 kWh' in a4['decisions']['35']
     assert len(a4['applied_in']) == 4 and set(a4['still_open']) == {'M-15', 'outline'}
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b'
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
     # the open decisions of 03/11 are closed by the ratification keys; 35 and 36 mirror the structure of 34 and are closed on the day
     for i, q in ((32, 'Q-16'), (33, 'Q-17'), (34, 'Q-18')):
         d = r.PENDING_DECISIONS[i]
@@ -287,7 +287,7 @@ def test_registries_rev_2026_11_04_author_ratifications(tmp_path):
     assert 'author_ratifications_2026_11_04' in regs and regs['author_ratifications_2026_11_04'] is a4
     man = r.write_registries(str(tmp_path))
     assert os.path.exists(tmp_path / 'author_ratifications_2026_11_04.json') and 'author_ratifications_2026_11_04' in man
-    assert man['author_ratifications_2026_11_04'] == seeds.sha256_of(a4) and man['registry_revision'] == 'registries_rev_2026-11-26b'
+    assert man['author_ratifications_2026_11_04'] == seeds.sha256_of(a4) and man['registry_revision'] == 'registries_rev_2026-12-05b'
     with open(tmp_path / 'author_ratifications_2026_11_04.json', encoding='utf-8') as f:
         assert json.load(f)['decisions']['36'] == a4['decisions']['36']
 
@@ -343,7 +343,7 @@ def test_registries_rev_2026_11_06_f3_mantis(tmp_path):
     exported = [x['model_name'] for x in regs['model_registry']]
     assert 'MANTIS_V2' in exported and 'MOMENT_SMALL' not in exported
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['author_ratifications_2026_11_06'] == seeds.sha256_of(a6)
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_11_06'] == seeds.sha256_of(a6)
     with open(tmp_path / 'model_registry.json', encoding='utf-8') as f:
         assert [x for x in json.load(f) if x['model_name'] == 'MANTIS_V2'][0]['input_encoding'] == 'PCA8_PER_PHASE_THEN_LINEAR_RESIZE_512_v1'
 
@@ -396,12 +396,12 @@ def test_registries_rev_2026_11_09_round26(tmp_path):
     # nothing of 2026-11-06 changed: MANTIS_V2 row, ratifications, decision 37 resolution
     assert [m['model_name'] for m in r.RETIRED_MODEL_ROWS] == ['MOMENT_SMALL', 'MOMENT_BASE'] and r.PENDING_DECISIONS[37]['status'] == 'CLOSED 2026-11-06'
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b'
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b'
     with open(tmp_path / 'pending_decisions.json', encoding='utf-8') as f:
         pend = json.load(f)
-    assert [d['id'] for d in pend] == list(range(63)) and pend[38]['author_question'] == 'Q-27'
+    assert [d['id'] for d in pend] == list(range(74)) and pend[38]['author_question'] == 'Q-27'
     with open(tmp_path / 'post_materialize_checks.json', encoding='utf-8') as f:
-        assert len(json.load(f)) == 49   # check 48 added 2026-11-26 (second pass); checks 44, 45 added 2026-11-20; check 43 added 2026-11-16
+        assert len(json.load(f)) == 51   # check 50 added 2026-11-28; check 49 added 2026-11-26 (fourth pass); check 48 added 2026-11-26 (second pass); checks 44, 45 added 2026-11-20; check 43 added 2026-11-16
 
 
 def test_registries_rev_2026_11_10_round27(tmp_path):
@@ -454,12 +454,12 @@ def test_registries_rev_2026_11_10_round27(tmp_path):
     # nothing structural of 2026-11-09 changed
     assert r.PENDING_DECISIONS[37]['status'] == 'CLOSED 2026-11-06' and r.POST_MATERIALIZE_CHECKS[35]['status_2026-11-09'].startswith('PASS on the code side at 421dbcd')
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and 'open_author_questions_2026_11_10' in man
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and 'open_author_questions_2026_11_10' in man
     with open(tmp_path / 'pending_decisions.json', encoding='utf-8') as f:
         pend = json.load(f)
-    assert [d['id'] for d in pend] == list(range(63)) and pend[42]['author_question'] == 'Q-31' and pend[43]['author_question'] == 'Q-32'
+    assert [d['id'] for d in pend] == list(range(74)) and pend[42]['author_question'] == 'Q-31' and pend[43]['author_question'] == 'Q-32'
     with open(tmp_path / 'post_materialize_checks.json', encoding='utf-8') as f:
-        assert len(json.load(f)) == 49   # check 48 added 2026-11-26 (second pass); checks 44, 45 added 2026-11-20; check 43 added 2026-11-16
+        assert len(json.load(f)) == 51   # check 50 added 2026-11-28; check 49 added 2026-11-26 (fourth pass); check 48 added 2026-11-26 (second pass); checks 44, 45 added 2026-11-20; check 43 added 2026-11-16
     with open(tmp_path / 'open_author_questions_2026_11_10.json', encoding='utf-8') as f:
         assert json.load(f) == oq
 
@@ -467,7 +467,7 @@ def test_registries_rev_2026_11_10_round27(tmp_path):
 def test_registries_rev_2026_11_13_round28(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference_2026-11-16'] == '7cad8b1 (checked 2026-11-13)'   # base commit moved to cb575df on 2026-11-16 and to 6274591 on 2026-11-20
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-16'] == '7cad8b1 (checked 2026-11-13)'   # base commit moved to cb575df on 2026-11-16 and to 6274591 on 2026-11-20
     rev = cr['commits_reviewed_2026-11-13']
     assert len(rev) == 15 and rev[0].startswith('18d00fe') and rev[-1].startswith('7cad8b1') and '1e-9' in rev[3] and '1e-3' in rev[4]
     assert cr['review_2026-11-13']['verdict'].startswith('the fifteen commits are tooling') and len(cr['review_2026-11-13']['notes']) == 5
@@ -486,13 +486,13 @@ def test_registries_rev_2026_11_13_round28(tmp_path):
     oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_13
     assert list(oq) == ['Q-14', 'Q-27', 'Q-28', 'Q-30', 'Q-31', 'Q-32', 'Q-33', 'Q-34'] and oq['Q-33']['decision'] == 44 and oq['Q-34']['decision'] == 45
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49)) and c[42]['status'].startswith('PASSED 2026-11-13') and '4.98e-5' in c[42]['check']   # closed in round 28b
+    assert [x['id'] for x in c] == list(range(51)) and c[42]['status'].startswith('PASSED 2026-11-13') and '4.98e-5' in c[42]['check']   # closed in round 28b
     assert c[36]['status_2026-11-13'].startswith('release half MET per the team L2 receipt') and 'DELIVERED on 2026-11-13' in c[36]['status_2026-11-13']
     assert '9.6e-4' in c[41]['status_2026-11-13'] and c[41]['status'] == 'OPEN 2026-11-10' and 'six CONDITIONS_MET' in c[39]['status_2026-11-13']
     regs = r.all_registries()
     assert 'open_author_questions_2026_11_13' in regs and 'open_author_questions_2026_11_10' in regs
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and 'open_author_questions_2026_11_13' in man
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and 'open_author_questions_2026_11_13' in man
 
 
 def test_registries_round28b_check42():
@@ -507,7 +507,7 @@ def test_registries_round28b_check42():
 def test_registries_rev_2026_11_13_r2_author_ratifications(tmp_path):
     r = registries
     a = r.AUTHOR_RATIFICATIONS_2026_11_13
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and a['date'] == '2026-11-13' and list(a['decisions']) == ['38', '39', '41', '42', '43', '44', '45']
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and a['date'] == '2026-11-13' and list(a['decisions']) == ['38', '39', '41', '42', '43', '44', '45']
     assert a['decisions']['44'].startswith('RATIFIED (a) [Q-33]') and a['decisions']['39'].startswith('RATIFIED (c) [Q-28]') and a['decisions']['41'].startswith('RATIFIED (b) [Q-30]')
     assert 'report-derived' in a['other']['correction'] and a['still_open'] == ['Q-20', 'Q-21', 'Q-22', 'Q-23', 'Q-24', 'Q-26']
     for i, q in ((38, 'Q-27'), (39, 'Q-28'), (41, 'Q-30'), (42, 'Q-31'), (43, 'Q-32'), (44, 'Q-33'), (45, 'Q-34')):
@@ -517,13 +517,13 @@ def test_registries_rev_2026_11_13_r2_author_ratifications(tmp_path):
     assert 'seven qa_* flags are 1.0' in r.POST_MATERIALIZE_CHECKS[36]['verified_2026-11-13']
     assert 'numbers_after_ratification' in r.GRID_POLICY['execution_status_2026-11-13']
     man = r.write_registries(str(tmp_path))
-    assert 'author_ratifications_2026_11_13' in man and man['registry_revision'] == 'registries_rev_2026-11-26b'
+    assert 'author_ratifications_2026_11_13' in man and man['registry_revision'] == 'registries_rev_2026-12-05b'
 
 
 def test_registries_rev_2026_11_16_round29(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference_2026-11-20'] == 'cb575df (checked 2026-11-16)'   # base commit moved to 6274591 on 2026-11-20 and to fc361b6 on 2026-11-21
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-20'] == 'cb575df (checked 2026-11-16)'   # base commit moved to 6274591 on 2026-11-20 and to fc361b6 on 2026-11-21
     rev = cr['commits_reviewed_2026-11-16']
     assert len(rev) == 5 and rev[0].startswith('2152d49') and rev[-1].startswith('cb575df') and 'copy-reference' in rev[0] and '1e-3' in rev[3]
     assert cr['review_2026-11-16']['verdict'].startswith('the five commits') and len(cr['review_2026-11-16']['notes']) == 3 and len(cr['uncommitted_tools_2026-11-16']) == 5
@@ -547,15 +547,15 @@ def test_registries_rev_2026_11_16_round29(tmp_path):
     assert c[22]['status_2026-11-16'].startswith('CLOSED 2026-11-16') and 'OTHER_RELEASE 187' in c[22]['status_2026-11-16'] and c[22]['status'].startswith('OPEN 2026-10-23')   # base key kept
     assert 'decision 47' in c[39]['status_2026-11-16'] and '58 columns' in c[36]['status_2026-11-16'] and '5.6e-17' in c[41]['status_2026-11-16'] and 'seed-43 package' in c[37]['status_2026-11-16']
     regs = r.all_registries()
-    assert 'open_author_questions_2026_11_16' in regs and 'open_author_questions_2026_11_13' in regs and len(regs) == 37
+    assert 'open_author_questions_2026_11_16' in regs and 'open_author_questions_2026_11_13' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and 'open_author_questions_2026_11_16' in man
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and 'open_author_questions_2026_11_16' in man
 
 
 def test_registries_rev_2026_11_20_round30(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference_2026-11-21'] == '6274591 (checked 2026-11-20)'
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-21'] == '6274591 (checked 2026-11-20)'
     rev = cr['commits_reviewed_2026-11-20']
     assert len(rev) == 3 and rev[0].startswith('7c24981') and rev[1].startswith('11941f1') and rev[2].startswith('6274591') and '--skip-probe-refit' in rev[0]
     assert cr['review_2026-11-20']['verdict'].startswith('the three commits') and len(cr['review_2026-11-20']['notes']) == 4 and len(cr['not_in_repository_2026-11-20']) == 8
@@ -569,7 +569,7 @@ def test_registries_rev_2026_11_20_round30(tmp_path):
     for i in (36, 42, 43, 44, 45, 46, 47):
         assert 'status_2026-11-20' in r.PENDING_DECISIONS[i], i
     assert 'decision 48' in r.PENDING_DECISIONS[44]['status_2026-11-20'] and r.PENDING_DECISIONS[46]['status'] == 'OPEN 2026-11-16' and 'moves from (a) to (b)' in r.PENDING_DECISIONS[46]['status_2026-11-20']
-    assert [d['id'] for d in r.PENDING_DECISIONS] == list(range(63))
+    assert [d['id'] for d in r.PENDING_DECISIONS] == list(range(74))
     for i, q in ((48, 'Q-37'), (49, 'Q-38'), (50, 'Q-39')):
         d = r.PENDING_DECISIONS[i]
         assert d['id'] == i and d['status'] == 'OPEN 2026-11-20' and d['author_question'] == q and len(d['options']) == 3 and d['recommendation'].startswith('(a)')
@@ -580,20 +580,20 @@ def test_registries_rev_2026_11_20_round30(tmp_path):
     assert 'decision 51' in r.PENDING_DECISIONS[48]['topic'] and 'decision 51' in r.PENDING_DECISIONS[44]['status_2026-11-20'] and 'decision 51' in st['meta'] and 'decision 51' in st['numbers']
     assert [oq[k]['decision'] for k in ('Q-37', 'Q-38', 'Q-39', 'Q-40')] == [48, 49, 50, 51] and oq['still_open'] == ['Q-20', 'Q-21', 'Q-22', 'Q-23', 'Q-24', 'Q-26', 'Q-35', 'Q-36']
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49)) and c[44]['status'].startswith('PASSED 2026-11-20') and '84/84' in c[44]['status'] and '288/288' in c[44]['status'] and '604/612' in c[44]['status']
+    assert [x['id'] for x in c] == list(range(51)) and c[44]['status'].startswith('PASSED 2026-11-20') and '84/84' in c[44]['status'] and '288/288' in c[44]['status'] and '604/612' in c[44]['status']
     assert c[45]['status'].startswith('PARTIAL 2026-11-20') and 'NOT MET' in c[45]['status'] and 'metamodel 0.2.5' in c[45]['closes_when']
     for i in (22, 36, 38, 39, 41):
         assert 'status_2026-11-20' in c[i], i
     assert c[38]['status_2026-11-20'].startswith('PASSED on the six seed-44 packages') and 'PARTIAL' in c[36]['status_2026-11-20'] and c[43]['status'].startswith('PASSED 2026-11-16')   # history kept
     regs = r.all_registries()
-    assert 'open_author_questions_2026_11_20' in regs and len(regs) == 37
+    assert 'open_author_questions_2026_11_20' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and 'open_author_questions_2026_11_20' in man and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and 'open_author_questions_2026_11_20' in man and len(man) == 46
 
 
 def test_registries_rev_2026_11_20b_author_decisions(tmp_path):
     r = registries
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and 'subgroup_tooling_2026-11-20b' in r.CODE_REFERENCE   # no new commit reviewed in the second pass
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and 'subgroup_tooling_2026-11-20b' in r.CODE_REFERENCE   # no new commit reviewed in the second pass
     tool = r.CODE_REFERENCE['subgroup_tooling_2026-11-20b']
     assert len(tool['findings']) == 3 and '_slice_rows' in tool['findings'][0] and 'no LEARNER slice' in tool['findings'][2] and 'no inference' in tool['consequence']
     a = r.AUTHOR_RATIFICATIONS_2026_11_20
@@ -604,7 +604,7 @@ def test_registries_rev_2026_11_20b_author_decisions(tmp_path):
     assert 'check 47' in a['decisions']['48'] and 'no outcome of H1' in a['decisions']['48'] and '1,605 of 1,836' in a['decisions']['49']
     assert a['still_open'] == ['Q-20', 'Q-21', 'Q-22', 'Q-23', 'Q-24', 'Q-26', 'Q-41', 'Q-42', 'Q-43'] and len(a['consequences']) == 7
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63))
+    assert [d['id'] for d in pend] == list(range(74))
     for i, opt in ((46, '(b)'), (47, '(a)'), (48, '(a)'), (49, '(a)'), (50, '(a)'), (51, '(b)')):
         assert pend[i]['ratified_2026-11-20'].startswith(f'RATIFIED {opt} by the author on 2026-11-20'), i
     assert pend[51]['correction_2026-11-20b'].startswith('(1) the cohort audits do not hold the four slices') and 'correction_2026-11-20b' not in pend[50]
@@ -618,7 +618,7 @@ def test_registries_rev_2026_11_20b_author_decisions(tmp_path):
     assert [oq[k]['decision'] for k in ('Q-41', 'Q-42', 'Q-43')] == [52, 53, 54] and oq['answered_2026-11-20'] == {'Q-35': '(b)', 'Q-36': '(a)', 'Q-37': '(a)', 'Q-38': '(a)', 'Q-39': '(a)', 'Q-40': '(b)'}
     assert oq['still_open'] == a['still_open'] and r.OPEN_AUTHOR_QUESTIONS_2026_11_20['still_open'][-2:] == ['Q-35', 'Q-36']   # history kept
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49)) and 'status_2026-11-20b' in c[39] and 'status_2026-11-20b' in c[45]
+    assert [x['id'] for x in c] == list(range(51)) and 'status_2026-11-20b' in c[39] and 'status_2026-11-20b' in c[45]
     assert 'decision 47 (a)' in c[39]['status_2026-11-20b'] and 'metamodel 0.2.6' in c[45]['status_2026-11-20b'] and 'checks 46 and 47' in c[45]['status_2026-11-20b']
     assert c[45]['status'].startswith('PARTIAL 2026-11-20')     # the status of the first pass is kept
     assert c[46]['status'].startswith('NOT STARTED 2026-11-20') and '58,752' in c[46]['check'] and '73,440' in c[46]['check'] and '240 rows' in c[46]['check']
@@ -628,15 +628,15 @@ def test_registries_rev_2026_11_20b_author_decisions(tmp_path):
     assert list(st) == ['decisions', 'base_tier', 'meta', 'package', 'numbers'] and 'check 47' in st['numbers'] and 'metamodel 0.2.6' in st['package']
     assert r.GRID_POLICY['execution_status_2026-11-20']['CQ'].startswith('seed 44 COMPLETE')   # history kept
     regs = r.all_registries()
-    assert 'author_ratifications_2026_11_20' in regs and 'open_author_questions_2026_11_20b' in regs and len(regs) == 37
+    assert 'author_ratifications_2026_11_20' in regs and 'open_author_questions_2026_11_20b' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['author_ratifications_2026_11_20'] == seeds.sha256_of(a) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_11_20'] == seeds.sha256_of(a) and len(man) == 46
 
 
 def test_registries_rev_2026_11_21_author_decisions(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference_2026-11-24'].startswith('fc361b6 (checked 2026-11-21')   # base commit moved to ecad59d on 2026-11-24
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-24'].startswith('fc361b6 (checked 2026-11-21')   # base commit moved to ecad59d on 2026-11-24
     rev = cr['commits_reviewed_2026-11-21']
     assert len(rev) == 4 and [x[:7] for x in rev] == ['8494886', 'f6cefe7', '35e806e', 'fc361b6'] and 'subgroups_phaseB' in rev[0]
     assert cr['review_2026-11-21']['verdict'].startswith('the four commits') and len(cr['review_2026-11-21']['notes']) == 6 and len(cr['review_2026-11-21']['open']) == 4
@@ -649,7 +649,7 @@ def test_registries_rev_2026_11_21_author_decisions(tmp_path):
     assert 'DESCRIPTIVE' in a['implementation']['decision_54'] and 'decision 55' in a['readings_recorded_by_the_writing_side']['secondary_slices']
     assert 'has not opened' in a['state_of_knowledge_at_the_decision']['exploratory_per_task_run'] and a['still_open'][-2:] == ['Q-44', 'Q-45']
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63))
+    assert [d['id'] for d in pend] == list(range(74))
     for i, opt in ((52, '(a)'), (53, '(a)'), (54, '(b)')):
         assert pend[i]['ratified_2026-11-21'].startswith(f'RATIFIED {opt} by the author on 2026-11-21'), i
         assert pend[i]['status'] == 'OPEN 2026-11-20'              # the text of 20/11 is kept as written; the ratification is a separate key
@@ -661,7 +661,7 @@ def test_registries_rev_2026_11_21_author_decisions(tmp_path):
     assert [oq[k]['decision'] for k in ('Q-44', 'Q-45')] == [55, 56] and oq['answered_2026-11-21'] == {'Q-41': '(a)', 'Q-42': '(a)', 'Q-43': '(b)'}
     assert oq['still_open'] == a['still_open'] and r.OPEN_AUTHOR_QUESTIONS_2026_11_20B['still_open'][-3:] == ['Q-41', 'Q-42', 'Q-43']   # history kept
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49)) and all('status_2026-11-21' in c[i] for i in (39, 45, 46, 47))
+    assert [x['id'] for x in c] == list(range(51)) and all('status_2026-11-21' in c[i] for i in (39, 45, 46, 47))
     assert c[45]['status_2026-11-21'].startswith('PASSED 2026-11-21') and '6,528 of 6,528' in c[45]['status_2026-11-21'] and c[45]['status'].startswith('PARTIAL 2026-11-20')
     assert c[46]['status_2026-11-21'].startswith('PARTIAL 2026-11-21') and '1.75e-3' in c[46]['status_2026-11-21'] and len(c[46]['requests_2026-11-21']) == 5
     assert len(c[46]['packaging_2026-11-21']['gates_to_start_check_47']) == 3 and '5subgroups_r1' in c[46]['packaging_2026-11-21']['release_id'] and '36 of them LO' in c[46]['status_2026-11-21']
@@ -676,16 +676,16 @@ def test_registries_rev_2026_11_21_author_decisions(tmp_path):
     assert 'has not opened any outcome table' in st['exploratory_run'] and 'metamodel 0.3.0' in st['package'] and 'check 45 PASSED' in st['meta_phase_A']
     assert r.GRID_POLICY['execution_status_2026-11-20b']['decisions'].startswith('six author decisions')   # history kept
     regs = r.all_registries()
-    assert 'author_ratifications_2026_11_21' in regs and 'open_author_questions_2026_11_21' in regs and len(regs) == 37
+    assert 'author_ratifications_2026_11_21' in regs and 'open_author_questions_2026_11_21' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['author_ratifications_2026_11_21'] == seeds.sha256_of(a) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_11_21'] == seeds.sha256_of(a) and len(man) == 46
 
 
 
 def test_registries_rev_2026_11_23_phase_b_acceptance(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference_2026-11-24'].startswith('fc361b6 (checked 2026-11-21')      # on 23/11 there was no new commit; the reference moved on 24/11
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-24'].startswith('fc361b6 (checked 2026-11-21')      # on 23/11 there was no new commit; the reference moved on 24/11
     rv = cr['review_2026-11-23']
     assert rv['checked_on'] == '2026-11-23' and 'fc361b651208102796c6d4b80a9fd7170d2c1632' in rv['origin'] and len(rv['not_in_repository']) == 4 and len(rv['delivered_copies_read_by_the_writing_side']) == 3
     assert 'd19fb122b795' in rv['not_in_repository'][0] and 'b13e1b963092' in rv['not_in_repository'][0] and '27 units' in rv['not_in_repository'][0]
@@ -695,14 +695,14 @@ def test_registries_rev_2026_11_23_phase_b_acceptance(tmp_path):
     assert a['still_open'] == ['Q-20', 'Q-21', 'Q-22', 'Q-23', 'Q-24', 'Q-26'] and 'sealed' in a['other_instructions']['exploratory_run'] and len(a['consequences']) == 4
     assert r.AUTHOR_RATIFICATIONS_2026_11_21['still_open'][-2:] == ['Q-44', 'Q-45']                     # the block of the first pass is kept as written
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63))
+    assert [d['id'] for d in pend] == list(range(74))
     for i, q in ((55, 'Q-44'), (56, 'Q-45')):
         assert pend[i]['status'] == 'OPEN 2026-11-21' and pend[i]['ratified_2026-11-21'].startswith('RATIFIED (a) by the author on 2026-11-21') and q in pend[i]['ratified_2026-11-21']
     oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_23
     assert oq['answered_2026-11-21_second_pass'] == {'Q-44': '(a)', 'Q-45': '(a)'} and oq['restated_2026-11-23'] == {'Q-45': '(a)'} and oq['new_questions'] == 'none'
     assert oq['still_open'] == a['still_open'] and len(oq['for_the_author_2026-11-23']) == 2 and r.OPEN_AUTHOR_QUESTIONS_2026_11_21['still_open'][-2:] == ['Q-44', 'Q-45']
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49))
+    assert [x['id'] for x in c] == list(range(51))
     assert c[46]['status_2026-11-23'].startswith('PASSED 2026-11-23 on the data, items (a) to (e)') and 'item (f) stays OPEN' in c[46]['status_2026-11-23'] and c[46]['status_2026-11-21'].startswith('PARTIAL 2026-11-21')
     acc = c[46]['acceptance_2026-11-23']
     assert set(acc) == {'delivery', 'a_seen_flags', 'b_subgroup_facts', 'small_and_two_class_slices', 'report_only_differences', 'c_s0_profile_v5', 'c_notes', 'd_release', 'e_all_only_regression', 'e_r1_attempt',
@@ -727,22 +727,22 @@ def test_registries_rev_2026_11_23_phase_b_acceptance(tmp_path):
     assert st['meta_phase_B'] == c[46]['status_2026-11-23'] and 'not opened by the writing side' in st['exploratory_run'] and 'fc361b6' in st['repository']
     assert r.GRID_POLICY['execution_status_2026-11-21']['meta_phase_A'].startswith('check 45 PASSED') or 'check 45 PASSED' in r.GRID_POLICY['execution_status_2026-11-21']['meta_phase_A']   # history kept
     regs = r.all_registries()
-    assert 'author_ratifications_2026_11_21b' in regs and 'open_author_questions_2026_11_23' in regs and len(regs) == 37
+    assert 'author_ratifications_2026_11_21b' in regs and 'open_author_questions_2026_11_23' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['author_ratifications_2026_11_21b'] == seeds.sha256_of(a) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_11_21b'] == seeds.sha256_of(a) and len(man) == 46
 
 
 def test_registries_rev_2026_11_24_phase_c_acceptance(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['previous_reference'] == 'ecad59d (checked 2026-11-24)' and cr['review_2026-11-24']['checked_on'] == '2026-11-24'   # the reference moved to acd11c1 on 2026-11-26
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference_2026-11-26'] == 'ecad59d (checked 2026-11-24)' and cr['review_2026-11-24']['checked_on'] == '2026-11-24'   # the reference moved to acd11c1 on 2026-11-26
     assert cr['previous_reference_2026-11-24'].startswith('fc361b6') and cr['previous_reference_2026-11-21'] == '6274591 (checked 2026-11-20)' and cr['review_2026-11-23']['checked_on'] == '2026-11-23'   # history kept
     rv = cr['review_2026-11-24']
     assert rv['checked_on'] == '2026-11-24' and len(cr['commits_reviewed_2026-11-24']) == 6 and cr['commits_reviewed_2026-11-24'][-1].startswith('ecad59d') and len(rv['notes']) == 7
     assert '249132bbd023' in rv['notes'][0] and 'e0da303 and e182a6f' in rv['notes'][0] and 'c3da76a6973f' in rv['notes'][0] and 'without regenerating a unit' in rv['notes'][1]
     assert len(cr['not_in_repository_2026-11-24']) == 3 and 'PHASE_C_ALL_COMPLETE' in cr['not_in_repository_2026-11-24'][0] and len(cr['resolved_since_2026-11-23']) == 4
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49))
+    assert [x['id'] for x in c] == list(range(51))
     assert c[46]['status_2026-11-24'].startswith('PASSED 2026-11-24, items (a) to (f)') and c[46]['status_2026-11-23'].startswith('PASSED 2026-11-23 on the data')
     cl = c[46]['closure_2026-11-24']
     assert set(cl) == {'f_code', 'two_tables_above_10_MB', 'builder_versions', 'evidence'} and '26409d4e9b55723e4ff042d8312397cc7b0be099888e573ed4a7aa8a3d763f0a' in cl['two_tables_above_10_MB']
@@ -768,7 +768,7 @@ def test_registries_rev_2026_11_24_phase_c_acceptance(tmp_path):
     assert '40 distinct vectors' in rs['state_points'] and 'not triggered' in rs['decision_48'] and rs['by_task_main_E1B']['LO']['L3-FS3'] > rs['by_task_main_E1B']['LO']['B3'] > rs['by_task_main_E1B']['LO']['B2']
     assert len(c[47]['open_2026-11-24']) == 4
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63)) and pend[57]['author_question'] == 'Q-46' and pend[58]['author_question'] == 'Q-47' and all(pend[i]['status'] == 'OPEN 2026-11-24' for i in (57, 58))
+    assert [d['id'] for d in pend] == list(range(74)) and pend[57]['author_question'] == 'Q-46' and pend[58]['author_question'] == 'Q-47' and all(pend[i]['status'] == 'OPEN 2026-11-24' for i in (57, 58))
     assert len(pend[57]['options']) == 3 and len(pend[58]['options']) == 2 and all('not a decision' in pend[i]['recommendation'] for i in (57, 58)) and 'ratified_2026-11-24' in pend[57]   # ratified (a) on 24/11, recorded on 26/11
     oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_24
     assert oq['Q-46']['decision'] == 57 and oq['Q-47']['decision'] == 58 and oq['still_open'] == ['Q-20', 'Q-21', 'Q-22', 'Q-23', 'Q-24', 'Q-26', 'Q-46', 'Q-47'] and len(oq['for_the_author_2026-11-24']) == 4
@@ -778,22 +778,22 @@ def test_registries_rev_2026_11_24_phase_c_acceptance(tmp_path):
     assert st['meta_phase_C'] == c[47]['status_2026-11-24'] and st['meta_phase_B'] == c[46]['status_2026-11-24'] and 'not opened by the writing side' in st['exploratory_run'] and 'ecad59d' in st['repository']
     assert 'fc361b6' in r.GRID_POLICY['execution_status_2026-11-23']['repository']                                                 # history kept
     regs = r.all_registries()
-    assert 'open_author_questions_2026_11_24' in regs and len(regs) == 37
+    assert 'open_author_questions_2026_11_24' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['open_author_questions_2026_11_24'] == seeds.sha256_of(oq) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['open_author_questions_2026_11_24'] == seeds.sha256_of(oq) and len(man) == 46
 
 
 def test_registries_rev_2026_11_26_author_answers_and_mq08_correction(tmp_path):
     r = registries
     cr = r.CODE_REFERENCE
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and cr['commit'] == 'acd11c1' and cr['checked_on'] == '2026-11-26' and cr['commit_full'] == 'acd11c1ec6671105675e33720cfbddf5dc3e7a14'
-    assert cr['previous_reference'] == 'ecad59d (checked 2026-11-24)' and cr['previous_reference_2026-11-24'].startswith('fc361b6') and cr['review_2026-11-24']['checked_on'] == '2026-11-24'   # history kept
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and cr['previous_reference'] == 'acd11c1 (checked 2026-11-26)' and cr['previous_reference_full'] == 'acd11c1ec6671105675e33720cfbddf5dc3e7a14'   # the reference moved to 9fc1fe5 on 2026-11-28
+    assert cr['previous_reference_2026-11-26'] == 'ecad59d (checked 2026-11-24)' and cr['previous_reference_2026-11-24'].startswith('fc361b6') and cr['review_2026-11-24']['checked_on'] == '2026-11-24'   # history kept
     rv = cr['review_2026-11-26']
     assert rv['checked_on'] == '2026-11-26' and len(rv['notes']) == 3 and 'PREFLIGHT PASS' in rv['notes'][0] and 'not byte-identical' in rv['notes'][1] and len(cr['commits_reviewed_2026-11-26']) == 1
     assert cr['commits_reviewed_2026-11-26'][0].startswith('acd11c1') and len(cr['resolved_since_2026-11-24']) == 1 and len(cr['not_in_repository_2026-11-26']) == 1
     assert len(cr['not_in_repository_2026-11-24']) == 3                                                                              # the list of 24/11 is kept as written
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49))
+    assert [x['id'] for x in c] == list(range(51))
     assert c[46]['status_2026-11-26'].startswith('CLOSED 2026-11-26') and c[46]['status_2026-11-24'].startswith('PASSED 2026-11-24, items (a) to (f)') and len(c[46]['closure_2026-11-26']['answers_of_the_team_not_reverified']) == 3
     assert c[47]['status_2026-11-26'].startswith('PASSED 2026-11-24, items (a) to (e), unchanged') and c[47]['status_2026-11-24'].startswith('PASSED 2026-11-24, items (a) to (e)')
     co = c[47]['correction_2026-11-26']
@@ -809,7 +809,7 @@ def test_registries_rev_2026_11_26_author_answers_and_mq08_correction(tmp_path):
     assert list(dv) == ['cost_model_not_fitted', 'H7_row', 'release_description'] and 'decision 60 (Q-49)' in dv['cost_model_not_fitted'] and 'decision 61 (Q-50)' in dv['H7_row'] and '73,440 rows' in dv['release_description']
     assert len(c[47]['open_2026-11-26']) == 5 and len(c[47]['open_2026-11-24']) == 4
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63)) and [pend[i]['author_question'] for i in (59, 60, 61)] == ['Q-48', 'Q-49', 'Q-50'] and all(pend[i]['status'] == 'OPEN 2026-11-26' for i in (59, 60, 61))
+    assert [d['id'] for d in pend] == list(range(74)) and [pend[i]['author_question'] for i in (59, 60, 61)] == ['Q-48', 'Q-49', 'Q-50'] and all(pend[i]['status'] == 'OPEN 2026-11-26' for i in (59, 60, 61))
     assert pend[57]['ratified_2026-11-24'].startswith('RATIFIED (a)') and pend[58]['ratified_2026-11-24'].startswith('RATIFIED (a)') and 'superseded by decision 59' in pend[58]['premise_withdrawn_2026-11-26']
     assert all(len(pend[i]['options']) == 3 and 'not a decision' in pend[i]['recommendation'] and 'ratified_2026-11-26' in pend[i] for i in (59, 60, 61)) and pend[59]['supersedes'] == 'decision 58 (Q-47)'   # ratified on 26/11, second pass
     ar = r.AUTHOR_RATIFICATIONS_2026_11_26
@@ -823,25 +823,25 @@ def test_registries_rev_2026_11_26_author_answers_and_mq08_correction(tmp_path):
     assert st['meta_phase_C'] == c[47]['status_2026-11-26'] and st['meta_phase_B'] == c[46]['status_2026-11-26'] and 'acd11c1' in st['repository'] and 'Method v0.5' in st['manuscript']
     assert 'ecad59d' in r.GRID_POLICY['execution_status_2026-11-24']['repository']                                                   # history kept
     regs = r.all_registries()
-    assert 'open_author_questions_2026_11_26' in regs and 'author_ratifications_2026_11_26' in regs and len(regs) == 37
+    assert 'open_author_questions_2026_11_26' in regs and 'author_ratifications_2026_11_26' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['open_author_questions_2026_11_26'] == seeds.sha256_of(oq) and man['author_ratifications_2026_11_26'] == seeds.sha256_of(ar) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['open_author_questions_2026_11_26'] == seeds.sha256_of(oq) and man['author_ratifications_2026_11_26'] == seeds.sha256_of(ar) and len(man) == 46
 
 
 def test_registries_rev_2026_11_26b_second_pass_decisions_and_check_48(tmp_path):
     r = registries
-    assert r.REGISTRY_REVISION == 'registries_rev_2026-11-26b' and r.CODE_REFERENCE['commit'] == 'acd11c1'
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and r.CODE_REFERENCE['previous_reference'].startswith('acd11c1')
     pub = r.CODE_REFERENCE['review_2026-11-26b']
     assert len(pub['public_release_state']) == 5 and 'no metamodel/ and no tempo_fix/ directory' in pub['public_release_state'][1] and 'no LICENSE' in pub['public_release_state'][2]
     assert r.CODE_REFERENCE['review_2026-11-26']['checked_on'] == '2026-11-26'                                                        # the review of the first pass is kept
     pend = r.PENDING_DECISIONS
-    assert [d['id'] for d in pend] == list(range(63))
+    assert [d['id'] for d in pend] == list(range(74))
     assert pend[59]['ratified_2026-11-26'].startswith('RATIFIED (b)') and pend[60]['ratified_2026-11-26'].startswith('RATIFIED (a)') and pend[61]['ratified_2026-11-26'].startswith('RATIFIED (a)')
     assert all(pend[i]['status'] == 'OPEN 2026-11-26' and len(pend[i]['options']) == 3 for i in (59, 60, 61))                         # options and status of the first pass kept as written
     d62 = pend[62]
-    assert d62['author_question'] == 'Q-51' and d62['status'] == 'OPEN 2026-11-26' and len(d62['options']) == 3 and 'not a decision' in d62['recommendation'] and not any(k.startswith('ratified') for k in d62)
+    assert d62['author_question'] == 'Q-51' and d62['status'] == 'OPEN 2026-11-26' and len(d62['options']) == 3 and 'not a decision' in d62['recommendation'] and d62['ratified_2026-11-26d'].startswith('RATIFIED (a)')   # ratified on 26/11, fourth pass
     c = r.POST_MATERIALIZE_CHECKS
-    assert [x['id'] for x in c] == list(range(49))
+    assert [x['id'] for x in c] == list(range(51))
     fu = c[47]['followup_2026-11-26b']
     assert list(fu) == ['what', 'run_of_the_writing_side', 'control_alone', 'passes_by_configuration_delivered_to_dtype_preserved', 'by_protocol_dtype_preserved',
                         'verdict_unit_E1B_dtype_preserved_passes_by_configuration', 'main_configuration', 'agreement_with_the_team', 'five_permutations_main', 'bootstrap', 'tests',
@@ -854,7 +854,7 @@ def test_registries_rev_2026_11_26b_second_pass_decisions_and_check_48(tmp_path)
     assert 'criterion of H6 met: False' in fu['post_hoc_cost_at_decision_time']['primary_row'] and len(fu['post_hoc_cost_at_decision_time']['cost_change_by_role_decision_time']) == 5
     assert c[47]['status_2026-11-26'].startswith('PASSED 2026-11-24, items (a) to (e), unchanged') and 'correction_2026-11-26' in c[47]   # the first pass is kept as written
     c48 = c[48]
-    assert c48['status'].startswith('PENDING 2026-11-26') and list(c48['criteria']) == list('abcdefgh') and '57 of 115' in c48['criteria']['c'] and 'decision 62' in c48['not_part_of_the_check']
+    assert c48['status_2026-11-26b'].startswith('PENDING 2026-11-26') and c48['status'].startswith('PASSED 2026-11-26') and list(c48['criteria']) == list('abcdefgh') and '57 of 115' in c48['criteria']['c'] and 'decision 62' in c48['not_part_of_the_check']
     ar = r.AUTHOR_RATIFICATIONS_2026_11_26B
     assert ar['date'] == '2026-11-26' and ar['pass'] == 'second' and list(ar['decisions']) == ['59', '60', '61'] and list(ar['answers_2026-11-26_second_pass']) == [str(i) for i in range(1, 7)]
     assert 'approved' in ar['answers_2026-11-26_second_pass']['1'] and 'no pre-submission inquiry' in ar['answers_2026-11-26_second_pass']['5'] and len(ar['consequences']) == 4 and len(ar['not_decided']) == 2
@@ -866,6 +866,200 @@ def test_registries_rev_2026_11_26b_second_pass_decisions_and_check_48(tmp_path)
     assert list(st) == ['decisions', 'base_tier', 'meta_phase_C', 'exploratory_run', 'package', 'post_hoc', 'repository', 'manuscript', 'numbers'] and 'check 48, PENDING' in st['meta_phase_C']
     assert 'Method v0.5.1' in st['manuscript'] and 'Method v0.5 (EN)' in r.GRID_POLICY['execution_status_2026-11-26']['manuscript']   # history kept
     regs = r.all_registries()
-    assert 'open_author_questions_2026_11_26b' in regs and 'author_ratifications_2026_11_26b' in regs and len(regs) == 37
+    assert 'open_author_questions_2026_11_26b' in regs and 'author_ratifications_2026_11_26b' in regs and len(regs) == 45
     man = r.write_registries(str(tmp_path))
-    assert man['registry_revision'] == 'registries_rev_2026-11-26b' and man['open_author_questions_2026_11_26b'] == seeds.sha256_of(oq) and man['author_ratifications_2026_11_26b'] == seeds.sha256_of(ar) and len(man) == 38
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['open_author_questions_2026_11_26b'] == seeds.sha256_of(oq) and man['author_ratifications_2026_11_26b'] == seeds.sha256_of(ar) and len(man) == 46
+
+
+def test_registries_rev_2026_11_26c_check_48_passed_and_new_decisions(tmp_path):
+    import tempo_fix.registries as r
+    from tempo_fix import seeds
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
+    cr = r.CODE_REFERENCE['review_2026-11-26c']
+    assert cr['checked_on'] == '2026-11-26 (third pass)' and 'acd11c1' in cr['origin'] and '45294d5' in cr['local_commits_of_the_team'] and len(cr['not_in_repository_2026-11-26c']) == 4
+    assert r.CODE_REFERENCE['previous_reference'].startswith('acd11c1') and 'review_2026-11-26b' in r.CODE_REFERENCE   # history kept
+    pend = r.PENDING_DECISIONS
+    assert [d['id'] for d in pend] == list(range(74)) and pend[62]['status'] == 'OPEN 2026-11-26'
+    for i, q in zip((63, 64, 65, 66), ('Q-52', 'Q-53', 'Q-54', 'Q-55')):
+        assert pend[i]['author_question'] == q and pend[i]['status'] == 'OPEN 2026-11-26 (third pass)' and len(pend[i]['options']) == 3 and 'not a decision' in pend[i]['recommendation']
+        assert pend[i]['ratified_2026-11-26d'].startswith('RATIFIED (a)') and q in pend[i]['ratified_2026-11-26d']   # ratified on 26/11, fourth pass
+    c = r.POST_MATERIALIZE_CHECKS
+    assert [x['id'] for x in c] == list(range(51))
+    c48 = c[48]
+    assert c48['status'].startswith('PASSED 2026-11-26 (third pass)') and c48['status_2026-11-26b'].startswith('PENDING 2026-11-26') and list(c48['criteria']) == list('abcdefgh')
+    acc = c48['acceptance_2026-11-26c']
+    assert list(acc['criteria']) == list('abcdefgh') and acc['results']['dtype_preserved_passes'].startswith('63/115') and acc['results']['by_protocol']['E1-B'] == '6/19'
+    assert acc['results']['main_configuration_E1B']['CQ']['pass'] is False and acc['results']['main_configuration_E1B']['LO']['pass'] is False and '0.0' in acc['criteria']['h']
+    fu = c[46]['followup_2026-11-26c']
+    assert fu['status_counts'] == {'PASS': 12, 'NOT_RUN': 9, 'FAIL': 3} and fu['by_status']['FAIL'] == ['QA05', 'QA18', 'QA19'] and len(fu['running']) == 5
+    assert c[46]['status_2026-11-26'].startswith('CLOSED 2026-11-26')   # earlier status kept
+    oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_26C
+    assert [oq[q]['decision'] for q in ('Q-52', 'Q-53', 'Q-54', 'Q-55')] == [63, 64, 65, 66] and oq['still_open'][-5:] == ['Q-51', 'Q-52', 'Q-53', 'Q-54', 'Q-55']
+    assert r.OPEN_AUTHOR_QUESTIONS_2026_11_26B['still_open'] == ['Q-20', 'Q-22', 'Q-23', 'Q-24', 'Q-51']   # the block of the second pass is kept as written
+    st = r.GRID_POLICY['execution_status_2026-11-26c']
+    assert 'check 48 PASSED' in st['meta_phase_C'] and 'execution_status_2026-11-26b' in r.GRID_POLICY
+    regs = r.all_registries()
+    assert 'open_author_questions_2026_11_26c' in regs and len(regs) == 45
+    man = r.write_registries(str(tmp_path))
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['open_author_questions_2026_11_26c'] == seeds.sha256_of(oq) and len(man) == 46
+
+
+def test_registries_rev_2026_11_26d_answers_q51_to_q55_and_check_49(tmp_path):
+    import tempo_fix.registries as r
+    from tempo_fix import seeds
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
+    pend = r.PENDING_DECISIONS
+    assert [d['id'] for d in pend] == list(range(74))
+    for i, q in zip((62, 63, 64, 65, 66), ('Q-51', 'Q-52', 'Q-53', 'Q-54', 'Q-55')):
+        assert pend[i]['author_question'] == q and pend[i]['ratified_2026-11-26d'].startswith(f'RATIFIED (a) by the author on 2026-11-26 (fourth pass; {q})')
+        assert pend[i]['status'].startswith('OPEN 2026-11-26') and len(pend[i]['options']) == 3   # status and options kept as written
+    res = pend[64]['result_2026-11-26d']
+    assert set(res['R_macro_f1']['mixed_CQ_recurrent']) == {'RNN', 'LSTM', 'GRU', 'BILSTM'} and len(res['R_macro_f1']['shared_layout_families']) == 8
+    assert max(res['R_macro_f1']['mixed_CQ_recurrent'].values()) <= max(res['R_macro_f1']['shared_layout_families'].values())
+    assert max(res['R_m3cal']['mixed_CQ_recurrent'].values()) <= max(res['R_m3cal']['shared_layout_families'].values())
+    assert res['checks']['macro_f1_facts_vs_D_max_abs'] < 1e-12 and res['checks']['m3cal_stored_vs_formula_max_abs'] < 1e-12
+    ar = r.AUTHOR_RATIFICATIONS_2026_11_26D
+    assert ar['pass'] == 'fourth' and list(ar['decisions']) == ['62', '63', '64', '65', '66'] and all(v.startswith('RATIFIED (a)') for v in ar['decisions'].values())
+    assert ar['answers_2026-11-26_fourth_pass'] == {'Q-51': '(a)', 'Q-52': '(a)', 'Q-53': '(a)', 'Q-54': '(a)', 'Q-55': '(a)'} and len(ar['conditional_follow_ups']) == 2
+    oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_26D
+    assert oq['still_open'] == ['Q-20', 'Q-22', 'Q-23', 'Q-24'] and r.OPEN_AUTHOR_QUESTIONS_2026_11_26C['still_open'][-1] == 'Q-55'   # earlier block kept as written
+    c = r.POST_MATERIALIZE_CHECKS
+    assert [x['id'] for x in c] == list(range(51)) and c[49]['status_2026-11-26d'].startswith('PENDING 2026-11-26 (fourth pass)') and list(c[49]['criteria']) == list('abcdef')
+    assert c[48]['status'].startswith('PASSED 2026-11-26 (third pass)')
+    st = r.GRID_POLICY['execution_status_2026-11-26d']
+    assert st['decisions'].startswith('62 to 66 ratified (a)') and 'execution_status_2026-11-26c' in r.GRID_POLICY
+    regs = r.all_registries()
+    assert 'author_ratifications_2026_11_26d' in regs and 'open_author_questions_2026_11_26d' in regs and len(regs) == 45
+    man = r.write_registries(str(tmp_path))
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_11_26d'] == seeds.sha256_of(ar) and len(man) == 46
+
+
+def test_registries_rev_2026_11_28_check_49_passed_and_questions_q56_to_q60(tmp_path):
+    import tempo_fix.registries as r
+    from tempo_fix import seeds
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
+    cr = r.CODE_REFERENCE
+    assert cr['commit'] == '9fc1fe5' and cr['checked_on'] == '2026-11-28' and cr['review_2026-11-28']['origin_main'] == '9fc1fe5' and cr['review_2026-11-28']['release_prep'] == 'ac520ed'
+    assert len(cr['commits_reviewed_2026-11-28']) == 11 and cr['review_2026-11-26c']['checked_on'] == '2026-11-26 (third pass)'   # history kept
+    pend = r.PENDING_DECISIONS
+    assert [d['id'] for d in pend] == list(range(74))
+    for i, q in zip((67, 68, 69, 70, 71), ('Q-56', 'Q-57', 'Q-58', 'Q-59', 'Q-60')):
+        assert pend[i]['author_question'] == q and pend[i]['status'] == 'OPEN 2026-11-28' and len(pend[i]['options']) == 3
+        assert 'not a decision' in pend[i]['recommendation'] and not any(k.startswith('ratified') for k in pend[i])
+    fu = pend[63]['followup_2026-11-28']
+    assert 'superseded by QA21 part 5' in fu['correction'] and fu['cq_extension'].startswith('NEW 2026-11-28') and len(fu['unverified']) == 4
+    assert pend[63]['ratified_2026-11-26d'].startswith('RATIFIED (a)')   # the ratification is kept as written
+    c = r.POST_MATERIALIZE_CHECKS
+    assert [x['id'] for x in c] == list(range(51)) and c[49]['status'].startswith('PASSED 2026-11-28') and list(c[49]['acceptance_2026-11-28']['criteria']) == list('abcdef')
+    assert all(v.startswith('PASSED') for v in c[49]['acceptance_2026-11-28']['criteria'].values()) and c[49]['status_2026-11-26d'].startswith('PENDING')
+    assert c[50]['status'].startswith('PENDING 2026-11-28') and list(c[50]['criteria']) == list('abcdefg') + ['conditional']
+    f46 = c[46]['followup_2026-11-28']
+    assert f46['status_counts'] == {'PASS': 18, 'FAIL': 5, 'NOT_RUN': 1} and f46['by_status']['NOT_RUN'] == ['QA14'] and set(f46['author_may_overrule']) == {'QA11', 'QA12', 'QA13', 'QA21 condition 2'}
+    assert 'followup_2026-11-26c' in c[46]   # earlier follow-up kept
+    oq = r.OPEN_AUTHOR_QUESTIONS_2026_11_28
+    assert [oq[q]['decision'] for q in ('Q-56', 'Q-57', 'Q-58', 'Q-59', 'Q-60')] == [67, 68, 69, 70, 71] and oq['still_open'][-5:] == ['Q-56', 'Q-57', 'Q-58', 'Q-59', 'Q-60']
+    assert r.OPEN_AUTHOR_QUESTIONS_2026_11_26D['still_open'] == ['Q-20', 'Q-22', 'Q-23', 'Q-24']   # earlier block kept as written
+    st = r.GRID_POLICY['execution_status_2026-11-28']
+    assert st['decisions'].startswith('no author answer in this pass') and 'execution_status_2026-11-26d' in r.GRID_POLICY
+    regs = r.all_registries()
+    assert 'open_author_questions_2026_11_28' in regs and len(regs) == 45
+    man = r.write_registries(str(tmp_path))
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['open_author_questions_2026_11_28'] == seeds.sha256_of(oq) and len(man) == 46
+
+
+def test_registries_rev_2026_12_05_recheck_and_author_answers(tmp_path):
+    """Round 38 (2026-12-05): re-check of 2026-11-30 recorded; decision 67 decided, decision 68 closed, decision 72 opened; target journal changed."""
+    import tempo_fix.registries as r
+    from tempo_fix import seeds
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
+    pend = r.PENDING_DECISIONS
+    assert [d['id'] for d in pend] == list(range(74))
+    assert pend[67]['status'] == 'OPEN 2026-11-28' and pend[67]['decided_2026-12-05'].startswith('DECIDED by the author on 2026-12-05')
+    assert 'no ablation, no re-run' in pend[67]['decided_2026-12-05'] and pend[68]['closed_2026-12-05'].startswith('CLOSED 2026-12-05: no ablation')
+    assert 'withdrawn' in pend[63]['followup_2026-12-05']['recheck_2026-11-30'] and pend[63]['ratified_2026-11-26d'].startswith('RATIFIED (a)')
+    for i in (62, 64, 65, 66):
+        assert pend[i]['recheck_2026-11-30'].startswith('figures reproduced on 2026-11-30')
+    assert pend[72]['author_question'] == 'Q-61' and pend[72]['status'] == 'OPEN 2026-12-05' and len(pend[72]['options']) == 3 and 'not a decision' in pend[72]['recommendation']
+    c = r.POST_MATERIALIZE_CHECKS
+    assert [x['id'] for x in c] == list(range(51))
+    rc = c[48]['recheck_2026-11-30']
+    assert rc['registered_passes'] == 63 and rc['delivered_passes'] == 57 and rc['folds'] == 115 and rc['by_protocol']['E1-B'] == [6, 19]
+    assert rc['ties']['folds'] == 11 and rc['ties']['by_protocol'] == {'E3': 11} and rc['ties']['strict_passes'] == 52 and rc['ties']['strict_E3'] == [24, 57]
+    rc49 = c[49]['recheck_2026-11-30']
+    assert rc49['a']['classes'] == {'all_negative': 36, 'all_positive': 29, 'mixed': 50} and rc49['a']['E1_B'] == [10, 2, 7]
+    assert rc49['a']['mixed_breakdown'] == {'zero_in_all_five': 3, 'never_positive': 4, 'never_negative': 3, 'sign_changes': 40}
+    assert rc49['files_held_over_files_listed']['qa13'] == [3, 897] and rc49['files_held_over_files_listed']['five_permutations'] == [26, 78]
+    assert c[50]['status'].startswith('PENDING 2026-11-28') and c[50]['status_2026-12-05'].startswith('the request of 2026-11-28 was never sent')
+    assert set(c[50]['criteria_2026-12-05']) == {'A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B4', 'C1', 'C2', 'waiting_for_the_author', 'dropped'}
+    ar = r.AUTHOR_RATIFICATIONS_2026_12_05
+    assert 'journal' not in ar['target_journal'] and ar['target_journal']['changed_on'] == '2026-12-05' and ar['target_journal']['regular_paper_max_pages_including_references'] == 25
+    assert 'template' not in ar['target_journal'] and sorted(ar['answers']) == ['1', '2', '3', '4', '5'] and set(ar['decisions']) == {'67', '68'}
+    oq = r.OPEN_AUTHOR_QUESTIONS_2026_12_05
+    assert oq['Q-61']['decision'] == 72 and oq['still_open'] == ['Q-20', 'Q-22', 'Q-23', 'Q-24', 'Q-58', 'Q-59', 'Q-60', 'Q-61']
+    assert r.OPEN_AUTHOR_QUESTIONS_2026_11_28['still_open'][-5:] == ['Q-56', 'Q-57', 'Q-58', 'Q-59', 'Q-60']   # earlier block kept as written
+    cr = r.CODE_REFERENCE
+    assert cr['commit'] == '9fc1fe5' and cr['checked_on'] == '2026-11-28' and cr['review_2026-11-30']['tags'] == 0 and cr['review_2026-11-30']['checked_on'] == '2026-11-30'
+    assert r.GRID_POLICY['execution_status_2026-12-05']['target_journal'].startswith('changed by the author on 2026-12-05') and 'execution_status_2026-11-28' in r.GRID_POLICY
+    regs = r.all_registries()
+    assert 'author_ratifications_2026_12_05' in regs and 'open_author_questions_2026_12_05' in regs and len(regs) == 45
+    man = r.write_registries(str(tmp_path))
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_12_05'] == seeds.sha256_of(ar) and len(man) == 46
+
+
+def test_registries_rev_2026_12_05_layout_correction():
+    """Round 38, correction of 2026-12-05: the layout text of decision 63 named a cell of the MANTIS_V2 row instead of a hash."""
+    import tempo_fix.registries as r
+    d = r.PENDING_DECISIONS[63]
+    c = d['correction_2026-12-05']['as_read_on_2026-12-05']
+    assert c['layout_sha256'].startswith('sha256:847617755f0d') and c['lo_units_recording_this_hash'] == [18, 18] and c['lo_runs_of_these_units'] == 918
+    assert c['families_sharing_feature_layout_json'] == ['RNN', 'LSTM', 'GRU', 'BILSTM', 'PATCHTST'] and c['n_dynamic_bases'] == 72
+    assert c['rows_with_the_three_coverage_families_in_dynamic_bases'] == [6, 6]
+    assert 'NO feature_layout.j' in repr({k: v for k, v in d.items() if k != 'correction_2026-12-05'})   # the text of 2026-11-28 is kept as written
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b' and len(r.PENDING_DECISIONS) == 74
+
+
+def test_registries_rev_2026_12_05b_answers_to_the_consolidated_list(tmp_path):
+    """Round 39 (2026-12-05): decisions 69 to 72 decided by the author; decision 73 (venue neutrality); second issue of the request (check 50)."""
+    import tempo_fix.registries as r
+    from tempo_fix import seeds
+    assert r.REGISTRY_REVISION == 'registries_rev_2026-12-05b'
+    pend = r.PENDING_DECISIONS
+    assert [d['id'] for d in pend] == list(range(74))
+    for i in (69, 70, 71):
+        assert pend[i]['status'] == 'OPEN 2026-11-28' and pend[i]['decided_2026-12-05b'].startswith('DECIDED by the author on 2026-12-05') and 'option (a)' in pend[i]['decided_2026-12-05b']
+    assert 'DIAG' in pend[70]['decided_2026-12-05b'] and 'Q-62' in pend[71]['decided_2026-12-05b'] and 'not rewritten' in pend[71]['decided_2026-12-05b']
+    d72 = pend[72]['decided_2026-12-05b']
+    assert pend[72]['status'] == 'OPEN 2026-12-05' and d72['option'] == '(a)' and len(d72['answers']) == 7
+    assert d72['answers']['D9 pre-submission inquiry to the Editor-in-Chief'] == 'not sent' and d72['answers']['D10 submission'].startswith('within December 2026')
+    assert pend[73]['status'].startswith('DECIDED 2026-12-05') and len(pend[73]['rule']) == 5 and 'all under tempo_fix/' in pend[73]['state_2026-12-05']['repository']
+    f67 = pend[67]['followup_2026-12-05b']
+    assert f67['manuscript'].startswith('approved by the author on 2026-12-05') and 'lines 187-203' in f67['cq_builder_code_read'] and len(f67['not_verified']) == 4
+    c50 = r.POST_MATERIALIZE_CHECKS[50]
+    assert set(c50['criteria_2026-12-05b']) == {'unchanged', 'B1', 'C2', 'E3', 'E4', 'R1', 'waiting_for_the_author', 'dropped'} and c50['status_2026-12-05b'].startswith('the request of 2026-12-05 was approved')
+    assert set(c50['criteria_2026-12-05']) == {'A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B4', 'C1', 'C2', 'waiting_for_the_author', 'dropped'}   # first issue kept as written
+    ar = r.AUTHOR_RATIFICATIONS_2026_12_05B
+    assert sorted(ar['answers']) == ['D1-D3', 'D10', 'D11', 'D12', 'D13', 'D14', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9'] and ar['answers']['D6'] == '(a)' and set(ar['decisions']) == {'69', '70', '71', '72', '73'}
+    oq = r.OPEN_AUTHOR_QUESTIONS_2026_12_05B
+    assert oq['still_open'] == ['Q-20', 'Q-22', 'Q-23', 'Q-24', 'Q-62'] and oq['Q-62']['decision'] == 71 and set(oq['answered_2026-12-05']) == {'Q-58', 'Q-59', 'Q-60', 'Q-61'}
+    assert r.OPEN_AUTHOR_QUESTIONS_2026_12_05['still_open'][-4:] == ['Q-58', 'Q-59', 'Q-60', 'Q-61']   # earlier block kept as written
+    assert r.GRID_POLICY['execution_status_2026-12-05b']['package'].startswith('venue-neutral') and 'execution_status_2026-12-05' in r.GRID_POLICY
+    regs = r.all_registries()
+    assert 'author_ratifications_2026_12_05b' in regs and 'open_author_questions_2026_12_05b' in regs and len(regs) == 45
+    man = r.write_registries(str(tmp_path))
+    assert man['registry_revision'] == 'registries_rev_2026-12-05b' and man['author_ratifications_2026_12_05b'] == seeds.sha256_of(ar) and len(man) == 46
+
+
+def test_package_names_no_publication_venue(tmp_path):
+    """Decision 73: registries.py, README.md and the export hold no name of a journal, of its template or of its submission system."""
+    import pathlib
+    import re
+    import tempo_fix.registries as r
+    acr = ['TO' + 'IS', 'TI' + 'ST']
+    pat = re.compile(r'(?<![A-Za-z])(?:' + '|'.join(acr) + r')(?![A-Za-z])|Transactions' + r' on (?:Information|Intelligent)|dl\.acm' + r'\.org|(?<![A-Za-z])A' + r'CM(?![A-Za-z])|acm' + 'art|acm' + 'small|'
+                     r'[Ii]nformation[- ][Rr]etrieval|Manuscript' + ' Central|Scholar' + 'One')
+    pkg = pathlib.Path(r.__file__).parent
+    r.write_registries(str(tmp_path))
+    files = [pkg / 'registries.py', pkg / 'README.md'] + sorted(p for p in pathlib.Path(tmp_path).iterdir() if p.is_file())
+    assert len(files) > 80
+    hits = {p.name: sorted(set(m.group(0) for m in pat.finditer(p.read_text(encoding='utf-8')))) for p in files}
+    assert {k: v for k, v in hits.items() if v} == {}

@@ -1,5 +1,135 @@
 repository: https://github.com/datachain-uit/CD3
-commit: acd11c1
+commit: 9fc1fe5
+review_2026-11-30:
+  checked_on: '2026-11-30'
+  how: git ls-remote and a clone, read only; no code of the repository executed
+  origin_main: 9fc1fe5 (unchanged; 112 commits)
+  release_prep: ac520ed (unchanged; 9 commits ahead of main, 209 files added, none
+    deleted or modified)
+  pull_request_1: open, not merged
+  tags: 0
+  delivery_readme_hash_table: 53 of 58 rows equal the committed blobs; the five rows
+    of qa13_checkpoints hold the CRLF hashes
+  added_line_scan: 33776 added lines (acd11c1 to main, plus release-prep over main),
+    0 hits of secret patterns; the record of 2026-11-28 counted 35,551 lines with
+    another base
+review_2026-11-28:
+  checked_on: '2026-11-28'
+  how: local clone fetched on 28/11/2026 (refs of origin and refs/pull/*); git only
+    read; the GitHub page of the pull request was not read (rate limited) and the
+    GitHub API is not enabled for this session
+  origin_main: 9fc1fe5
+  release_prep: ac520ed
+  pull_request_1: head ac520ed (not an ancestor of main, so not merged); merge ref
+    present (stale test merge of e21dfd0 into 45294d5), which GitHub keeps for an
+    open pull request
+  tags: none
+  main_since_acd11c1:
+  - '9fc1fe5 2026-11-27T15:41:29+07:00 Phase B unit runner: retry only the files still
+    missing after a large loose-file copy (the version used for the final re-runs
+    of the nine units)'
+  - '45294d5 2026-11-26T20:28:33+07:00 MQ08 dtype finding: scripts of the 24/11 dtype-preserved
+    negative-control checks (12-fold main, 115-fold all configurations, five permutations)'
+  release_prep_commits:
+  - ac520ed 2026-11-28T00:38:34+07:00 Builder of the version 5 QA table (QA14 note
+    with the Databricks audit tables)
+  - f64cdd4 2026-11-27T23:18:25+07:00 QA13 checkpoint coverage scripts and the builder
+    of the version 4 QA table
+  - 3165352 2026-11-27T17:39:52+07:00 Scripts of the QA extensions (Mantis link extension,
+    QA14 on the views, QA21 five parts, QA23 LO review table, QA table builders v2
+    and v3)
+  - 'e21dfd0 2026-11-27T15:31:03+07:00 QA prediction audit: fill pass and merge scripts
+    for the two LO seed-42 units that were incomplete in the first pass'
+  - 67bccb2 2026-11-27T08:42:48+07:00 Delivery scripts of 26-27/11/2026 (QA tables
+    and extra QA checks, prediction audit, static layout and radius fallback, slices
+    and per-class package, LO proxy provenance, S2 seed 44, errata); machine paths
+    replaced by environment variables
+  - 48890d6 2026-11-26T20:33:18+07:00 Release asset plan (sizes, sha256, options)
+    and cross-reference in the release review
+  - '3174942 2026-11-26T20:32:34+07:00 Release review: machine paths, user name, credentials,
+    identifiers in the meta-dataset tables, open decisions for the author'
+  - 'f56bb82 2026-11-26T20:31:27+07:00 Meta-level analysis: negative-control driver,
+    frozen configurations, post hoc check, environment of record, README for readers,
+    MQ08 dtype-finding scripts'
+  - 'b46ec9f 2026-11-26T20:29:58+07:00 Add the meta-level analysis packages unchanged:
+    metamodel 0.3.1 and tempo_fix registry rev 2026-11-26b (tree equals handoff_2026-11-26_tree_sha256.txt)'
+  file_status:
+    release_prep_vs_main:
+      A: 209
+    main_since_acd11c1:
+      A: 12
+      M: 1
+  gitattributes:
+  - metamodel/** -text
+  - tempo_fix/** -text
+  - tools/delivery_20261126/** text eol=lf
+  added_line_scan_writing_side:
+    main_since_acd11c1:
+      added_lines: 327
+      pattern_hits: 0
+    release_prep_vs_main:
+      added_lines: 35224
+      pattern_hits: 0
+  delivery_readme_hash_table: '53/58 rows equal to the committed blob; the five rows
+    of qa13_checkpoints list the CRLF hash of an LF blob: qa13_checkpoints/s1_pick_sources.py
+    listed acb55356..., committed 689a6054...; qa13_checkpoints/s2_scan_tars.py listed
+    371e6b22..., committed 264b23bd...; qa13_checkpoints/s2b_rescan_errors.py listed
+    b0f4a699..., committed 248ebf16...; qa13_checkpoints/s3_build_coverage.py listed
+    8d697ac8..., committed 006ca86d...; qa13_checkpoints/tarlist.py listed 9c77f331...,
+    committed a57f7ea2...'
+  review_scope: README of release_prep_review_20261126 lists 45294d5 (main) and b46ec9f,
+    f56bb82, 3174942, 48890d6 (release-prep); 9fc1fe5 (main) and 67bccb2, e21dfd0,
+    3165352, f64cdd4, ac520ed (release-prep) were pushed later and are covered only
+    by the statement of the progress report of 28/11
+  registry_in_the_repository: release-prep holds tempo_fix registry rev 2026-11-26b
+    (commit b46ec9f); the writing side is at rev 2026-11-28
+commits_reviewed_2026-11-28:
+- '9fc1fe5 2026-11-27T15:41:29+07:00 Phase B unit runner: retry only the files still
+  missing after a large loose-file copy (the version used for the final re-runs of
+  the nine units)'
+- '45294d5 2026-11-26T20:28:33+07:00 MQ08 dtype finding: scripts of the 24/11 dtype-preserved
+  negative-control checks (12-fold main, 115-fold all configurations, five permutations)'
+- ac520ed 2026-11-28T00:38:34+07:00 Builder of the version 5 QA table (QA14 note with
+  the Databricks audit tables)
+- f64cdd4 2026-11-27T23:18:25+07:00 QA13 checkpoint coverage scripts and the builder
+  of the version 4 QA table
+- 3165352 2026-11-27T17:39:52+07:00 Scripts of the QA extensions (Mantis link extension,
+  QA14 on the views, QA21 five parts, QA23 LO review table, QA table builders v2 and
+  v3)
+- 'e21dfd0 2026-11-27T15:31:03+07:00 QA prediction audit: fill pass and merge scripts
+  for the two LO seed-42 units that were incomplete in the first pass'
+- 67bccb2 2026-11-27T08:42:48+07:00 Delivery scripts of 26-27/11/2026 (QA tables and
+  extra QA checks, prediction audit, static layout and radius fallback, slices and
+  per-class package, LO proxy provenance, S2 seed 44, errata); machine paths replaced
+  by environment variables
+- 48890d6 2026-11-26T20:33:18+07:00 Release asset plan (sizes, sha256, options) and
+  cross-reference in the release review
+- '3174942 2026-11-26T20:32:34+07:00 Release review: machine paths, user name, credentials,
+  identifiers in the meta-dataset tables, open decisions for the author'
+- 'f56bb82 2026-11-26T20:31:27+07:00 Meta-level analysis: negative-control driver,
+  frozen configurations, post hoc check, environment of record, README for readers,
+  MQ08 dtype-finding scripts'
+- 'b46ec9f 2026-11-26T20:29:58+07:00 Add the meta-level analysis packages unchanged:
+  metamodel 0.3.1 and tempo_fix registry rev 2026-11-26b (tree equals handoff_2026-11-26_tree_sha256.txt)'
+review_2026-11-26c:
+  checked_on: 2026-11-26 (third pass)
+  origin: 'git ls-remote: HEAD and refs/heads/main only, both at acd11c1ec6671105675e33720cfbddf5dc3e7a14;
+    110 commits (public page: 110); no other branch, no tag, no pull request ref'
+  state: 'unchanged since 24/11: no LICENSE, no metamodel/ or tempo_fix/ directory,
+    no release-prep branch'
+  local_commits_of_the_team: the deliveries of 26/11 cite 45294d5 (code_commit of
+    qa_outcomes_release_r2.csv; tools/mq08_dtype_finding/ for the scripts of the MQ08
+    finding; HEAD named in the README of B.3/B.4); this commit is not on origin/main;
+    the team reports a local release-prep worktree, not pushed
+  line_endings: the sha256 of the phase C controller written in the README of check
+    48 (09abd1bc2f2e...) is the CRLF working copy on Windows; the blob committed at
+    acd11c1 has 2386e986380b... (LF); run_metamodel_single_core.py has 965aedcab9b3...
+    in both
+  not_in_repository_2026-11-26c:
+  - scripts of B.2 (run_qa_release_r2.py, build_qa_outcomes_csv.py)
+  - scripts of B.3 and B.4 (four, in the delivery folder only)
+  - 'builder of the merged slices and per-class package (D): not delivered'
+  - tools/mq08_dtype_finding/ (committed locally at 45294d5)
 review_2026-11-26b:
   checked_on: 2026-11-26 (second pass)
   origin: origin/main at acd11c1, unchanged since the first pass of 26/11 (110 commits,
@@ -402,10 +532,13 @@ team_registry_revision_2026-11-13: registries_rev_2026-11-10_d18_mantis_clean in
   @ 7cad8b1 (2b17334); export registry_export_repo_20261110 on the Drive, not compared
 not_copied_2026-11-13: the Drive is not reachable from the writing-side machines in
   this session; only six mm_hypotheses.csv were rebuilt and hash-matched; see input/results/_pending_drive_packages_2026-11-13.json
-commit_subject: Add phase C execution and delivery tooling
-commit_full: acd11c1ec6671105675e33720cfbddf5dc3e7a14
-checked_on: '2026-11-26'
-previous_reference: ecad59d (checked 2026-11-24)
+commit_subject: 'Phase B unit runner: retry only the files still missing after a large
+  loose-file copy (the version used for the final re-runs of the nine units)'
+commit_full: 9fc1fe5
+checked_on: '2026-11-28'
+previous_reference: acd11c1 (checked 2026-11-26)
+previous_reference_full: acd11c1ec6671105675e33720cfbddf5dc3e7a14
+previous_reference_2026-11-26: ecad59d (checked 2026-11-24)
 previous_reference_2026-11-24: fc361b6 (checked 2026-11-21, unchanged on 2026-11-23)
 previous_reference_2026-11-21: 6274591 (checked 2026-11-20)
 previous_reference_2026-11-20: cb575df (checked 2026-11-16)

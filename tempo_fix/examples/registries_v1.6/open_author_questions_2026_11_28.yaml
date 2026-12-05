@@ -1,0 +1,42 @@
+Q-56:
+  decision: 67
+  topic: label-proxy handling after the provenance statement (exemption after review,
+    review notes, QA21 and QA23 readings; LO and CQ)
+  recommendation: (a)
+Q-57:
+  decision: 68
+  topic: labelled ablation of the coverage families (GRU, seed 43, model input only)
+  recommendation: (a)
+Q-58:
+  decision: 69
+  topic: QA14 stays NOT_RUN; supplementary evidence; estimate of a full run
+  recommendation: (a)
+Q-59:
+  decision: 70
+  topic: roles and reason codes of the errata (evpool_* as DIAG)
+  recommendation: (a)
+Q-60:
+  decision: 71
+  topic: publication of the repository (personal paths, docs/, licence, terms of the
+    source dataset, Release assets, tag)
+  recommendation: (a)
+for_the_author_2026-11-28:
+- forward Yeu_cau_doi_code_2026-11-28.docx to the code team (items A to D do not wait
+  for an answer; item E waits for Q-56 to Q-60)
+- 'check 49 passed; QA table version 5: {''PASS'': 18, ''FAIL'': 5, ''NOT_RUN'': 1}'
+- 'new finding: two CQ coverage families outside decision 21 are imputer predictors
+  in the six CQ states with predictors (decision 63 followup_2026-11-28)'
+- the writing side accepted QA11, QA12, QA13 (file level) and the literal reading
+  of QA21 condition 2; the author may overrule (check 46 followup_2026-11-28)
+- 'release r3: decision 66 (a) stands (errata, no new release), the team asked again
+  in its report'
+still_open:
+- Q-20
+- Q-22
+- Q-23
+- Q-24
+- Q-56
+- Q-57
+- Q-58
+- Q-59
+- Q-60

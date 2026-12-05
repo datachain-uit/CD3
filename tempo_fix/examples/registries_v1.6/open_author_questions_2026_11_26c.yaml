@@ -1,0 +1,38 @@
+Q-52:
+  decision: 63
+  summary: 'QA23: LO coverage columns and CQ W2 columns; (a) provenance first, then
+    a reviewed exemption and a labelled ablation; (b) correct the contract; (c) retrain.
+    Recommendation of the writing side: (a)'
+Q-53:
+  decision: 64
+  summary: 'mixed static layouts of the CQ recurrent families: (a) labelled descriptive
+    sensitivity from the facts; (b) statement only; (c) drop seed 42 of the four families
+    from the means. Recommendation of the writing side: (a)'
+Q-54:
+  decision: 65
+  summary: 'push of the local commits of the team: (a) after the review of C.6, push
+    main and release-prep and open the pull request; (b) nothing before the licence;
+    (c) evidence scripts only. Recommendation of the writing side: (a)'
+Q-55:
+  decision: 66
+  summary: 'QA18 and QA19 of release r2: (a) errata files beside r2; (b) release r3;
+    (c) report as is. Recommendation of the writing side: (a)'
+answered_2026-11-26_third_pass: {}
+for_the_author_2026-11-26c:
+- 'check 48 passed (a) to (h): the dtype-preserved negative control of the environment
+  of record passes in 63 of 115 folds and in 6 of 19 on the verdict protocol E1-B;
+  in the main configuration it fails on both tasks of E1-B'
+- 'the QA table of release r2 is partial: 12 PASS, 3 FAIL, 9 NOT_RUN'
+- the public repository did not change; the deliveries cite a local commit
+- every Radius-SMOTE pipeline generates more than half of its synthetic rows through
+  the nearest-neighbour fallback, in every task and seed
+still_open:
+- Q-20
+- Q-22
+- Q-23
+- Q-24
+- Q-51
+- Q-52
+- Q-53
+- Q-54
+- Q-55

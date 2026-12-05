@@ -60,8 +60,36 @@
     "LO": "unchanged; the v2-contract replay launcher exists (0851aed) but no v2 cell was reported",
     "numbers": "descriptive; no package in input/results/"
   },
+  "execution_status_2026-11-28": {
+    "decisions": "no author answer in this pass; opened: 67 (Q-56), 68 (Q-57), 69 (Q-58), 70 (Q-59), 71 (Q-60); open: Q-20, Q-22, Q-23, Q-24, Q-56 to Q-60",
+    "base_tier": "unchanged: 1,836 runs; QA table version 5 of release r2: {'PASS': 18, 'FAIL': 5, 'NOT_RUN': 1}; LO and CQ inputs hold phase-suffixed catalogue-coverage columns that the registered rule flags (decision 67)",
+    "meta_phase_C": "unchanged; five-permutation table accepted (check 49 (a)); none of the 54 UNASSIGNED columns is a phase C feature",
+    "release_qa": "release r2 stays the release of record; errata delivered (decision 70 for the roles)",
+    "repository": "origin/main 9fc1fe5, release-prep ac520ed, pull request 1 open and not merged, no tag (check 49 (d)); clean-up and licence open (decision 71)",
+    "manuscript": "unchanged (Method v0.5.1, Online Resource 1 v0.2)",
+    "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261128/checks/r36_facts.json"
+  },
+  "execution_status_2026-11-26d": {
+    "decisions": "62 to 66 ratified (a) on 26/11 (fourth pass); open: Q-20, Q-22, Q-23, Q-24 and the four repository decisions of the author; two follow-ups of decision 63 come back to the author",
+    "base_tier": "unchanged; sensitivity of decision 64 (labelled, descriptive): MacroF1: the four mixed-layout CQ recurrent families 0.8028 to 0.9791, the eight shared-layout families 0.8220 to 0.9928; M3 cal: 0.8418 to 1.0006 against 0.7569 to 1.0090; no mixed-layout family lies above the largest shared-layout value; the mean signed difference of seed 42 from the mean of seeds 43 and 44 is at most 0.00121 (MacroF1) and 0.00083 (M3 cal) in absolute value",
+    "meta_phase_C": "unchanged; the five-permutation table of the negative control requested (check 49 (a))",
+    "release_qa": "release r2 stays the release of record; errata files and QA table version 2 requested (check 49 (c), (e))",
+    "repository": "origin/main still at acd11c1 when checked again in the fourth pass; push requested after the review of C.6 (check 49 (d))",
+    "manuscript": "unchanged (Method v0.5.1, Online Resource 1 v0.2)",
+    "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261126d/checks/r35d_facts.json"
+  },
+  "execution_status_2026-11-26c": {
+    "decisions": "no author decision in this pass; opened: 63 (Q-52), 64 (Q-53), 65 (Q-54), 66 (Q-55); open: Q-20, Q-22, Q-23, Q-24, Q-51, Q-52, Q-53, Q-54, Q-55",
+    "base_tier": "unchanged: 1,836 runs; static layouts of the 36 units delivered (four layouts; CQ seed 42 recurrent families 13 or 12 static fields, other CQ units 11, LO 13); Radius-SMOTE fallback rate above 0.50 in all 144 rows of the six files",
+    "meta_phase_C": "accepted (check 47), tables unchanged; negative control re-run alone by the team with metamodel 0.3.1 in the environment of record: check 48 PASSED (dtype-preserved 63/115, E1-B 6/19)",
+    "release_qa": "QA outcomes of release r2 delivered in part: 12 PASS, 3 FAIL, 9 NOT_RUN (check 46, followup_2026-11-26c)",
+    "slices_per_class": "merged package of the 36 units delivered; ALL rows equal to the accepted facts (14688/14688)",
+    "repository": "origin/main at acd11c1, unchanged; deliveries cite the local commit 45294d5 (decision 65, Q-54)",
+    "manuscript": "unchanged (Method v0.5.1, Online Resource 1 v0.2); the comments [PENDING check 48], [OPEN python-version], [OPEN layout], [OPEN radius-rates] can be resolved at the next writing step",
+    "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261126c/checks/r35_facts.json"
+  },
   "execution_status_2026-11-26b": {
-    "decisions": "59 (b), 60 (a), 61 (a) ratified on 26/11 (second pass); Method v0.5 and Online Resource 1 v0.1 approved; no pre-submission inquiry to TOIS; opened: 62 (Q-51); open: Q-20, Q-22, Q-23, Q-24, Q-51",
+    "decisions": "59 (b), 60 (a), 61 (a) ratified on 26/11 (second pass); Method v0.5 and Online Resource 1 v0.1 approved; no pre-submission inquiry to the target journal; opened: 62 (Q-51); open: Q-20, Q-22, Q-23, Q-24, Q-51",
     "base_tier": "unchanged: 1,836 runs on the three registered seeds",
     "meta_phase_C": "accepted (check 47), tables unchanged; the negative control is re-run alone by the team with metamodel 0.3.1 (check 48, PENDING)",
     "exploratory_run": "still not opened by the writing side; not used anywhere",
@@ -194,5 +222,20 @@
     "LO": "F1 seed-42 grid under the v2 13-field contract COMPLETE (lo_static_v2_seed42_20261026: 204 runs at runner b0e5ae1, 1,632 evaluation facts, four family audits with 408 sanity / 120 S_leak / 1,224 slice / 1,224 per-class / 3,672 bootstrap / 51 checkpoint rows each; BiLSTM in LO_static_v2_closure_20261028.tar.gz, sha256 9108...40d3; cohort audit 68/68 family x pipeline, 96 cells each, 0 duplicate hashes; prefix audit 409,508 rows per phase, 189,192,696 future cells null, 39/39 static parity checks). Decision 20 (a-v2) and decision 24 (b) were executed by the team before ratification. Versus r3 (15-field historical layout, NVML): family TEST means move by at most 0.007 in macro-F1 / balanced accuracy / M3 and 0.029 in recall E; the W1 VALIDATION - TEST macro-F1 gap stays +0.140 / +0.192 / +0.219 / +0.236 (P1-P4), W2 +0.004..+0.011, W3 -0.061..-0.073; recall E on W1 TEST is 0 in 96% of the 272 cells (max 0.002); s_leak TEST 0.1615, VALIDATION 0.1425. Paired replay LO/W1/V0/RNN/seed 42: baseline b0e5ae1 vs replay 29da3b2 (both after 044d6c7), epoch 4 both, exact probability equality on 8 split x phase files: determinism shown, loop equivalence not",
     "runs": "primary seed-42 cells: CQ F1 204 + LO F1 v2 204 + PatchTST V0 pilot 3 (reusable only under decision 25) = 411 of 1,530 (D-N3 (A)); archived evidence: LO historical 204, LO NVML r3 204, D23 2, ablation 4, replays 2",
     "numbers": "descriptive; the 28/10 report pair is reproducible only from an uncommitted builder (check 28); no package in input/results/"
+  },
+  "execution_status_2026-12-05": {
+    "base_tier": "unchanged: 1,836 runs",
+    "meta_tier": "unchanged: ten phase C configurations; registered negative control of check 48",
+    "records": "the figures of revisions 2026-11-26c, 2026-11-26d and 2026-11-28 were recomputed on 2026-11-30 and agree; the review marker is removed",
+    "decisions": "answers of the author of 2026-12-05: author_ratifications_2026_12_05",
+    "target_journal": "changed by the author on 2026-12-05; the name is kept in the records of the writing side, outside this package",
+    "numbers": "every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json"
+  },
+  "execution_status_2026-12-05b": {
+    "base_tier": "unchanged: 1,836 runs",
+    "meta_tier": "unchanged: ten phase C configurations; registered negative control of check 48",
+    "decisions": "answers of the author of 2026-12-05 to the consolidated list (author_ratifications_2026_12_05b): decisions 69, 70, 71 and 72 decided; decision 73 (venue neutrality)",
+    "writing": "option (a) of decision 72: Method v0.6 with a problem-setting section and Online Resource 1 v0.4 are written next",
+    "package": "venue-neutral from this revision (decision 73)"
   }
 }

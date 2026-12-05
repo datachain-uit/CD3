@@ -1164,8 +1164,8 @@
   status_2026-11-13: 'M-15 delivered on 2026-11-13, inside the 14/11 gate: the lateness
     fallback (C1, C4, C5) is not triggered; the primary configuration supports no
     hypothesis at seed 42 -> decision 44'
-  topic: 'phase-1 scope of the TOIS submission (2026-11-04, deadline 2026-11-20):
-    D-N3 (A) of 2026-10-24 asked for 2 tasks x 3 master seeds x (F1 + F2); the primary
+  topic: 'phase-1 scope of the submission (2026-11-04, deadline 2026-11-20): D-N3
+    (A) of 2026-10-24 asked for 2 tasks x 3 master seeds x (F1 + F2); the primary
     seed-42 facts on 04/11 are CQ F1 R4 (1,632 cells), LO F1 static-v2 (1,632 cells)
     and F2 PatchTST CQ V0-V6 (168 cells); seeds 43/44 need the 144 S2 runs of decision
     32 and their F1/F2 cells, V7-V16 and LO F2 are not run, and the meta layer (assemble
@@ -1197,15 +1197,15 @@
     export lo_static_v2_grid_seed42_20261102 (1,632 LO cells); facts package cq_patchtst_v0_v6_full_facts_20261103
     (168 sanity cells); milestones in Yeu_cau_tang_meta_doi_code_2026-11-04.docx'
   resolution: 'RATIFIED (scope (c) of 04/11, amends D-N3 (A)) by the author on 2026-11-04:
-    the phase-1 submission (TOIS, deadline 2026-11-20) uses seed 42 only, F1 of both
-    tasks (CQ R4 1632 cells; LO static-v2 1632 cells) and F2 PatchTST CQ V0-V6 (168
-    cells); the meta layer (assemble + MM0-MM6) is run by the team on these facts
-    with planned_seeds = [42] (M-13 F0 CQ / S0 profile / Z_M by 2026-11-09 together
-    with M-14 assemble; M-15 run by 2026-11-12); if M-15 is later than 2026-11-14
-    the paper falls back to reporting C1, C4, C5 only; seeds 43/44, V7-V16 and LO
-    F2 move to the full release (phase 2); every hypothesis test in phase 1 uses cluster
-    bootstrap over cells/offering units and no across-seed variance decomposition
-    [Ra_soat_tien_do_2026-11-04 §1; Method v0.4; Yeu_cau_tang_meta_doi_code_2026-11-04.docx]'
+    the phase-1 submission (deadline 2026-11-20) uses seed 42 only, F1 of both tasks
+    (CQ R4 1632 cells; LO static-v2 1632 cells) and F2 PatchTST CQ V0-V6 (168 cells);
+    the meta layer (assemble + MM0-MM6) is run by the team on these facts with planned_seeds
+    = [42] (M-13 F0 CQ / S0 profile / Z_M by 2026-11-09 together with M-14 assemble;
+    M-15 run by 2026-11-12); if M-15 is later than 2026-11-14 the paper falls back
+    to reporting C1, C4, C5 only; seeds 43/44, V7-V16 and LO F2 move to the full release
+    (phase 2); every hypothesis test in phase 1 uses cluster bootstrap over cells/offering
+    units and no across-seed variance decomposition [Ra_soat_tien_do_2026-11-04 §1;
+    Method v0.4; Yeu_cau_tang_meta_doi_code_2026-11-04.docx]'
   status_2026-11-09: 'milestone 2026-11-09 missed for M-14: M-13 was delivered on
     08/11 (cross_task_meta/work_in_progress/m13_inputs_phase1_20261108: S0 profile
     48 rows, Z_M 5 rows, F0 CQ_PARTIAL_TRIAD 24 rows; check 40) but the team reports
@@ -2220,3 +2220,674 @@
     else
   author_question: Q-51
   status: OPEN 2026-11-26
+  ratified_2026-11-26d: 'RATIFIED (a) by the author on 2026-11-26 (fourth pass; Q-51):
+    Online Resource 1 reports, beside the registered control, the labelled exploratory
+    table of five permutations, each fitted with the five learner seeds, for the ten
+    configurations; the main text keeps the registered control of check 48; the code
+    team runs option --permutations 5 of the control-only command into a new folder
+    (request of 26/11, third pass, version 2, item A1; acceptance in check 49 (a))'
+  recheck_2026-11-30: 'figures reproduced on 2026-11-30 from the files of the code
+    team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json):
+    the five-permutation table has 575 rows, all labelled exploratory; per fold the
+    control is lower than the model in all five permutations in 36 folds, higher in
+    all five in 29, mixed in 50; of the mixed folds 3 are zero in all five permutations,
+    4 are never positive, 3 are never negative and 40 change sign; E1-B: 10 / 2 /
+    7, without zeros; the option (a) chosen by the author stands'
+- id: 63
+  topic: 'label-proxy linkage audit QA23 (2026-11-26, third pass; figures of the progress
+    report of the team, not yet in a file): LO fails in 12 of 12 slices (6 to 42 features
+    with |rho| >= 0.5 per phase without a review note; largest |rho| 0.64 to 0.92);
+    the contract lo_proxy_contract_v3 lists 19 proxy fields to exclude, phase-suffixed
+    variants included, while the exclusion code (LO_LABEL_PROXY_COLUMNS) matches unsuffixed
+    names only, so the families video_catalog_coverage, problem_catalog_coverage and
+    problem_score_catalog_coverage of the four phases are in the input layout of the
+    18 LO units (one layout hash); CQ fails in 4 of 12 slices (window W2, P1 to P4;
+    video_* and segment_* columns with 98 to 497 non-null training values); no proxy
+    among the imputer predictors in 24 of 24 slices; the effect on any result is not
+    measured'
+  options:
+  - (a) keep the runs; the team first states the provenance of the three LO coverage
+    families (definition, source, time window against the phase cutoff); if every
+    column uses prefix data only, the author registers a reviewed exemption for them
+    and a minimum-sample rule (or review notes) for the CQ W2 columns, as decision
+    21 did for CQ; QA23 is reported as failed and reviewed; a labelled ablation without
+    the coverage columns on one LO family and one seed measures the effect, if the
+    author accepts its cost
+  - (b) correct the LO contract to the executed layout (the suffixed coverage columns
+    become allowed features) with a written justification; no ablation
+  - (c) treat the layout as a breach of the contract and retrain the LO grid without
+    the columns (918 runs; not feasible before the December submission)
+  recommendation: '(a): the provenance statement is cheap and decides whether there
+    is leakage at all; an exemption after review follows the precedent of decision
+    21; the ablation gives the reader the size of the effect; (b) changes a contract
+    after the results are known; (c) does not fit the submission date. Recommendation
+    of the writing side, not a decision'
+  blocks:
+  - any sentence of the paper that says the LO inputs exclude label proxies
+  - QA23 in item S2 of Online Resource 1 and section 5.2
+  - absolute LO performance figures without a note
+  does_not_block: the meta tier tables, check 48, the Experiments outline
+  author_question: Q-52
+  status: OPEN 2026-11-26 (third pass)
+  ratified_2026-11-26d: 'RATIFIED (a) by the author on 2026-11-26 (fourth pass; Q-52):
+    the runs are kept; the code team first states the provenance of the three LO coverage
+    families (definition, source, time window against the phase cutoff) and delivers
+    the QA23 files of both tasks (item P; check 49 (b)); if every column uses prefix
+    data only, the author registers a reviewed exemption for them and a minimum-sample
+    rule or review notes for the CQ W2 columns, as decision 21 did for CQ, and QA23
+    is reported as failed and reviewed; the labelled ablation (one LO family, one
+    seed, 51 cells without the coverage columns) runs only after the author accepts
+    the cost estimated by the team; if a column uses information after the phase cutoff,
+    the scope of the paper for LO returns to the author'
+  followup_2026-11-28:
+    date: '2026-11-28'
+    source: item P (p_lo_catalog_coverage_provenance_20261127, 19 files, sha256 equal
+      to the list of the team) and QA21 part 5 of the QA table version 5 (qa21_c_imputer_predictors_by_state.csv)
+    provenance_outcome: 'on the code and data read, no column uses information after
+      the phase cutoff; the three families are prefix versions of the components of
+      the LO label, hence the high correlation; the contract excludes them with their
+      phase variants, the code does not; code: video_catalog_coverage: build_scenario_phase_features.py
+      line 242; problem_catalog_coverage: line 309; problem_score_catalog_coverage:
+      line 310; select_events_until_cutoff: lines 189-205 (filter availability_time
+      <= cutoff_time of the phase, lines 201-202); commit: 609751a (2026-10-03); exclusion_list:
+      imputation_core/wide_imputation.py lines 38-55 (LO_LABEL_PROXY_COLUMNS, exact
+      unsuffixed names, commit 505ff14); line 140 match by c not in excluded (commit
+      d558de3); fit_layout: model/data.py lines 100-143 (no label-proxy list; every
+      numeric phase-suffixed column except identity and label)'
+    empirical: '643 courses, 0 with more than one denominator; 409508 test enrollments
+      with prefix-consistent values (0 differences); LO score_sum decreases between
+      phases {''P1->P2'': 57, ''P2->P3'': 208, ''P3->P4'': 129} explained by submissions
+      with negative scores (monotone_violation_probe.csv)'
+    abs_rho_P4:
+      problem_catalog_coverage: 0.82 / 0.81 / 0.64 (W1/W2/W3)
+      problem_score_catalog_coverage: 0.90 / 0.88 / 0.92
+      video_catalog_coverage: 0.46 / 0.60 / 0.69 (W1 only 13 observations)
+      source: p/provenance_lo_catalog_coverage.md section 0 item 5
+    unverified:
+    - semantics of score and submit_time in the raw user-problem.json (verbal confirmation
+      of the team on 27/11/2026, not checked on the raw table)
+    - course catalogue (course.json, problem.json) fixed during the term (assumption)
+    - the step that builds the phase views from the cumulative table (only the values
+      of the views were checked)
+    - the Drive copy of proxy_feature_contract (the local copy was used)
+    layout: the six LO model families share layout NO feature_layout.j... (72 dynamic
+      bases); the three families are in the input of RNN, LSTM, GRU, BILSTM, PATCHTST,
+      MANTIS_V2; MANTIS_V2 has no feature_layout.json; adapters/W1/channel_adapter.json
+      lists 148 channels including the three families (README_p.md)
+    imputer_predictors: 'QA21 part 5 read the fitted imputers of the 12 S1 states
+      with predictors (V9 ExtraTrees, V13 MICE; sha256 of each file equal to preprocessor_sha256
+      of its manifest): under the registered phase-variant rule LO problem_catalog_coverage,
+      problem_score_catalog_coverage, video_catalog_coverage in 6/6 LO states; CQ
+      commented_resource_catalog_coverage, video_catalog_coverage in 6/6 CQ states
+      after the exemption of decision 21'
+    cq_extension: 'NEW 2026-11-28: video_catalog_coverage and commented_resource_catalog_coverage
+      are ratios to the course catalogue (rule (a) of is_label_proxy) and are not
+      among the eight bases exempted by decision 21; they are imputer predictors in
+      the six CQ states with predictors; the CQ dictionary used by QA23 gives their
+      phase-suffixed names flagged_by_rule 0; the CQ model layout was not opened in
+      the deliveries; by the code statement of item P (fit_layout keeps every numeric
+      phase-suffixed column except identity and label columns) they are expected in
+      the CQ model inputs; the registered primary CQ regime CQ_RAW_EARLY holds no
+      catalogue ratio except the exempted ones'
+    correction: the figure 'no proxy among the imputer predictors in 24 of 24 slices'
+      in the topic of this decision came from QA23, which built the predictor check
+      from an assumed dictionary that flags unsuffixed names only; it is superseded
+      by QA21 part 5 (proxies under the registered rule in 12 of 12 states with predictors)
+    next: the conditional steps of the ratified option (a) are put to the author as
+      decision 67 (exemption after review, Q-56) and decision 68 (ablation, Q-57)
+  followup_2026-12-05:
+    recheck_2026-11-30: 'on the code read on the public repository (origin/main 9fc1fe5)
+      the numerators of the three LO coverage families use events up to the phase
+      cutoff only (LO/Feature_extraction_LO/features/build_scenario_phase_features.py,
+      select_events_until_cutoff, lines 189-205; formulas at lines 242, 309, 310);
+      the statement that the label leaked into the inputs has no support in the evidence
+      and was withdrawn; the fact that remains predates the passes of 2026-11-26 to
+      2026-11-28: the design document (Meta-Dataset-Report v1.9.1, section 2.6, Table
+      12) and the comment of the original exclusion code (imputation_core/wide_imputation.py)
+      state the exclusion, the exclusion matches names without a phase suffix only
+      (LO: exact names; CQ: an expression anchored at the end of the name, applied
+      to CQ only), and model/data.py fit_layout holds no proxy list; it is a difference
+      between the description and the executed inputs, not a leak'
+    unverified: the four points listed by the provenance statement of the code team
+      stay unverified; the model-input membership of the two CQ families awaits the
+      CQ layout files (request of 2026-12-05, item B1)
+    decision: decision 67 decided_2026-12-05; decision 68 closed_2026-12-05
+  correction_2026-12-05:
+    what: the 'layout' text written into this decision on 2026-11-28 names 'NO feature_layout.j...'
+      as the layout shared by the six LO model families; that string is the layout_sha256
+      cell of the MANTIS_V2 row of lo_feature_layout_by_family.csv (a note that this
+      family has no feature_layout.json), not a hash; the text of 2026-11-28 is kept
+      as written
+    as_read_on_2026-12-05:
+      families_sharing_feature_layout_json:
+      - RNN
+      - LSTM
+      - GRU
+      - BILSTM
+      - PATCHTST
+      layout_sha256: sha256:847617755f0d0190efdc52ecada53772f24117e7034885e3432f609b604e17d1
+      n_dynamic_bases: 72
+      n_static_columns: 13
+      n_mask_dynamic_columns: 280
+      lo_units_recording_this_hash:
+      - 18
+      - 18
+      lo_runs_of_these_units: 918
+      mantis_v2_row:
+        layout_sha256_cell: NO feature_layout.json in the Mantis result tar; sha256
+          of c
+        n_dynamic_bases: 78
+        n_mask_dynamic_columns: 70
+        note: the family receives the arrays of model.data.transform_frame through
+          its channel adapter
+      rows_with_the_three_coverage_families_in_dynamic_bases:
+      - 6
+      - 6
+      also_in_dynamic_bases_in_every_row:
+      - commented_resource_catalog_coverage
+      - course_problem_count
+      - course_problem_full_score_sum
+    consequence: none for decision 67 (decided_2026-12-05) and none for any figure;
+      the statement that every LO model family has the three coverage families in
+      its dynamic input stands
+    sources:
+    - input/results/GD1_lo_coverage_provenance_20261127/team/lo_feature_layout_by_family.csv
+    - input/results/GD1_static_layout_radius_fallback_3seeds_20261126/team/static_layout_by_unit.csv
+    found: 2026-12-05, while the records of round 38 were updated
+- id: 64
+  topic: 'mixed static layouts across seeds in the CQ recurrent families (B.3, 2026-11-26):
+    the CQ F1 runs of seed 42 are the historical batch (RNN and LSTM 13 static fields
+    with split_rule_version and timeline_source; GRU and BILSTM 12 with timeline_source),
+    seeds 43 and 44 use the current 11 fields; timeline_source carries information
+    (three values) that 32 of the 36 units do not see; tr_n_features_static of the
+    release comes from the S0 profile; the team does not re-run the 204 runs; the
+    effect on the three-seed means is not measured'
+  options:
+  - '(a) the writing side computes a labelled descriptive sensitivity from the delivered
+    facts (no training): for the four CQ recurrent families, the per-cell distance
+    between seed 42 and the mean of seeds 43 and 44 against the distance between seeds
+    43 and 44 (MacroF1, M3 cal), compared with the same quantity in the families whose
+    seeds share a layout; result in item S1 and in the threats'
+  - (b) item S1 and the threats state the mixed layout without an analysis
+  - (c) seed 42 of the four CQ recurrent families leaves the three-seed means (changes
+    the tables of decision 46 (b))
+  recommendation: '(a): it costs minutes, uses only accepted facts, and tells the
+    reader whether the layout difference is visible against the seed-to-seed spread;
+    (c) removes a third of the replication of four families. Recommendation of the
+    writing side, not a decision'
+  blocks:
+  - the sentence on static fields in item S1 of Online Resource 1
+  - the threats paragraph on the base tier
+  does_not_block: everything else
+  author_question: Q-53
+  status: OPEN 2026-11-26 (third pass)
+  result_2026-11-26d:
+    what: labelled descriptive sensitivity of the mixed static layouts (writing side,
+      after the runs, accepted facts only, no training)
+    statistic: R = mean |x42 - (x43 + x44)/2| / mean |x43 - x44| per family over the
+      408 rows of the ALL slice (51 cells x 2 splits x 4 phases); about 0.866 if the
+      three seeds were exchangeable with normal noise
+    caveat: seed 42 of the four CQ recurrent families differs from seeds 43 and 44
+      by more than the static layout (historical batch of October 2026, runner commit
+      not recorded); R measures the whole difference, not the layout alone
+    R_macro_f1:
+      mixed_CQ_recurrent:
+        BILSTM: 0.979
+        GRU: 0.8028
+        LSTM: 0.9591
+        RNN: 0.9791
+      shared_layout_families:
+        CQ MANTIS_V2: 0.8547
+        CQ PATCHTST: 0.9928
+        LO BILSTM: 0.9314
+        LO GRU: 0.9116
+        LO LSTM: 0.9071
+        LO MANTIS_V2: 0.9673
+        LO PATCHTST: 0.822
+        LO RNN: 0.8935
+    R_m3cal:
+      mixed_CQ_recurrent:
+        BILSTM: 1.0006
+        GRU: 0.8418
+        LSTM: 0.9578
+        RNN: 0.9219
+      shared_layout_families:
+        CQ MANTIS_V2: 0.7569
+        CQ PATCHTST: 1.009
+        LO BILSTM: 0.9165
+        LO GRU: 0.8618
+        LO LSTM: 0.9467
+        LO MANTIS_V2: 0.9944
+        LO PATCHTST: 0.8149
+        LO RNN: 0.8323
+    signed_seed42_minus_mean_43_44:
+      macro_f1:
+        BILSTM: -9.0e-05
+        GRU: -0.00045
+        LSTM: 0.00121
+        RNN: -0.00073
+      m3cal:
+        BILSTM: 0.00023
+        GRU: -7.0e-05
+        LSTM: 0.00083
+        RNN: 1.0e-05
+    checks:
+      macro_f1_facts_vs_D_max_abs: 1.1102230246251565e-16
+      m3cal_stored_vs_formula_max_abs: 2.220446049250313e-16
+    reading: the difference between the historical seed-42 batch and seeds 43 and
+      44 (static layout included) is not visible against the seed-to-seed spread of
+      the cell values; this does not show that the extra fields have no effect on
+      any single cell
+    evidence: input/results/GD6_delivery_receipts_and_checks_20261126d/q53_layout_sensitivity/
+  ratified_2026-11-26d: 'RATIFIED (a) by the author on 2026-11-26 (fourth pass; Q-53):
+    the writing side computed the labelled descriptive sensitivity in the same pass
+    from accepted facts, without training (input/results/GD6_delivery_receipts_and_checks_20261126d/q53_layout_sensitivity/):
+    R = mean |x42 - (x43 + x44)/2| / mean |x43 - x44| over the 408 rows of the ALL
+    slice of each family; MacroF1: the four mixed-layout CQ recurrent families 0.8028
+    to 0.9791, the eight shared-layout families 0.8220 to 0.9928; M3 cal: 0.8418 to
+    1.0006 against 0.7569 to 1.0090; no mixed-layout family lies above the largest
+    shared-layout value; the mean signed difference of seed 42 from the mean of seeds
+    43 and 44 is at most 0.00121 (MacroF1) and 0.00083 (M3 cal) in absolute value;
+    the result enters item S1 and the threats paragraph at the next writing step,
+    with the caveat that seed 42 of these families differs from seeds 43 and 44 by
+    the whole historical batch, not by the layout alone'
+  recheck_2026-11-30: 'figures reproduced on 2026-11-30 from the files of the code
+    team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json):
+    the 24 values of R agree with the table of 2026-11-26 (largest difference 4.9e-11,
+    with M3 cal taken from the formula on all 14,688 rows); added description: with
+    seed 43 or seed 44 in the role of the odd seed, seed 42 is the most distant of
+    the three seeds in 3 of the 4 mixed-layout families and in 4 of the 8 shared-layout
+    families for MacroF1, in line with the caveat that R measures the whole historical
+    batch; the reading stands in the form ''the mixed-layout families cannot be told
+    apart from the shared-layout families''; the statistic cannot exclude a small
+    effect'
+- id: 65
+  topic: 'publication of the local commits of the team (2026-11-26): the QA table
+    of release r2 records code_commit 45294d5 and the scripts of the MQ08 finding
+    are committed at 45294d5, but origin/main is still acd11c1; part C of the request
+    of 26/11 (second pass) asked for a release-prep branch and a pull request without
+    merge, tag or deletion; the team holds the push and asks for a decision because
+    the repository is public'
+  options:
+  - (a) the team first runs the review of item C.6 on every commit to be pushed (machine
+    paths, user names, tokens, learner-level data) and sends release_review.md; if
+    clean, it pushes main (the local commits, 45294d5 included) and release-prep,
+    and opens the pull request; no merge, no tag, nothing deleted
+  - (b) nothing is pushed before the author decides the licence and the fate of docs/
+  - (c) only the scripts behind the delivered evidence (B.2, B.3, B.4, B.5, D) are
+    pushed, on a separate branch
+  recommendation: '(a): the acceptance records already cite 45294d5 and the code-availability
+    statement needs public commits; a branch and an unmerged pull request publish
+    code only, after a review; the licence and docs/ stay decisions of the author.
+    Recommendation of the writing side, not a decision'
+  blocks:
+  - the code-availability sentences that cite the QA table and the MQ08 scripts
+  - part C of the request
+  does_not_block: the manuscript text, the Experiments outline
+  author_question: Q-54
+  status: OPEN 2026-11-26 (third pass)
+  ratified_2026-11-26d: 'RATIFIED (a) by the author on 2026-11-26 (fourth pass; Q-54):
+    the code team runs the review of item C.6 on every commit to be pushed and sends
+    release_review.md; if clean, it pushes main (the local commits, 45294d5 included)
+    and release-prep and opens the pull request; no merge, no tag, nothing deleted;
+    the licence, the release tag, a persistent identifier and docs/ stay decisions
+    of the author (check 49 (d))'
+  recheck_2026-11-30: 'figures reproduced on 2026-11-30 from the files of the code
+    team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json):
+    on 2026-11-30 origin/main is 9fc1fe5 (112 commits), release-prep is ac520ed (9
+    commits ahead, 209 files added, none deleted or modified), pull request 1 is open
+    and not merged, no tag; the hash table of tools/delivery_20261126/README.md has
+    53 of 58 rows equal to the committed blobs'
+- id: 66
+  topic: 'QA18 and QA19 of release r2 fail (2026-11-26): 3,940,554 NULL cells in 162
+    columns have no key in null_reason_map; 54 of 561 columns carry the role UNASSIGNED;
+    fixing them in the release changes the bytes and the digest of the meta-dataset
+    that phase C used'
+  options:
+  - (a) release r2 stays the release of record; the team delivers two companion errata
+    files with sha256 (a role for the 54 UNASSIGNED columns; reason codes for the
+    NULL cells of the 162 columns) without touching the release tables; item S2 reports
+    both failures and the errata
+  - (b) a release r3 is assembled with the corrected dictionary and null_reason_map
+    (new digest); phase C then has to be re-run or shown to read identical values
+  - (c) the two failures are reported as they are, without errata
+  recommendation: '(a): the failures concern metadata, not values; errata keep the
+    phase C inputs valid and still give the reader a complete dictionary; (b) costs
+    a re-run before December. Recommendation of the writing side, not a decision'
+  blocks:
+  - item S2 of Online Resource 1 and the data-quality paragraph of section 5.2
+  does_not_block: the meta tier tables, check 48
+  author_question: Q-55
+  status: OPEN 2026-11-26 (third pass)
+  ratified_2026-11-26d: 'RATIFIED (a) by the author on 2026-11-26 (fourth pass; Q-55):
+    release r2 stays the release of record (its digest and the inputs of phase C unchanged);
+    the code team delivers two companion errata files with sha256 (a role for each
+    of the 54 UNASSIGNED columns; a reason code for the NULL cells of the 162 columns)
+    without touching the release tables; item S2 of Online Resource 1 reports both
+    failures and the errata (check 49 (c))'
+  recheck_2026-11-30: 'figures reproduced on 2026-11-30 from the files of the code
+    team (every figure of this revision comes from input/results/GD6_delivery_receipts_and_checks_20261130/checks/recheck_r37_facts.json):
+    54 role rows, 162 reason rows, 3,940,554 cells explained, 0 left; the column sets
+    equal those of QA19 and QA18; none of the 54 columns is a feature of the ten phase
+    C configurations'
+- id: 67
+  topic: 'label-proxy handling after the provenance statement (follow-up of decision
+    63; 2026-11-28): on the code and data read the three LO coverage families use
+    events up to the phase cutoff only (two points unverified: raw submission semantics,
+    catalogue fixed during the term); they are in the model input of the six LO families
+    and in the imputer predictors of the six LO states with predictors; in CQ, video_catalog_coverage
+    and commented_resource_catalog_coverage (rule (a), not exempted by decision 21)
+    are in the imputer predictors of the six CQ states with predictors, the CQ layout
+    is not yet opened; the registered text makes every phase variant inherit the flag,
+    so QA21 (condition 5) and QA23 fail under the registered rule; QA23 also has columns
+    with |rho| >= 0.5 without a review note: CQ W2 {''P1'': 1, ''P2'': 6, ''P3'':
+    10, ''P4'': 15} per phase (columns with 98 to 497 training values), LO 6 to 42
+    per slice'
+  options:
+  - '(a) keep the runs; report QA21 and QA23 as FAIL under the registered phase-variant
+    rule; register a reviewed exemption, labelled as decided after the runs (28/11/2026),
+    for the coverage families found in model inputs or imputer predictors (LO: three;
+    CQ: two, once the team confirms the CQ layout), on the basis of the provenance
+    statement and with its unverified points disclosed; the writing side drafts review
+    notes for every other column with |rho| >= 0.5 (CQ W2 and LO, current-grade group
+    included) from the review table of the team, the author approves them, the team
+    writes them into the QA23 dictionaries (QA table version 6); S1, S2 and the threats
+    paragraph state that the registered exclusion was not applied to phase-suffixed
+    names; decision 68 measures the dependence'
+  - '(b) no exemption: the inputs are reported as a breach of the registered contract
+    in both tasks; every LO figure, and every CQ figure once the CQ layout is confirmed,
+    carries the note; decision 68 becomes a precondition of any statement that the
+    results do not depend on these columns'
+  - (c) change the contract to the executed layout (a registered rule changed after
+    the results), or retrain the grids without the columns (918 LO runs and the CQ
+    runs; not feasible before the December submission)
+  recommendation: '(a): it is the path ratified in decision 63 (a) for the case in
+    which the provenance shows prefix-only data, which is the outcome of item P on
+    the code and data read; the exemption is disclosed as post hoc and paired with
+    the ablation; review notes are the registered mechanism of QA23 (every column
+    with |rho| >= 0.5 carries a conclusion), while a minimum-sample threshold would
+    be a new rule chosen after the results. Recommendation of the writing side, not
+    a decision'
+  blocks:
+  - every sentence of the paper on the exclusion of label proxies (C1)
+  - items S1 and S2 of Online Resource 1 and the data-quality paragraph of section
+    5.2
+  - threats paragraph (viii)
+  does_not_block: the meta tier tables, the Experiments outline, check 50 items (a)
+    to (g)
+  author_question: Q-56
+  status: OPEN 2026-11-28
+  decided_2026-12-05: 'DECIDED by the author on 2026-12-05, after the runs and after
+    the re-check of 2026-11-30 (the option proposed by the re-check, outside the three
+    options listed above; it extends the treatment of decision 21 (b)): the per-phase
+    variants of the three LO coverage families (video_catalog_coverage, problem_catalog_coverage,
+    problem_score_catalog_coverage) and the two CQ coverage families outside the eight
+    exempted bases (video_catalog_coverage, commented_resource_catalog_coverage) are
+    kept as inputs, as behaviour observed up to the phase cutoff; the paper describes
+    the inputs as executed and corrects the three sentences that stated the exclusion;
+    the association of these families with the label is published per phase next to
+    the results; QA21 part 5 and QA23 are reported under the registered rule together
+    with this decision; no ablation, no re-run. Attached to it: the four unverified
+    points of the provenance statement accompany every statement on time validity;
+    the model-input membership of the two CQ families awaits the CQ layout files (request
+    of 2026-12-05, item B1); the LO layout also holds commented_resource_catalog_coverage,
+    which is outside the 19-column LO contract and does not appear among the columns
+    with |rho| >= 0.5 of the twelve LO slices: it is described as an input'
+  followup_2026-12-05b:
+    manuscript: 'approved by the author on 2026-12-05 (answers D1 to D3): the rewritten
+      paragraph of Method v0.5.2 on the label-proxy audit, the three passages of Online
+      Resource 1 v0.3 and the sentence of Experiments v0.1'
+    cq_builder_code_read: 'read on the public repository on 2026-12-05 (origin/main
+      9fc1fe5, read only): CQ/Feature_extraction/features/build_scenario_phase_features.py
+      (last commit of the file 609751a, 974 lines) has the same function select_events_until_cutoff
+      as the LO builder (lines 187-203, filter on availability_time at lines 199-200,
+      called for video, problem and comment events at lines 700-702); video_catalog_coverage
+      is computed at line 240 and commented_resource_catalog_coverage at line 339,
+      with course-level catalogue counts as denominators; the file differs from the
+      LO builder in 12 lines of 5 hunks, none of them in the cutoff filter or in the
+      coverage formulas'
+    not_verified:
+    - that the CQ phase views used by the runs were built by this file at this commit
+    - that the catalogue denominators are constant per course in the CQ views (checked
+      for LO by the code team, not for CQ)
+    - the semantics of the raw fields
+    - whether the two ratios are in the dynamic input block of the CQ models (layout
+      files not opened)
+    source: code-read record of the writing side of 2026-12-05 (cq_builder_code_read_r38.json);
+      item B1 of the request for the code team asks for the confirmation on the CQ
+      views
+- id: 68
+  topic: 'labelled ablation of the coverage families (follow-up of decision 63; 2026-11-28):
+    the team estimated the cost of one family, one seed, 51 cells without the three
+    LO families in the model input (elapsed hours on one L4 GPU, seeds 43 / 44: RNN
+    3.5 / 4.1, LSTM 3.2 / 3.6, GRU 3.1 / 3.3, BILSTM 4.5 / 4.5, MANTIS_V2 70.3 / 64.1,
+    PATCHTST 297.9 / 362.6); the layout hash changes, so every cell is retrained;
+    removing the columns also from the imputers and S2 (option b of the team) is not
+    estimated'
+  options:
+  - '(a) GRU, seed 43, 51 cells per task, model input only: LO without the three families
+    (each phase, with their mask channels), CQ without the two families of decision
+    67 once the CQ layout is confirmed; labelled ABLATION_POST_HOC in a separate package;
+    paired comparison per cell with the release runs of the same family and seed (MacroF1,
+    S_perf and M3 cal per phase, delta against V0, pipeline ranks); the team also
+    estimates option (b) without running it'
+  - (b) the same, with the families also removed from the imputers of V9 to V16 and
+    from S2 (cost to be estimated first)
+  - (c) no ablation; the paper discloses the deviation without a measured effect
+  recommendation: '(a): the cheapest family (about 3.1 to 3.3 elapsed hours per seed
+    and task by the record of the team) is enough to show whether the deltas and the
+    pipeline ranks of one family move when the columns leave the model input; it does
+    not measure the route through the imputers of V9 to V16, which the paper states
+    as a limit; the estimate of (b) lets the author extend it later. Recommendation
+    of the writing side, not a decision'
+  blocks:
+  - the sentence of the threats paragraph that sizes the dependence on the coverage
+    families
+  does_not_block: everything else
+  author_question: Q-57
+  status: OPEN 2026-11-28
+  closed_2026-12-05: 'CLOSED 2026-12-05: no ablation (answer 2 of the author: no ablation,
+    no re-run); the recommendation (a) recorded above was withdrawn in the exchange
+    of 2026-11-28 and is not followed; the cost estimates of item P stay in the records
+    as delivered; the regimes LO_NO_CURRENT_GRADE and LO_NO_PROGRESS of the design
+    document remain the registered instrument for measuring the dependence on near-label
+    signals in a later phase'
+- id: 69
+  topic: 'QA14 (six sanity tests) stays NOT_RUN in the QA table version 5 (2026-11-28):
+    the registered check asks for the six tests of the scenario document, with results
+    in the manifest, before the main grid; no result of them is bound to the release;
+    on the views of both tasks label identity, split identity and cardinality pass
+    and prefix nesting, future perturbation and cutoff equality are available at proxy
+    level only (qa14_results.csv: {''PASS'': 68, ''PROXY_PASS'': 60, ''PROXY_FAIL'':
+    8, ''NOT_RUN'': 7}); the conformance_checks table of the phase builder is no longer
+    on the Databricks Volume; the progress report states a sample re-run of the builder
+    checks on 2% of the hybrid scenario with 0 violations, of which no file was delivered'
+  options:
+  - (a) QA14 is reported as NOT_RUN; Online Resource 1 lists the supplementary evidence
+    (view-level tests, builder audit tables, code-derived argument; the 2% sample
+    re-run once its files are on Drive) and states that the registered gate was not
+    recorded before the main grid; the team explains the score_sum decreases of CQ
+    with the probe of item P and estimates a full run of the six tests
+  - (b) the team runs the six tests in full on Databricks (all enrollments of both
+    tasks, outputs bound to the views by sha256), after the author accepts the estimated
+    cost; QA14 becomes PASS or FAIL
+  - (c) QA14 is reported as NOT_RUN without the supplementary evidence
+  recommendation: (a) now, with the estimate of (b) requested in the same request,
+    so that the author can still choose (b) before the submission; a sample at the
+    scenario level does not meet the registered definition, which the QA table itself
+    applies. Recommendation of the writing side, not a decision
+  blocks:
+  - the QA14 row of item S2 and the sentence on the sanity gate in section 4
+  does_not_block: everything else
+  author_question: Q-58
+  status: OPEN 2026-11-28
+  decided_2026-12-05b: 'DECIDED by the author on 2026-12-05 (answer D12): option (a).
+    QA14 is reported as NOT_RUN with the supplementary evidence and a neutral description
+    (no result of the six tests is bound to the release; label identity, split identity
+    and cardinality pass when re-run on the views of both tasks; prefix nesting, future
+    perturbation and cutoff equality are available at proxy level); the items C1 (logs
+    of October 2026), A3, B2 and B4 of the request of 2026-12-05 serve this option;
+    a complete run (option (b)) stays possible after C1 and B4'
+- id: 70
+  topic: 'roles and reason codes of the errata of release r2 (follow-up of decision
+    66; 2026-11-28): the team proposes a role for each of the 54 UNASSIGNED columns
+    ({''TARGET'': 9, ''PROV'': 23, ''DERIVED'': 1, ''QA'': 3, ''X_CONTEXT'': 9, ''X_STATE'':
+    9}; ambiguity {''LOW'': 32, ''MEDIUM'': 14, ''HIGH'': 8}) and reason codes that
+    explain the 3,940,554 NULL cells of 162 columns (0 left); overlay QA18 and QA19
+    PASS on condition that the author accepts the proposals; the eight evpool_* columns
+    are proposed X_STATE although they are pooled over P1 to P4 and filled for VALIDATION
+    P1 to P3 only; variant_role (X_CONTEXT) is NULL in 65,160 of 73,440 rows; 3,360
+    V0 rows carry delta 0.0 with NULL operands; writing-side check: none of the 54
+    columns is a feature of the ten phase C configurations, variant_role enters all
+    ten as the feature cat__variant_role__EXPLORATORY'
+  options:
+  - (a) accept the proposals except the eight evpool_* columns, which take DIAG; variant_role
+    keeps X_CONTEXT with reason NOT_APPLICABLE and a note that its level EXPLORATORY
+    is a phase C feature (an indicator of the exploratory family); item S2 notes the
+    V0 rows with delta 0.0 on NULL operands; the team issues the roles file as version
+    2 (evpool_* rows only) and re-runs the overlay; phase C unchanged
+  - '(b) accept every proposal as delivered (evpool_* X_STATE): a later meta-model
+    run would read pooled, non-prefix state'
+  - '(c) accept none: item S2 reports QA18 and QA19 as FAIL with the proposals as
+    a companion'
+  recommendation: '(a): the evpool_* counts are not prefix state at the decision time
+    of a phase, so DIAG keeps them out of any later meta-model input; the other proposals
+    follow the roles of sibling columns and change no value of the release or of phase
+    C. Recommendation of the writing side, not a decision'
+  blocks:
+  - item S2 of Online Resource 1 (QA18, QA19, column dictionary)
+  does_not_block: everything else
+  author_question: Q-59
+  status: OPEN 2026-11-28
+  decided_2026-12-05b: 'DECIDED by the author on 2026-12-05 (answer D13): option (a).
+    The proposals of the code team are accepted except for the eight evpool_* columns,
+    which take the role DIAG; variant_role keeps X_CONTEXT with the reason NOT_APPLICABLE;
+    the code team issues version 2 of the roles file (evpool_* rows only) and re-runs
+    the overlay of QA18 and QA19 (item E3 of the request, second issue); item S2 of
+    Online Resource 1 notes the V0 rows with delta 0.0 on NULL operands; phase C unchanged'
+- id: 71
+  topic: 'publication of the repository (follow-up of decision 65; 2026-11-28): release_review.md
+    lists 42 files with Windows drive paths, 10 with the local user name in home-directory
+    paths (three name the path of an SSH key file, the file itself is not tracked),
+    internal reports under docs/, the absence of the terms of use of the source dataset,
+    and four decisions of the author (licence, tag, persistent identifier, docs/ and
+    the old operational scripts); RELEASE_ASSETS_PLAN.md proposes GitHub Release assets
+    for the two release tables and the phase C results'
+  options:
+  - (a) before the tag the team, in new commits on release-prep, replaces the home-directory
+    paths, the user name and the key path in the ten files, and moves docs/ and the
+    operational scripts of October and November out of the public tree (history keeps
+    them); the author chooses the licences and confirms the terms of the source dataset;
+    Release assets follow option 1 of the plan after the approval of the author; the
+    tag is created at submission; a persistent identifier for the data is optional
+  - (b) publish the tree as it is, with a README note on the old scripts and on docs/
+  - (c) rewrite the history to remove the old paths (changes the commit hashes cited
+    in the records and in the QA table; not recommended)
+  recommendation: '(a): new commits remove the personal paths from the published tree
+    without changing the commit hashes that the records cite; the licence and the
+    terms of the source dataset are decisions of the author that the writing side
+    cannot verify. Recommendation of the writing side, not a decision'
+  blocks:
+  - the code- and data-availability statement
+  - 'the Release assets (team plan: 07/12)'
+  does_not_block: the manuscript text
+  author_question: Q-60
+  status: OPEN 2026-11-28
+  decided_2026-12-05b: 'DECIDED by the author on 2026-12-05 (answer D14): option (a).
+    New commits on release-prep replace the home-directory paths, the user name and
+    the key path in the ten files named by the release review and move docs/ and the
+    operational scripts of October and November 2026 out of the public tree; the history
+    is not rewritten; the tag is created at submission (item E4 of the request, second
+    issue). Still with the author (Q-62): the licences of the code and of the data,
+    the confirmation of the terms of the source dataset, the approval of the Release
+    assets, the way release-prep is merged into main, and an optional persistent identifier.
+    Decision 73 adds that the published tree names no publication venue'
+- id: 72
+  topic: 'writing plan for the new target journal (2026-12-05): the author changed
+    the target journal; a regular paper of the new target journal has at most 25 pages
+    including references in the journal layout (about 10,000 words encouraged, lengthy
+    papers rejected automatically, detail allowed in a separate appendix), while the
+    Method approved on 2026-11-26 (v0.5) has 5,688 words and the build of 2026-11-26
+    has 52 pages'
+  options:
+  - (a) condense the Method to about 2,600 words (Method v0.6) and move the detail
+    to Online Resource 1; replace the Foundations section by a short problem-setting
+    section; cap the reference list at about 60 to 70 entries; page budget as laid
+    out in the writing plan of 2026-12-05
+  - (b) keep the Method close to v0.5 and take the pages from Experiments and Related
+    work
+  - (c) keep the long form and choose a venue without this page limit
+  recommendation: '(a): every component C1 to C5 keeps its subsection in Method and
+    in Experiments, the registered protocol stays complete in Online Resource 1, and
+    the Vietnamese report keeps the long form. Recommendation of the writing side,
+    not a decision'
+  blocks:
+  - Method v0.6
+  - the Experiments outline v0.2
+  - Foundations, Related work, Introduction
+  does_not_block: the request of 2026-12-05 for the code team; the records
+  author_question: Q-61
+  status: OPEN 2026-12-05
+  decided_2026-12-05b:
+    option: (a)
+    decided_by: the author on 2026-12-05 (answers D4 to D10 to the list of 2026-12-05
+      put to the author by the writing side (working/Documents/Tong_hop_de_duyet_2026-12-05.md))
+    answers:
+      D4 positioning sentence for the new target journal: approved
+      ? D5 main research question and four sub-questions A to D (numbered RQ1 to RQ4
+        in the paper, with a cross-table to the registered RQ1 to RQ8 in Online Resource
+        1)
+      : approved
+      D6 length: '(a): the Method is condensed to about 2,600 words (v0.6), a problem-setting
+        section of about 750 words replaces the Foundations section, the detail moves
+        to Online Resource 1'
+      D7 page budget and placement: 'approved: five figures and four tables in the
+        main text; the Method keeps the table of hypotheses only; tables T05, T17,
+        T18, T19, M1, M3, M4, T12 and figure F03 move to Online Resource 1'
+      D8 candidate references: 'agreed: candidates in six groups with DOI, verified
+        by the author before they enter input/references; at most 65 references'
+      D9 pre-submission inquiry to the Editor-in-Chief: not sent
+      D10 submission: within December 2026; the date may move if the study is not
+        complete
+    unchanged: the components C1 to C5 and their one-to-one mapping, the registered
+      questions RQ1 to RQ8 and hypotheses H1 to H8, every figure, the mandatory order
+      of writing
+- id: 73
+  topic: 'venue neutrality (2026-12-05): the author instructs that the repository
+    is made neutral so that the submission can move between journals if the first
+    journal rejects the paper; the published tree and the packages handed to the code
+    team (metamodel, tempo_fix) name no publication venue (journal, publisher, conference),
+    no venue-specific deadline, template or submission system, and no editorial correspondence'
+  state_2026-12-05:
+    repository: 'static scan of the writing side on a clone, read only, no code executed:
+      origin/main 9fc1fe5 has 0 lines with a venue term in 870 tracked files; origin/release-prep
+      ac520ed has 24 lines in 13 of 1067 tracked files, all under tempo_fix/ (registry
+      revision 2026-11-26b, handed over on 2026-11-26); no venue term in a path name,
+      in a branch name or in the 121 commit messages; 0 tags'
+    this_package: revision 2026-12-05b replaces 28 occurrences of venue-specific wording
+      in registries.py, README.md and one test by neutral wording and moves the venue
+      facts recorded on 2026-12-05 to the records of the writing side; no decision,
+      locked parameter or figure changes; the earlier wording is kept by the writing
+      side; the 23 files of the metamodel package hold no venue term
+  rule:
+  - no name of a journal, publisher or conference, no venue-specific deadline, template
+    or submission system in any tracked file, path name, branch name, tag name, commit
+    message, Release title or asset name
+  - the work is named by its own name (TEMPO-MDS); 'the target journal' stands for
+    the venue in the records of this package
+  - the tag is named by version, not by venue or submission
+  - 'the history is not rewritten (decision 71): the lines of revision 2026-11-26b
+    stay in the earlier commits of release-prep; they name only the journal planned
+    in November 2026, to which the paper was never submitted'
+  - test_package_names_no_publication_venue scans registries.py, README.md and the
+    export for venue terms at every run
+  options:
+  - instruction of the author; no alternative was put to her
+  recommendation: 'none: instruction of the author'
+  blocks:
+  - the handoff of tempo_fix to the code team (item R1 of the request, second issue)
+  - the code- and data-availability statement
+  does_not_block: the manuscript text; the venue-specific files of the writing side
+    (manuscript class options, cover letter, writing plan) stay outside the repository
+  author_question: instruction of the author of 2026-12-05 (no question)
+  status: DECIDED 2026-12-05 (instruction of the author)

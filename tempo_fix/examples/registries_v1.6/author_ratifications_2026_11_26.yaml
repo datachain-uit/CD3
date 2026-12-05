@@ -28,9 +28,9 @@ answers_2026-11-26:
   '6': 'agreed: table plan of section 4 of the plan (base-tier tables as three-seed
     mean and SD; meta-tier tables from the phase C package) and the three labelled
     descriptive analyses computed from delivered files'
-  '7': 'agreed: the writing side searches recent IR references and proposes candidates
-    with DOI; the author verifies them and adds them to input/references/ before any
-    is cited'
+  '7': 'agreed: the writing side searches recent references of the field of the target
+    journal and proposes candidates with DOI; the author verifies them and adds them
+    to input/references/ before any is cited'
   '8': 'agreed, Q-26 (a): the two MantisV2 entries of references_additions_2026-11-06.bib
     are merged into references.bib'
   '9': the meta-dataset and the code are published at https://github.com/datachain-uit/CD3;
@@ -39,9 +39,9 @@ answers_2026-11-26:
   '10': 'agreed: Author = ''Thu Nguyen'' in the properties of the figure files (PDF,
     PNG, SVG, .drawio) and of the chart data files; the writing side reviews the project
     resources to revise and produce figures and tables'
-  '11': 'agreed: the paper stays with ACM TOIS under the proposed framing; the author
-    asks whether the reframed paper fits the scope of the journal (answered in the
-    summary of 26/11: arguable, not assured)'
+  '11': 'agreed: the paper stays with the target journal under the proposed framing;
+    the author asks whether the reframed paper fits the scope of the journal (answered
+    in the summary of 26/11: arguable, not assured)'
   '12': submission of the paper in December 2026
 instructions_2026-11-26:
 - no AI tool is declared by the writing side anywhere in the technical content of
