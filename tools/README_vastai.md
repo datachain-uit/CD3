@@ -1,5 +1,7 @@
 # Portable VastAI execution
 
+> Note (06/12/2026): the data transfer scripts named below (`upload_vastai_*.ps1`, `download_*_vastai_*.ps1`) and other operational scripts (backup, storage organisation, relay) were taken out of the public tree; they remain in the git history.
+
 This directory contains the reproducible, Modal-free execution path for a
 locked CQ or LO release. It does not contain data, credentials, SSH endpoints,
 or prediction salts.
