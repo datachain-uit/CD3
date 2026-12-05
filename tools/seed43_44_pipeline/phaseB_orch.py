@@ -25,8 +25,9 @@ STATE = D / 'phaseB_state.json'
 OUT = Path(S2).parent / 's2_44_children'
 RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
 K = ['-i', f'{SSH_KEY}', '-o', 'ConnectTimeout=25', '-o', 'ServerAliveInterval=30', '-o', 'StrictHostKeyChecking=no', '-q']
-IP = {'17429': '185.101.222.14', '17804': '185.101.222.14', '37740': '81.27.69.179', '37774': '81.27.69.179', '37901': '81.27.69.179', '37939': '81.27.69.179',
-      '40066': '162.210.22.189', '40077': '162.210.22.189', '40081': '162.210.22.189', '40106': '162.210.22.189', '44016': '118.100.13.19'}
+# host addresses of the rented machines are replaced by a placeholder in the public tree
+IP = {'17429': '<host-ip>', '17804': '<host-ip>', '37740': '<host-ip>', '37774': '<host-ip>', '37901': '<host-ip>', '37939': '<host-ip>',
+      '40066': '<host-ip>', '40077': '<host-ip>', '40081': '<host-ip>', '40106': '<host-ip>', '44016': '<host-ip>'}
 ENV = {'37740': '/workspace/CD3/.venv-cq', '37774': '/workspace/CD3/.venv-cq', '37939': '/workspace/CD3/lo_patchtst_seed42_code/venv_py312_20261107',
        '37901': '/workspace/cuda13_probe/venv', '40066': '/venv/main', '40077': '/venv/main', '40081': '/venv/main', '40106': '/venv/main', '44016': '/venv/main'}
 LDD = {'37901': '/workspace/cuda13_probe/extracted/usr/local/cuda-13.0/compat'}
