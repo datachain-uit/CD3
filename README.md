@@ -232,7 +232,7 @@ The number of evaluated samples of each cell is published.
 
 The files are `meta_dataset_seed_level.parquet`, `meta_dataset_seed_agg.parquet`, `meta_column_dictionary.csv`, `meta_release_manifest.json`, `sha256sums.txt`
 and the quality-check table `qa_outcomes_release_r2_v5.csv`. They are attached to the release of the tagged version and are not stored in the git history.
-`sha256sums.txt` lists the files of the whole release folder (36 files); the six files above are attached to the Release and the others are in the data record.
+`sha256sums.txt` lists the files of the whole release folder (36 files: the two tables, the dictionary, the manifest, `RUN_LOG.md` and the 30 parts of the seed-level table with their manifest); only four of the six files attached to the Release are among them (the two tables, the dictionary and the manifest), while `sha256sums.txt` itself and `qa_outcomes_release_r2_v5.csv` are not listed. The other files of the folder are in the data record.
 
 **Licences.** The code is licensed under the Apache License, Version 2.0 (`LICENSE`, `NOTICE`). The released tables follow the terms of the source data and are
 released under GPL-3.0 (`DATA-LICENSE.md`, full text in `licenses/GPL-3.0.txt`). Third-party components used by the code and their licences are listed in `THIRD_PARTY.md`.
