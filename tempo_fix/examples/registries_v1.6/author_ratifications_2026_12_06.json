@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "pass": "two messages of the author on 2026-12-06",
+  "source": "messages of the author of 2026-12-06; acceptance report of the writing side of the same day",
+  "answers": {
+    "Q-62": "agreed, without concrete values (asked again as Q-68)",
+    "Q-63": "agreed: the three texts are approved",
+    "Q-64": "(a)",
+    "Q-65": "correct the sentence",
+    "Q-66": "(a)",
+    "Q-67": "the author restricted the access to the storage folder; the code team is to replace the identifier in a new commit",
+    "Q-68": "agreed; the author asks which values she has to provide",
+    "Q-69": "agreed: the request is sent after Q-66 and Q-67",
+    "Q-70": "agreed: outline of Experiments v0.2"
+  },
+  "decisions": {
+    "67": "followup_2026-12-06",
+    "69": "followup_2026-12-06 (option (a) for the complete run)",
+    "71": "followup_2026-12-06",
+    "72": "followup_2026-12-06",
+    "73": "followup_2026-12-06",
+    "74": "new, decided"
+  },
+  "consequences": [
+    "Method v0.6.1 (short forms) and v0.6.2 (sentence on the two CQ ratios)",
+    "Online Resource 1 v0.4.1 (waits for the approval of the author, Q-71)",
+    "request of 2026-12-06 for the code team with the hand-off of this revision (check 51)",
+    "Experiments v0.2 is written on the approved outline"
+  ]
+}

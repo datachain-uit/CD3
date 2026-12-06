@@ -237,5 +237,13 @@
     "decisions": "answers of the author of 2026-12-05 to the consolidated list (author_ratifications_2026_12_05b): decisions 69, 70, 71 and 72 decided; decision 73 (venue neutrality)",
     "writing": "option (a) of decision 72: Method v0.6 with a problem-setting section and Online Resource 1 v0.4 are written next",
     "package": "venue-neutral from this revision (decision 73)"
+  },
+  "execution_status_2026-12-06": {
+    "base_tier": "unchanged: 1,836 runs",
+    "meta_tier": "unchanged: ten phase C configurations; registered negative control of check 48",
+    "checks": "check 50 passed on 2026-12-06; check 51 opened (request of 2026-12-06)",
+    "decisions": "67, 69, 71, 72 and 73 receive followup_2026-12-06; decision 74 (storage identifiers) decided by the author",
+    "writing": "Method v0.6.2 and Online Resource 1 v0.4.1; outline of Experiments v0.2 approved",
+    "package": "revision 2026-12-06: no storage identifier in the package; 47 registries, 75 decision entries, 52 checks"
   }
 }

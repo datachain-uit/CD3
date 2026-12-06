@@ -1,6 +1,14 @@
 {
   "repository": "https://github.com/datachain-uit/CD3",
   "commit": "9fc1fe5",
+  "review_2026-12-06": {
+    "checked_on": "2026-12-06",
+    "main": "8f47518 (9fc1fe5 plus two clean-up commits: 232 documents and operational scripts removed, host addresses replaced by a placeholder)",
+    "release_prep": "5264876 (pull request 1, open, 15 commits ahead of main; tempo_fix equals the hand-off of 2026-12-05)",
+    "tags": 0,
+    "releases": 0,
+    "verdict": "check 50 passed; the reference commit of the analysed code is unchanged (9fc1fe5); see POST_MATERIALIZE_CHECKS[50]['result_2026-12-06']"
+  },
   "review_2026-11-30": {
     "checked_on": "2026-11-30",
     "how": "git ls-remote and a clone, read only; no code of the repository executed",
@@ -367,7 +375,7 @@
     "metric_def_v1_3": "the team bumped the version string only; the D-18 objective mapping (H1-H6 on AccTEMPO_M3^(cal), H7 on macro-F1, S_perf as the performance axis, v1 as sensitivity) is not yet written into LO/registries.py METRIC_DEF"
   },
   "seed_policy_consistency_2026-11-03": "INCONSISTENT inside the repository: LO/registries.py says FIXED_SEED_42; modal_jobs/README.md (lines 157 and 277) still names MATCH_MASTER_SEED as the registered policy; modal_jobs/run_model_grid.ps1 defaults to match_model_seed; tools/vastai_train_shared.py raises \"MATCH_MASTER_SEED violated\" under match_model_seed; the portable tree therefore still needs one S2 artifact per master seed unless every seed-43/44 launch passes the fixed policy explicitly",
-  "drive_access_2026-11-03": "the author shared the team Drive (Results folder 1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn); the writing side reads it through the Google Drive connector file by file (base64, sha256 checked against each package sha256sums.txt); files above about 40 KB are not transferred this way (decision 31: the author syncs the subfolders to input/results/_drive_mirror_20261029/); 47 small files of 12 packages were verified on 03/11 (analysis_r23_2026-11-03.json, drive_fetch_2026-11-03)",
+  "drive_access_2026-11-03": "the author shared the team Drive (Results folder; its identifier is kept in the records of the writing side, outside this package); the writing side reads it through the Google Drive connector file by file (base64, sha256 checked against each package sha256sums.txt); files above about 40 KB are not transferred this way (decision 31: the author syncs the subfolders to input/results/_drive_mirror_20261029/); 47 small files of 12 packages were verified on 03/11 (analysis_r23_2026-11-03.json, drive_fetch_2026-11-03)",
   "results_package_2026-11-03": "input/results gains the hash-verified small files of the 03/11 Drive packages: GD2_CQ_PATCHTST_F2_V0_V6_facts_20261103 (facts package V0-V6: resource_per_run, checkpoint_selection, runtime_cost_estimates_vnd, salt diagnostics, summary, source inventory; plus the V0-current report_facts training_history / run_contracts / checkpoint_selection), GD1_LO_V3_1_clean_r1_export_static_v2 (lo_family_window_phase_mean with acctempo_m4, lo_train_time_family_pipeline, summary, README, sha256sums), GD1_CQ_V2_2_clean_r1/_export_2026-11-03 (R4 means, train-time/energy, summary, provenance DRAFT inventory, reconciled-slices summary), and GD1_CQ_V2_2_clean_r1_audits_20261103 (Radius fallback 24 rows, S2 sampling summary 108 rows, class offering support 27 rows, split evidence partial, release identity partial, meta-join trial summary); the large per-cell files are listed by Drive id and size in each package README and wait for the author's sync (decision 31)",
   "not_in_repository_2026-11-03": [
     "the V1-V6 run bundles (verified tar.gz on the team disk, sha256 in source_inventory.json) and the V7 partial run",

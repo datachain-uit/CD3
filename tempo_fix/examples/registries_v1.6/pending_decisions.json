@@ -531,7 +531,7 @@
       "(c) report as now (not acceptable: the CI would claim a precision the design does not have)"
     ],
     "recommendation": "(a): the team already computes the support table and the cell flags (M-05) and the cluster bootstrap is in METRIC_DEF; the threshold 0.5 and the flag name go into METRIC_DEF v1.3 and into the facts (cell_flags) before the F2 tables are written; the same rule is applied to LO when its class-offering table arrives",
-    "facts_source": "class_offering_support.csv (27 rows) and cell_flags.csv (1,632 rows, Drive id 1RvIMJv4IBEWz7oME17bOsL3SEkIp4N3D, not yet synced) of cq_class_offering_support_20261103; blocks.csv of cq_split_evidence_partial_20261103 gives 379 offering units in block C",
+    "facts_source": "class_offering_support.csv (27 rows) and cell_flags.csv (1,632 rows, storage file identifier kept in the records of the writing side, not yet synced) of cq_class_offering_support_20261103; blocks.csv of cq_split_evidence_partial_20261103 gives 379 offering units in block C",
     "status_2026-11-04": "RATIFIED (a) by the author on 2026-11-04 (Q-18): the flag single_offering_dominant (top_offering_share >= 0.5) is added to cell_flags for CQ and LO; clustered (offering-unit) bootstrap CIs are produced for the flagged cells; flagged cells are presented as findings, as decision 17 (D-17) does for LO W1 class E [Ra_soat_tien_do_2026-11-04 §1]",
     "status_2026-11-09": "team M-05 delivered per the 08/11 report: CQ cq_offering_bootstrap_phase1_20261108 (600 flagged TEST cells, 1,800 class rows, B = 2,000, join/support PASS) and LO lo_offering_support_bootstrap_20261107 (1,632 cells, 4,896 class rows, 544 NOT_ESTIMABLE_SINGLE_OFFERING); not yet fetched or hash-verified by the writing side; acceptance = check 31 on these two packages"
   },
@@ -1311,6 +1311,13 @@
         "whether the two ratios are in the dynamic input block of the CQ models (layout files not opened)"
       ],
       "source": "code-read record of the writing side of 2026-12-05 (cq_builder_code_read_r38.json); item B1 of the request for the code team asks for the confirmation on the CQ views"
+    },
+    "followup_2026-12-06": {
+      "cq_inputs": "check 50, item B1: the two further CQ ratios (videos, commented resources) are part of the dynamic input block of every CQ run (18 of 18 units) and of the predictors of the imputers in the six states with a multivariate imputer",
+      "manuscript": "answer Q-65 of the author of 2026-12-06: the sentence of the Method on these two ratios is corrected to describe the inputs as run (Method v0.6.2)",
+      "linkage_table": "check 50, item C2: per-phase association with the label for the four LO ratios and the two CQ ratios; printed as Table S7 of Online Resource 1 v0.4.1",
+      "fourth_lo_ratio": "the LO layout also holds commented_resource_catalog_coverage, which the contract does not list; Online Resource 1 v0.4.1 states it",
+      "source": "acceptance report of the writing side of 2026-12-06 (Nghiem_thu_kiem_50_2026-12-06.md) and results/GD6_delivery_receipts_and_checks_20261206/"
     }
   },
   {
@@ -1345,7 +1352,19 @@
     "does_not_block": "everything else",
     "author_question": "Q-58",
     "status": "OPEN 2026-11-28",
-    "decided_2026-12-05b": "DECIDED by the author on 2026-12-05 (answer D12): option (a). QA14 is reported as NOT_RUN with the supplementary evidence and a neutral description (no result of the six tests is bound to the release; label identity, split identity and cardinality pass when re-run on the views of both tasks; prefix nesting, future perturbation and cutoff equality are available at proxy level); the items C1 (logs of October 2026), A3, B2 and B4 of the request of 2026-12-05 serve this option; a complete run (option (b)) stays possible after C1 and B4"
+    "decided_2026-12-05b": "DECIDED by the author on 2026-12-05 (answer D12): option (a). QA14 is reported as NOT_RUN with the supplementary evidence and a neutral description (no result of the six tests is bound to the release; label identity, split identity and cardinality pass when re-run on the views of both tasks; prefix nesting, future perturbation and cutoff equality are available at proxy level); the items C1 (logs of October 2026), A3, B2 and B4 of the request of 2026-12-05 serve this option; a complete run (option (b)) stays possible after C1 and B4",
+    "followup_2026-12-06": {
+      "logs": "check 50, item C1: no log or result file of the six sanity tests of October 2026 exists",
+      "complete_run": "run by the code team on 2026-12-05, before the decision of the author: 42 result rows, 0 violations, on every enrollment of the shared feature tables and on the two phase views of the release, bound by the sha256 of the view files; the features recomputed with the builder functions equal the stored tables",
+      "decided_2026-12-06": "answer Q-66 of the author: option (a). The run is accepted as evidence obtained after the analyses and is reported with its date, its scope and its limits. The QA table (version 5) is unchanged: QA14 stays NOT_RUN at the freeze of the release. The result is not expressed per unit",
+      "limits": [
+        "label and split tests on the training and validation views only",
+        "perturbation on the cleaned event tables, compared on builder features and not on the view files",
+        "comment events rebuilt, original code no longer available",
+        "the LO risk set contains every row at all four phases, so its check proves nothing about settled outcomes"
+      ],
+      "source": "acceptance report of the writing side of 2026-12-06 (Nghiem_thu_kiem_50_2026-12-06.md) and results/GD6_delivery_receipts_and_checks_20261206/"
+    }
   },
   {
     "id": 70,
@@ -1380,7 +1399,14 @@
     "does_not_block": "the manuscript text",
     "author_question": "Q-60",
     "status": "OPEN 2026-11-28",
-    "decided_2026-12-05b": "DECIDED by the author on 2026-12-05 (answer D14): option (a). New commits on release-prep replace the home-directory paths, the user name and the key path in the ten files named by the release review and move docs/ and the operational scripts of October and November 2026 out of the public tree; the history is not rewritten; the tag is created at submission (item E4 of the request, second issue). Still with the author (Q-62): the licences of the code and of the data, the confirmation of the terms of the source dataset, the approval of the Release assets, the way release-prep is merged into main, and an optional persistent identifier. Decision 73 adds that the published tree names no publication venue"
+    "decided_2026-12-05b": "DECIDED by the author on 2026-12-05 (answer D14): option (a). New commits on release-prep replace the home-directory paths, the user name and the key path in the ten files named by the release review and move docs/ and the operational scripts of October and November 2026 out of the public tree; the history is not rewritten; the tag is created at submission (item E4 of the request, second issue). Still with the author (Q-62): the licences of the code and of the data, the confirmation of the terms of the source dataset, the approval of the Release assets, the way release-prep is merged into main, and an optional persistent identifier. Decision 73 adds that the published tree names no publication venue",
+    "followup_2026-12-06": {
+      "clean_up": "check 50, item E4 passed; the team applied the same clean-up to main on its own initiative",
+      "Q-62": "the author answered 'agreed' on 2026-12-06; the question holds several choices, so the concrete values are asked again as Q-68: licence of the code, licence of the data and terms of the source dataset, ordinary merge or squash of pull request 1, date of the tag, assets of the Release, optional persistent identifier",
+      "tree_list": "the list of the hand-off of 2026-11-26 in the repository no longer matches tempo_fix; request of 2026-12-06, item 1 (check 51)",
+      "storage": "decision 74",
+      "source": "acceptance report of the writing side of 2026-12-06 (Nghiem_thu_kiem_50_2026-12-06.md) and results/GD6_delivery_receipts_and_checks_20261206/"
+    }
   },
   {
     "id": 72,
@@ -1412,6 +1438,13 @@
         "D10 submission": "within December 2026; the date may move if the study is not complete"
       },
       "unchanged": "the components C1 to C5 and their one-to-one mapping, the registered questions RQ1 to RQ8 and hypotheses H1 to H8, every figure, the mandatory order of writing"
+    },
+    "followup_2026-12-06": {
+      "Q-63": "approved by the author on 2026-12-06: problem-setting section v0.1, Method v0.6 and Online Resource 1 v0.4",
+      "Q-64": "option (a): the short forms of three passages are applied (Method v0.6.1), the label-proxy passage stays verbatim, the fourth short form is decided at the consistency check, the two method figures are redrawn flatter at the figure step",
+      "Q-65": "Method v0.6.2: 2864 words; Sections 3 and 4 take 8.82 pages against 7.5 planned",
+      "Q-70": "the outline of Experiments v0.2 is approved on 2026-12-06: six subsections 5.1 to 5.6, about 3,300 words, three figures and two tables in the main text",
+      "online_resource_1": "v0.4.1: 22 pages; Table S7 (per-phase association); paragraph on the six sanity tests"
     }
   },
   {
@@ -1438,6 +1471,36 @@
     ],
     "does_not_block": "the manuscript text; the venue-specific files of the writing side (manuscript class options, cover letter, writing plan) stay outside the repository",
     "author_question": "instruction of the author of 2026-12-05 (no question)",
-    "status": "DECIDED 2026-12-05 (instruction of the author)"
+    "status": "DECIDED 2026-12-05 (instruction of the author)",
+    "followup_2026-12-06": "check 50, item R1 passed on 2026-12-06: tempo_fix on release-prep equals the hand-off of 2026-12-05 in 125 of 125 files (commit d77ebba); the scan finds 0 lines with a venue term on release-prep 5264876 and on main 8f47518, 0 in path names, in the messages of 129 commits and in ref names; no tag, no Release, no issue; pull request 1 names no venue"
+  },
+  {
+    "id": 74,
+    "topic": "storage identifiers (2026-12-06): the storage folder of the team that holds the results was readable by anyone with the link while its folder identifier was written in tracked files of the public repository (35 files at main 8f47518, 46 at release-prep 5264876; on main since commit 6a69b7f of 2026-11-09; three of the 46 files belonged to this package)",
+    "state_2026-12-06": {
+      "storage": "the author restricted the access on 2026-12-06; the writing side read the permissions again the same day: no access by link, named accounts only",
+      "package": "the two identifiers written in the registry text are replaced by neutral wording in this revision; a test scans the package at every run",
+      "repository": "the identifier is still in the tracked scripts and in the history"
+    },
+    "rule": [
+      "no storage folder or file identifier and no storage link in the published tree, in this package or in a hand-off",
+      "scripts read the storage root from an environment variable or from a command-line argument",
+      "identifiers that the writing side needs are kept in its own records",
+      "deleting a file in a new commit does not remove it from the history; the access setting of the storage is what protects the data"
+    ],
+    "options": [
+      "(a) restrict the access to the storage folder and replace the identifier in the scripts by an environment variable in a new commit, without rewriting the history",
+      "(b) restrict the access only"
+    ],
+    "recommendation": "(a)",
+    "blocks": [
+      "publication of the repository state for the submission"
+    ],
+    "does_not_block": [
+      "the meta-level analysis",
+      "the writing"
+    ],
+    "author_question": "Q-67",
+    "status": "DECIDED 2026-12-06 by the author (answer Q-67): option (a); the access is restricted; the code team replaces the identifier in a new commit (request of 2026-12-06, item 3)"
   }
 ]

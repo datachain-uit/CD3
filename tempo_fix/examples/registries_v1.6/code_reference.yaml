@@ -1,5 +1,15 @@
 repository: https://github.com/datachain-uit/CD3
 commit: 9fc1fe5
+review_2026-12-06:
+  checked_on: '2026-12-06'
+  main: '8f47518 (9fc1fe5 plus two clean-up commits: 232 documents and operational
+    scripts removed, host addresses replaced by a placeholder)'
+  release_prep: 5264876 (pull request 1, open, 15 commits ahead of main; tempo_fix
+    equals the hand-off of 2026-12-05)
+  tags: 0
+  releases: 0
+  verdict: check 50 passed; the reference commit of the analysed code is unchanged
+    (9fc1fe5); see POST_MATERIALIZE_CHECKS[50]['result_2026-12-06']
 review_2026-11-30:
   checked_on: '2026-11-30'
   how: git ls-remote and a clone, read only; no code of the repository executed
@@ -780,10 +790,11 @@ seed_policy_consistency_2026-11-03: 'INCONSISTENT inside the repository: LO/regi
   tools/vastai_train_shared.py raises "MATCH_MASTER_SEED violated" under match_model_seed;
   the portable tree therefore still needs one S2 artifact per master seed unless every
   seed-43/44 launch passes the fixed policy explicitly'
-drive_access_2026-11-03: 'the author shared the team Drive (Results folder 1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn);
-  the writing side reads it through the Google Drive connector file by file (base64,
-  sha256 checked against each package sha256sums.txt); files above about 40 KB are
-  not transferred this way (decision 31: the author syncs the subfolders to input/results/_drive_mirror_20261029/);
+drive_access_2026-11-03: 'the author shared the team Drive (Results folder; its identifier
+  is kept in the records of the writing side, outside this package); the writing side
+  reads it through the Google Drive connector file by file (base64, sha256 checked
+  against each package sha256sums.txt); files above about 40 KB are not transferred
+  this way (decision 31: the author syncs the subfolders to input/results/_drive_mirror_20261029/);
   47 small files of 12 packages were verified on 03/11 (analysis_r23_2026-11-03.json,
   drive_fetch_2026-11-03)'
 results_package_2026-11-03: 'input/results gains the hash-verified small files of

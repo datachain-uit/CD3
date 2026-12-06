@@ -1,0 +1,33 @@
+{
+  "answered_2026-12-06": [
+    "Q-62",
+    "Q-63",
+    "Q-64",
+    "Q-65",
+    "Q-66",
+    "Q-67",
+    "Q-69",
+    "Q-70"
+  ],
+  "Q-68": {
+    "decision": 71,
+    "summary": "values needed from the author before the tag: licence of the code; licence of the released tables and confirmation of the terms of the source dataset; ordinary merge or squash of pull request 1; date and name of the tag; assets of the Release; optional persistent identifier"
+  },
+  "Q-71": {
+    "decision": 72,
+    "summary": "approval of Method v0.6.2 and of the new text of Online Resource 1 v0.4.1 (sanity tests, label-proxy audit, Table S7)"
+  },
+  "for_the_author_2026-12-06": [
+    "forward the request of 2026-12-06 and the hand-off of tempo_fix to the code team",
+    "give the values of Q-68",
+    "read Online Resource 1 v0.4.1 (Q-71)"
+  ],
+  "still_open": [
+    "Q-20",
+    "Q-22",
+    "Q-23",
+    "Q-24",
+    "Q-68",
+    "Q-71"
+  ]
+}

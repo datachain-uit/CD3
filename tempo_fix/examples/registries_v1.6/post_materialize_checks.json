@@ -1453,6 +1453,39 @@
       "R1": "tempo_fix/ on release-prep replaced by the handoff of 2026-12-05 (registry revision 2026-12-05b) in a new commit, blobs equal to the sha256 list of the handoff, tests of the package pass; the venue scan of the request returns 0 lines on the tree of release-prep; the repository description, topics, pull request 1, issues and the names planned for the Release assets are checked for venue terms; the scan pattern and its output are delivered on Drive and not committed",
       "waiting_for_the_author": "Q-62: licences, terms of the source dataset, Release assets, way of merging release-prep into main, date of the tag; a complete run of QA14 after C1 and B4",
       "dropped": "as in criteria_2026-12-05; the history of the repository is not rewritten"
+    },
+    "status_2026-12-06": "PASSED 2026-12-06 (round 40): the twelve items of the second issue of the request of 2026-12-05 are delivered and checked. 83 files read from the team storage, 70 of 70 files listed by the team equal its sha256 lists; repository read statically at main 8f47518 and release-prep 5264876. A1, A2, A3, A4 (on the receipt), B2, C1 (the team states that no log of the run of October exists), C2, E3, E4 and R1 pass. B1 passes for the layouts and for the view-level checks; the version of the code that wrote the feature tables is confirmed verbally only. B4: the estimate is delivered, and the team also ran the six tests on every enrollment on 2026-12-05, before the author decided (42 result rows, 0 violations)",
+    "result_2026-12-06": {
+      "C2": "linkage table of 180 rows (six ratio families, three windows, ten pairs of phase and variant); the 90 rows shared with qa23_detail_columns.csv are present with equal numbers of observations; rho differs in 1 row and NMI in 40 rows in the last printed digit only",
+      "B1": "18 of 18 CQ units covered by three layouts with the same 68 dynamic bases; all four catalogue-coverage families are in the dynamic block with the variants P1 to P4; after the eight bases of decision 21 the rule of feature_dictionary.py flags video_catalog_coverage and commented_resource_catalog_coverage (same result as the team); view-level checks of the CQ views: 0 violations",
+      "B1_code": "feature tables written on 2026-09-09; views built on 2026-10-05; the copy of the builder in the execution workspace equals the committed file (609751a) plus seven lines outside the feature computation (reconstructed by the writing side, same sha256)",
+      "B2": "382 decreases of score_sum between adjacent phases on the CQ view, none with an unchanged problem_count",
+      "E3": "roles file version 2: exactly the eight evpool_* rows change to DIAG, 46 rows unchanged; overlay of QA18 and QA19 passes",
+      "repository": "tempo_fix on release-prep equals the hand-off of 2026-12-05 in 125 of 125 files; venue scan 0 lines on both branches; 232 files removed by the clean-up; 14 files still hold absolute drive paths; added lines of the 19 pushed commits carry no path of a person, e-mail address, key or host address",
+      "deviations_stated_by_the_team": [
+        "complete run of the six sanity tests before the decision of the author",
+        "clean-up also applied to main (97ab16e, 8f47518)",
+        "code provenance of B1 confirmed verbally"
+      ],
+      "side_effects": [
+        "handoff_2026-11-26_tree_sha256.txt at release-prep head: 112 files equal, 20 different (all in tempo_fix), 1 missing; the check step of run_negative_control_r2.py reads this list",
+        "description of pull request 1 outdated; no licence file; no repository description"
+      ],
+      "source": "acceptance report of the writing side of 2026-12-06 (Nghiem_thu_kiem_50_2026-12-06.md) and results/GD6_delivery_receipts_and_checks_20261206/"
     }
+  },
+  {
+    "id": 51,
+    "name": "deliveries of the request of 2026-12-06 (follow-ups of check 50)",
+    "opened": "2026-12-06",
+    "criteria": {
+      "1": "tree list: a new commit on release-prep adds handoff_2026-12-06_tree_sha256.txt (delivered with the hand-off of 2026-12-06) and lets the check step of run_negative_control_r2.py compare tempo_fix/ with this list and the other listed files with the list of 2026-11-26; the step reports no file of tempo_fix/ as different; meta_analysis/README.md names the two lists",
+      "2": "tempo_fix/ is replaced by the hand-off of 2026-12-06 (registry rev 2026-12-06) in a new commit; every blob equals the list of the hand-off; the tests of tempo_fix pass",
+      "3": "storage identifier: no tracked file of release-prep or main holds a storage folder or file identifier; the scripts read the storage root from an environment variable (documented in the README) or from an argument; new commits only, the history is not rewritten; the search pattern and its output are delivered outside the repository",
+      "4": "the description of pull request 1 states the present content of the branch (number of commits, registry revision, clean-up) and names no publication venue",
+      "5": "the package of the complete run of the six sanity tests is copied to the accepted folder with a receipt, and a short note records the decision of the author (decision 69, followup_2026-12-06): evidence obtained after the analyses, QA table version 5 unchanged, no version 6",
+      "6": "no merge of pull request 1, no tag and no Release before the author gives the values of Q-68"
+    },
+    "status": "PENDING 2026-12-06: request with the author for the code team"
   }
 ]

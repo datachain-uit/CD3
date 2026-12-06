@@ -204,6 +204,15 @@ kèm thống kê RevIN sau patch 12/10 vì mã hóa đệm phải cho embedding 
 - `OPEN_AUTHOR_QUESTIONS_2026_11_13['Q-14']`: `executed_by_author`, `status` CLOSED 2026-11-13.
 - Patch script: `Progress/Ver 3/2026-11-13_M15_seed43_receipts/_build/patch_registry_r28b_check42.py`. Tests: 32 passed (`test_registries_round28b_check42`). Export `examples/registries_v1.6/` regenerated: only `post_materialize_checks.*`, `open_author_questions_2026_11_13.*` and `registry_manifest.json` changed.
 
+## Revision 2026-12-06 (rounds 40 and 41)
+
+- `REGISTRY_REVISION = 'registries_rev_2026-12-06'`; no locked parameter changes.
+- Check 50 passed on 2026-12-06 (`status_2026-12-06`, `result_2026-12-06`): the twelve items of the request of 2026-12-05 are delivered; three deviations stated by the team (complete run of the six sanity tests before the decision of the author, clean-up also on main, code provenance confirmed verbally).
+- Answers of the author of 2026-12-06 (`AUTHOR_RATIFICATIONS_2026_12_06`): the three texts of the Method step are approved; short forms applied; the sentence on the two further CQ ratios is corrected (they are model inputs as well as imputer predictors); the complete run of the sanity tests is accepted as evidence obtained after the analyses, QA14 stays NOT_RUN in the QA table; the outline of Experiments v0.2 is approved. Decisions 67, 69, 71, 72 and 73 receive `followup_2026-12-06`.
+- New decision 74, decided by the author: no storage identifier in the published tree, in this package or in a hand-off. Two identifiers are replaced by neutral wording in `registries.py`; the test `test_package_carries_no_storage_identifier` scans the package at every run.
+- New check 51: request of 2026-12-06 (tree list and check step, this hand-off, storage identifier in the scripts, description of pull request 1, record of the decision on the sanity tests).
+- `OPEN_AUTHOR_QUESTIONS_2026_12_06`; still open: Q-20, Q-22, Q-23, Q-24, Q-68, Q-71. `GRID_POLICY['execution_status_2026-12-06']`. 47 registries, 75 decision entries, 52 checks, 50 tests.
+
 ## Revision 2026-12-05b (round 39)
 
 - `REGISTRY_REVISION = 'registries_rev_2026-12-05b'`; no locked parameter changes.
