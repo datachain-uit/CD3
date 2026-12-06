@@ -1,8 +1,8 @@
 # Reproducing the meta-level analysis
 
 This document and the packages `metamodel/` and `tempo_fix/` hold the code of the meta-level analysis (release `CQ_LO_full_F1F2F3_seeds42_43_44_5subgroups_r2`).
-`metamodel/` is version 0.3.1 (26/11/2026) and `tempo_fix/` is registry revision 2026-11-26b; both are committed unchanged from the delivered package
-(`handoff_2026-11-26_tree_sha256.txt` of that package lists the sha256 of each file; `.gitattributes` keeps the bytes as delivered, so check the blob, not a checkout that may convert line endings).
+`metamodel/` is version 0.3.1 (26/11/2026) and `tempo_fix/` is registry revision 2026-12-06; both are committed unchanged from the delivered packages
+(`handoff_2026-11-26_tree_sha256.txt` lists the sha256 of the files delivered on 26/11/2026, i.e. `metamodel/`, `checks/` and the frozen configurations; `handoff_2026-12-06_tree_sha256.txt` lists the 129 files of `tempo_fix/` delivered on 06/12/2026; `.gitattributes` keeps the bytes as delivered, so check the blob, not a checkout that may convert line endings).
 
 ## Environment
 
@@ -75,7 +75,7 @@ python run_negative_control_r2.py tests --out <out>
 python run_negative_control_r2.py report --runs <results of phase C> --out <out>
 ```
 
-Run from the repository root: the driver locates the packages, the frozen configurations, `handoff_2026-11-26_tree_sha256.txt` and `checks/` relative to its own folder.
+Run from the repository root: the driver locates the packages, the frozen configurations, `handoff_2026-12-06_tree_sha256.txt` (for `tempo_fix/`), `handoff_2026-11-26_tree_sha256.txt` (for the other delivered files) and `checks/` relative to its own folder. The `check` step compares `tempo_fix/` with the first list and the other files with the second; it skips the lines of `tempo_fix/` in the second list (replaced by the first), the line of `README_handoff_2026-11-26.md` (not in the repository) and the line of `run_negative_control_r2.py` (changed after the delivery).
 Scripts of the earlier dtype investigation of 24/11/2026 are in `tools/mq08_dtype_finding/`.
 
 ## Where the other steps live

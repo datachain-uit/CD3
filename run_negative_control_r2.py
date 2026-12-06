@@ -39,7 +39,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True                        # the package tree stays as delivered: no __pycache__ beside the listed files
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "phaseC_frozen_configurations_r2.json"
-TREE = HERE / "handoff_2026-11-26_tree_sha256.txt"
+TREE = HERE / "handoff_2026-11-26_tree_sha256.txt"                 # metamodel/, checks/, the frozen configurations (delivery of 26/11/2026)
+TREE_TEMPO = HERE / "handoff_2026-12-06_tree_sha256.txt"           # tempo_fix/ (delivery of 06/12/2026, registry revision 2026-12-06)
+TREE_NOT_COMPARED = ("tempo_fix/", "README_handoff_2026-11-26.md", "run_negative_control_r2.py")   # tempo_fix/ -> second list; the README is not in the repository; this script changed after the delivery
 POST_HOC_SCRIPT = HERE / "checks" / "post_hoc_h7_cost_r34b.py"
 POST_HOC_REFERENCE = HERE / "checks" / "post_hoc_reference_writing_side"
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "LOKY_MAX_CPU_COUNT")   # as the phase C driver
@@ -101,13 +103,16 @@ def step_check(args) -> int:
     guard_dirs(runs, out)
     out.mkdir(parents=True, exist_ok=True)
     bad = 0
-    # (1) package tree
+    # (1) package tree: tempo_fix/ against the list of 06/12/2026, the other delivered files against the list of 26/11/2026
     lines = []
     listed = {}
-    for ln in TREE.read_text(encoding="utf-8").splitlines():
-        if ln.strip():
-            h, name = ln.split(None, 1)
-            listed[name.strip()] = h
+    for tree, skip in ((TREE_TEMPO, ()), (TREE, TREE_NOT_COMPARED)):
+        for ln in tree.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                h, name = ln.split(None, 1)
+                name = name.strip()
+                if not name.startswith(skip) if skip else True:
+                    listed[name] = h
     for name, h in listed.items():
         p = HERE / name
         if not p.is_file():
