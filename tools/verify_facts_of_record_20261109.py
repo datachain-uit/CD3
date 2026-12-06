@@ -1,6 +1,7 @@
 """E4 (request 2026-11-09): re-hash every file listed in FACTS_OF_RECORD_sha256.txt as it is on Drive now and compare with the listed sha256/bytes.
 Usage: python tools/verify_facts_of_record_20261109.py --sums FILE --work DIR --out report.json   (needs rclone remote `gdrive:` and --drive-root-folder-id inside RCLONE_ARGS env)
 """
+import sys
 import argparse
 import hashlib
 import json
@@ -14,7 +15,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--sums', type=Path, required=True)
 ap.add_argument('--work', type=Path, required=True)
 ap.add_argument('--out', type=Path, required=True)
-ap.add_argument('--root-id', default='1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn')
+ap.add_argument('--root-id', default=os.environ.get('TEMPO_DRIVE_ROOT_ID'), required='TEMPO_DRIVE_ROOT_ID' not in os.environ)
 args = ap.parse_args()
 rows = []
 for line in args.sums.read_text(encoding='utf-8').splitlines():

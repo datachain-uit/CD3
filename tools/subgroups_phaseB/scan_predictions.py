@@ -1,5 +1,6 @@
 """Read-only member listing of every result archive under CQ|LO/L1_runs/S3_model (except caches/): records every member whose path contains 'predictions' or ends with run_manifest.json,
 with its size. Streams each tar with rclone cat, nothing is extracted. Resumable (JSONL; status OK archives are skipped). usage: scan_predictions.py [workers]"""
+import os
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'seed43_44_pipeline'))
 from tempo_paths import WORK
 import json
@@ -11,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 OUT = Path(f'{WORK}/phaseB/pred_scan.jsonl')
 LOG = Path(f'{WORK}/phaseB/pred_scan.log')
 LOCK = threading.Lock()

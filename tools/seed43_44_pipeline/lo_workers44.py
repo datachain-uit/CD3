@@ -3,6 +3,7 @@ flag, so the donor chain never starts them), (2) Mantis LO groups = one parent p
 One worker thread per host; a host takes work only when nothing runs on it (3 looks) and its own chain has no unstarted flagged cell. Uplink transfers are serialised (global lock).
 Mantis group: stage data -> lo44_mantis_parent.sh V W -> lo44_mantis_child.sh child V W for each child -> tars in /workspace/CD3/runs/mantis_lo44_*_results.tar.gz (kept; upload later) -> remove the group's work dirs.
 Never touches a running training. Log: lo_workers44.log, state: lo_workers44_state.json.   usage: lo_workers44.py PORT [PORT ...]"""
+import os
 from tempo_paths import S2
 import json
 import subprocess
@@ -453,7 +454,7 @@ def work_left():
 
 def on_drive(name):
     """the backup loop removes a finished tar from the host after the Drive md5 check: a missing host tar may simply be on Drive"""
-    r = subprocess.run(['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn', 'lsf', '-R', '--files-only', '--include', name,
+    r = subprocess.run(['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive')), 'lsf', '-R', '--files-only', '--include', name,
                         'gdrive:LO/L1_runs/S3_model/staging_incoming/mantis_v2_seed44_exploratory_20261118'], capture_output=True, text=True, timeout=300)
     return name in r.stdout
 

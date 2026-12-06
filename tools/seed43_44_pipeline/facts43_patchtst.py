@@ -3,7 +3,7 @@ from tempo_paths import A43, REPO
 import os, shutil, subprocess, sys, tarfile, time
 from pathlib import Path
 TASK = sys.argv[1]
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 REPO = Path(f'{REPO}'); BASE = Path(f'{A43}/pt_facts_{TASK}'); TARS = BASE / 'tars'; RUNS = BASE / 'runs'; DATA = Path(f'{A43}/data_{TASK}')
 SRC = {'CQ': 'CQ/L1_runs/S3_model/staging_incoming/patchtst_seed43_cells_20261112', 'LO': 'LO/L1_runs/S3_model/staging_incoming/patchtst_seed43_cells_20261114'}[TASK]
 SALT = REPO / 'downloads/private' / ('lo_grid_prediction_salt' if TASK == 'LO' else 'cq_patchtst_prediction_salt')

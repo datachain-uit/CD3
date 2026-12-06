@@ -4,6 +4,8 @@ For every file of a package: size, sha256 (re-checked against the package's sha2
 it is NOT an official L2 ingest receipt (the status field says so).
 Usage: python tools/build_delivery_receipts_20261112.py --out DIR
 """
+import os
+import sys
 import argparse
 import hashlib
 import json
@@ -13,7 +15,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', type=Path, required=True)
-ap.add_argument('--root-id', default='1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn')
+ap.add_argument('--root-id', default=os.environ.get('TEMPO_DRIVE_ROOT_ID'), required='TEMPO_DRIVE_ROOT_ID' not in os.environ)
 args = ap.parse_args()
 RC = ['rclone', '--drive-root-folder-id', args.root_id]
 F = 'L2_facts/fact_exports'

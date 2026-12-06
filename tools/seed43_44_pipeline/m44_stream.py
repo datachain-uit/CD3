@@ -3,6 +3,7 @@
  - runner commit check: run_manifest.json of every cell -> runner_git_commit
  - Mantis result-tar inventory (name, bytes, sha256, md5, cell identity) for the runner evidence of Mantis LO (and CQ)
 usage: m43_stream.py     outputs in $TEMPO_A44_ROOT/m44_collect/  (state: done list, restartable)"""
+import os
 from tempo_paths import A44
 import hashlib
 import io
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 OUT = Path(f'{A44}/m44_collect')
 OUT.mkdir(parents=True, exist_ok=True)
 STATE = OUT / 'state.json'

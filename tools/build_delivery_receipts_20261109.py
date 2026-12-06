@@ -4,6 +4,8 @@ A receipt records, for every file of the package: size, sha256 (from the package
 Drive reports now. It is a byte-level delivery receipt written by the code team; it is NOT the official L2 ingest receipt (status field says so).
 Usage: python tools/build_delivery_receipts_20261109.py --out DIR
 """
+import os
+import sys
 import argparse
 import hashlib
 import json
@@ -13,7 +15,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', type=Path, required=True)
-ap.add_argument('--root-id', default='1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn')
+ap.add_argument('--root-id', default=os.environ.get('TEMPO_DRIVE_ROOT_ID'), required='TEMPO_DRIVE_ROOT_ID' not in os.environ)
 args = ap.parse_args()
 RC = ['rclone', '--drive-root-folder-id', args.root_id]
 PACKAGES = [

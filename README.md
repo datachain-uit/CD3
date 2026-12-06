@@ -45,6 +45,10 @@ os.environ["PROJECT_ROOT"] = "/Workspace/.../LO/Feature_extraction_LO"
 Do not commit a filled runtime-path file; keep it in the job/notebook
 environment.
 
+Scripts under `tools/` that read or write the shared result storage with `rclone` take the root folder id of that storage from the environment variable
+`TEMPO_DRIVE_ROOT_ID` (or, where a script has a `--root-id` argument, from that argument). The value is not stored in the repository; a script stops with a message
+when it is not set.
+
 ## 3. Stage S0 -- label, split, and phase views (Databricks/Spark)
 
 Run this stage separately for CQ and LO. Upload the relevant

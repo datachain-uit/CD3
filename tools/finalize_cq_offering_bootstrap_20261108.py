@@ -1,4 +1,6 @@
 """Wait for CQ flagged cells, validate and deliver a complete bootstrap bundle."""
+import os
+import sys
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +14,7 @@ WORK = ROOT / 'CQ/resuilt/cq_offering_bootstrap_grid_20261108'
 OUT = ROOT / 'CQ/resuilt/cq_offering_bootstrap_delivery_20261108'
 FLAGS = ROOT / 'CQ/resuilt/cq_offering_dominance_20261108/cell_flags_phase1.parquet'
 SUPPORT = ROOT / 'CQ/resuilt/cq_offering_dominance_20261108/class_offering_support.csv'
-DRIVE = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+DRIVE = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 TARGET = 'gdrive:Jobs/CQ/organized_moved_20261029/L2_facts/fact_exports/cq_offering_bootstrap_phase1_20261108'
 OUT.mkdir(parents=True, exist_ok=True)
 

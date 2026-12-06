@@ -3,7 +3,7 @@ from tempo_paths import A44, REPO, S2, WORK
 import os, shutil, subprocess, sys, time
 from pathlib import Path
 TASK = sys.argv[1]
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 REPO = Path(f'{REPO}'); SRC = Path(f'{A44}/mantis/{TASK}'); W = Path(f'{WORK}/m44work_{TASK}'); OUT = Path(f'{A44}/out_{TASK}_MANTIS')
 PKG = Path(f'{A44}/facts44/{TASK}_mantis_v2_v0_v16_seed44')
 DRV = {'CQ': 'CQ/L1_runs/S3_model/staging_incoming/mantis_v2_seed44_exploratory_20261116', 'LO': 'LO/L1_runs/S3_model/staging_incoming/mantis_v2_seed44_exploratory_20261118'}[TASK]
