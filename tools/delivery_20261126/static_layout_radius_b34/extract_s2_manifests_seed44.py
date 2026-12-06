@@ -2,7 +2,7 @@
 import subprocess, tarfile, sys, os, hashlib
 from pathlib import Path
 OUT = Path(sys.argv[1])
-ROOT = '--drive-root-folder-id=1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT = '--drive-root-folder-id=' + (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 env = dict(os.environ, MSYS_NO_PATHCONV='1')
 for task in ('CQ', 'LO'):
     for w in ('W1', 'W2', 'W3'):

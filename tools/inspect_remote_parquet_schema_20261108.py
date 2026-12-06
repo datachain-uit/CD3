@@ -1,4 +1,6 @@
 """Read only a remote parquet footer for schema discovery, not data rows."""
+import os
+import sys
 import io
 import hashlib
 import json
@@ -13,7 +15,7 @@ remote = ('gdrive:Jobs/CQ/organized_moved_20261029/input_archives/source_inputs_
 size = 643863865
 length = 2 * 1024 * 1024
 p = subprocess.run(['rclone', 'cat', remote, '--offset', str(size - length), '--count', str(length),
-                    '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'],
+                    '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))],
                    check=True, capture_output=True, timeout=180)
 tail = p.stdout
 if len(tail) != length or tail[-4:] != b'PAR1':

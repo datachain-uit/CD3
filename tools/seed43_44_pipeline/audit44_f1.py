@@ -5,7 +5,7 @@ import os, subprocess, sys, tarfile, time, shutil
 from pathlib import Path
 TASK, FAM = sys.argv[1], sys.argv[2]
 BOOT = sys.argv[3] if len(sys.argv) > 3 else '2000'
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 REPO = Path(f'{REPO}')
 BASE = Path(f'{A44}/{TASK}_{FAM}'); RUNS = BASE / 'runs'; TARS = BASE / 'tars'
 DATA = Path(f'{A43}/data_{TASK}')            # same real-data root (junctions to the seed-42 clean-grain data) as for seed 43

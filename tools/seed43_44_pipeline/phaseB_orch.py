@@ -23,7 +23,7 @@ D = Path(f'{S2}')
 LOG = D / 'phaseB.log'
 STATE = D / 'phaseB_state.json'
 OUT = Path(S2).parent / 's2_44_children'
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 K = ['-i', f'{SSH_KEY}', '-o', 'ConnectTimeout=25', '-o', 'ServerAliveInterval=30', '-o', 'StrictHostKeyChecking=no', '-q']
 # host addresses of the rented machines are replaced by a placeholder in the public tree
 IP = {'17429': '<host-ip>', '17804': '<host-ip>', '37740': '<host-ip>', '37774': '<host-ip>', '37901': '<host-ip>', '37939': '<host-ip>',

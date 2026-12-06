@@ -3,7 +3,7 @@ import subprocess, tarfile, sys, os, json, hashlib, csv
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 OUT='<WORK_DIR>/raw'
-ROOT='--drive-root-folder-id=1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT='--drive-root-folder-id=' + (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 env=dict(os.environ,MSYS_NO_PATHCONV='1')
 plan=pd.read_csv('<WORK_DIR>/run_tar_plan.csv')
 tars=sorted(plan.tar.unique())

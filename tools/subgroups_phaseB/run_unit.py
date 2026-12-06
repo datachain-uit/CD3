@@ -1,6 +1,7 @@
 """Run one unit (task, model, seed) of phase B end to end: fetch the stored sample-level predictions of its 51 runs from Drive into a temporary folder (loose files when the run has them,
 otherwise by streaming the tar), detect the prediction salt, build the subgroup facts with build_subgroup_facts.py, write the unit README, upload the unit folder, delete the temporary folder.
 usage: run_unit.py CQ RNN 42 [--tmp DIR] [--out DIR] [--no-upload]"""
+import os
 import argparse
 import hashlib
 import json
@@ -17,7 +18,7 @@ import pandas as pd
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'seed43_44_pipeline'))
 from tempo_paths import A44, M14C, REPO, WORK
 
-ROOT_ID = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT_ID = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 RC = ['rclone', '--drive-root-folder-id', ROOT_ID]
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()

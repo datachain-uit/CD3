@@ -2,7 +2,7 @@
 import subprocess, tarfile, hashlib, os, sys, json
 env = dict(os.environ, MSYS_NO_PATHCONV='1')
 for path in sys.argv[1:]:
-    pr = subprocess.Popen(['rclone', 'cat', 'gdrive:' + path, '--drive-root-folder-id=1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'], stdout=subprocess.PIPE, env=env)
+    pr = subprocess.Popen(['rclone', 'cat', 'gdrive:' + path, '--drive-root-folder-id=' + (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))], stdout=subprocess.PIPE, env=env)
     n = 0
     with tarfile.open(fileobj=pr.stdout, mode='r|') as tf:
         for m in tf:

@@ -30,7 +30,7 @@ import pyarrow.parquet as pq
 
 REPO = Path(os.environ['TEMPO_REPO_ROOT']).as_posix()      # required (no machine-specific default)
 WORK = Path(os.environ['TEMPO_WORK_ROOT']).as_posix()
-ROOT_ID = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT_ID = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 RC = ['rclone', '--drive-root-folder-id', ROOT_ID]
 TOL = 1e-4
 CLASSES = ['c0', 'c1', 'c2']

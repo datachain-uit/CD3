@@ -5,6 +5,7 @@ hashed enrollment and labels, and retains only compact fact JSON locally.
 PatchTST cells are intentionally reported as pending until their run archives
 are located and checked; never silently substitute facts for predictions.
 """
+import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 import json
@@ -24,7 +25,7 @@ TMP.mkdir(exist_ok=True)
 DATA = ROOT / 'downloads/vastai/CQ_V2_2_clean_grain_seed42/evaluation'
 SALT = ROOT / 'downloads/private/cq_patchtst_prediction_salt'
 FLAGS = ROOT / 'CQ/resuilt/cq_offering_dominance_20261108/cell_flags_phase1.parquet'
-DRIVE = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+DRIVE = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 BASE = 'gdrive:Jobs/CQ/organized_moved_20261029/L1_runs/S3_model/preserved_packages'
 PREFIX = {'RNN': 'cq_rnn_historical_layout_batch2048_seed42_20261020/CQ',
           'LSTM': 'cq_lstm_batch2048_full_20261018/lstm/CQ',

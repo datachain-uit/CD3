@@ -1,4 +1,5 @@
 """For every archive the scan marked non-OK: stream the whole file, hash it (md5 vs Drive), parse it as tar to the end, count members and manifests."""
+import os
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'seed43_44_pipeline'))
 from tempo_paths import WORK
 import hashlib
@@ -6,7 +7,7 @@ import json
 import subprocess
 import tarfile
 
-ROOT = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 RC = ['rclone', '--drive-root-folder-id', ROOT]
 bad = {}
 for line in open(f'{WORK}/m15_3seed_v2/release_id_scan.jsonl', encoding='utf-8'):

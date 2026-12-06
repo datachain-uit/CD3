@@ -38,7 +38,7 @@ SRC = {
 for v in ('V5', 'V6', 'V8', 'V9', 'V10', 'V13', 'V14', 'V15', 'V16'):
     SRC[v] = ('tar', [f'{ROOT}/{v}/lo_patch_{v}_resume_credit_20261107.tar.gz'])
 
-RCLONE = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RCLONE = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 
 
 def fetch(kind, items, dest):

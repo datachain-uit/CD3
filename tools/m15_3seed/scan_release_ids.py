@@ -1,5 +1,6 @@
 """Read-only scan of every result archive under CQ|LO/L1_runs/S3_model on Drive: streams each tar (rclone cat), reads only *manifest*.json members and records
 data_release_id (searched recursively) per manifest. Nothing is extracted to disk. Resumable (JSONL, status OK archives are skipped). usage: scan_release_ids.py [workers]"""
+import os
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'seed43_44_pipeline'))
 from tempo_paths import WORK
 import json
@@ -11,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT = (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 OUT = Path(f'{WORK}/m15_3seed_v2/release_id_scan.jsonl')
 LOG = Path(f'{WORK}/m15_3seed_v2/release_id_scan.log')
 LOCK = threading.Lock()

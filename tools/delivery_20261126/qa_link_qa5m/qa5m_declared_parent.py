@@ -1,10 +1,11 @@
 """Reads the `parent` field of run_manifest.json of the 108 balanced Mantis runs (seeds 42/43) by streaming each tar.gz (nothing but the manifest is kept). Read-only on Drive, 2 threads."""
+import os
 import io, json, subprocess, sys, tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
 WORK = Path(sys.argv[1]); OUT = WORK / 'qa5m'; TMP = OUT / 'tmp_parent'; TMP.mkdir(exist_ok=True)
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 ext = pd.read_csv(OUT / 'qa5_mantis_link_extension.csv')
 ext = ext[ext.seed.isin([42, 43])]
 cat = pd.read_parquet(sys.argv[2])

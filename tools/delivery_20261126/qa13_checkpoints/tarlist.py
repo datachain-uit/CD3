@@ -1,5 +1,6 @@
+import os
 import sys, tarfile, subprocess, hashlib, time, json
-ROOT='1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn'
+ROOT=(os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))
 def scan(remote):
     """stream one archive; return list of (name,size,sha256 or None) for every non-parquet member (sha256 for members < 64 MB that look like checkpoints/adapters)"""
     p = subprocess.Popen(['rclone','--drive-root-folder-id',ROOT,'cat',f'gdrive:{remote}'], stdout=subprocess.PIPE, bufsize=1<<20)

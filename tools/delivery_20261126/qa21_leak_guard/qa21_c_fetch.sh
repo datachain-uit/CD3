@@ -4,7 +4,7 @@
 export MSYS_NO_PATHCONV=1
 OUT=${QA21_DL:?thu muc tai ve (rieng, khong tin cay)}
 SRC=${QA5M_SRC:?thu muc qa5m/src chua manifest S1}
-R="rclone --drive-root-folder-id 1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn --transfers 1 --checkers 1"
+R="rclone --drive-root-folder-id ${TEMPO_DRIVE_ROOT_ID:?set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive} --transfers 1 --checkers 1"
 for t in CQ LO; do for w in W1 W2 W3; do for v in V9 V13; do
   a=$(ls $SRC/S1_$t/$w/$v)
   d=$OUT/${t}_${w}_${v}; mkdir -p "$d"

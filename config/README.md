@@ -14,3 +14,5 @@ os.environ["TEMPO_RAW_BASE"] = "/Volumes/<catalog>/<schema>/<volume>/raw"
 `PROJECT_ROOT` is optional for normal file execution: entry points infer it
 from their own location. Set it only when executing copied notebook cells
 without a meaningful `__file__`.
+
+`TEMPO_DRIVE_ROOT_ID` (root folder id of the shared result storage) is read by the scripts under `tools/` that call `rclone`. Set it in the shell that runs them; it is not stored in the repository.

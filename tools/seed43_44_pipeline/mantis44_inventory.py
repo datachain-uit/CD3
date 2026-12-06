@@ -1,8 +1,10 @@
 """Seed-44 Mantis result-tar inventory by streaming from Drive (name, bytes, sha256, md5, cell identity from the native run manifest). usage: mantis44_inventory.py  -> $TEMPO_A44_ROOT/mantis44_inventory.json (restartable)"""
+import os
+import sys
 from tempo_paths import A44
 import hashlib, json, subprocess, tarfile, time
 from pathlib import Path
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 SRC = {'CQ': 'CQ/L1_runs/S3_model/staging_incoming/mantis_v2_seed44_exploratory_20261116', 'LO': 'LO/L1_runs/S3_model/staging_incoming/mantis_v2_seed44_exploratory_20261118'}
 OUT = Path(f'{A44}/mantis44_inventory.json'); done = json.loads(OUT.read_text()) if OUT.exists() else []
 have = {r['drive_path'] for r in done}

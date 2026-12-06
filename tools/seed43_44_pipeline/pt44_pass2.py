@@ -4,7 +4,7 @@ from tempo_paths import A44, REPO, WORK
 import json, os, shutil, subprocess, sys, tarfile, time
 from pathlib import Path
 TAG = sys.argv[1]; TASK = 'LO'
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 REPO = Path(f'{REPO}'); BASE = Path(f'{WORK}/pt44_LO'); RUNS = BASE / 'runs'; DATA = Path(f'{A44}/data_LO')
 SRC = 'LO/L1_runs/S3_model/staging_incoming/patchtst_seed44_20261117'
 SALT = REPO / 'downloads/private/lo_grid_prediction_salt'; REF = REPO / 'CQ/resuilt/s_leak_reference_20261109/s_leak_reference_LO.csv'

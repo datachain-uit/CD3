@@ -2,6 +2,8 @@
 the Mantis LO runner-commit evidence and the runner-commit check.  Same conditions as tools/build_l2_ingest_receipts_20261113.py and tools/build_delivery_receipts_20261112.py.
 The receipts are issued by the code team; they are NOT an independent verification by the writing side (the status says so).
 Usage: python tools/build_seed44_receipts_20261119.py --out DIR   (run from the repository root; needs rclone and $TEMPO_A44_ROOT)"""
+import os
+import sys
 from tempo_paths import A44
 import argparse
 import hashlib
@@ -16,7 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--out', type=Path, required=True)
 ap.add_argument('--local-root', type=Path, default=Path(f'{A44}'))
 args = ap.parse_args()
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 L = args.local_root
 STAMP = '20261119'; F1STAMP = '20261118'
 REF = {t: pd.read_csv(f'CQ/resuilt/s_leak_reference_20261109/s_leak_reference_{t}.csv') for t in ('CQ', 'LO')}

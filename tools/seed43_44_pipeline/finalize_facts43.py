@@ -4,6 +4,8 @@
  - resource_per_run: resource_null_reason, runner_git_commit_basis (+ the retroactive commit for Mantis)
  - source_inventory.json, runner_commit_evidence.json, summary.json (revision r2 + r2_changes), README note, sha256sums.txt
 Nothing is invented: a field that is not recorded stays empty and gets a reason."""
+import os
+import sys
 from tempo_paths import A43, REPO
 import hashlib
 import json
@@ -12,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-RC = ['rclone', '--drive-root-folder-id', '1GWiedVROrxp8jvGbd0xmvVmWriZUkpOn']
+RC = ['rclone', '--drive-root-folder-id', (os.environ.get('TEMPO_DRIVE_ROOT_ID') or sys.exit('set TEMPO_DRIVE_ROOT_ID to the root folder id of the Drive'))]
 F43 = Path(f'{A43}/facts43')
 R = Path(f'{REPO}')
 COLL = Path(f'{A43}/m43_collect')
