@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software or the data release, please cite it using the metadata below."
-# Fields marked [AUTHOR TO CONFIRM] are left for the author; the code team does not fill them.
-title: "[AUTHOR TO CONFIRM: title]"
+title: "TEMPO-MDS: code of the temporal meta-dataset and of the meta-level analysis"
 authors:
-  - name: "[AUTHOR TO CONFIRM: author names; add `family-names`, `given-names` and `orcid` for each person]"
-# version: "[AUTHOR TO CONFIRM: name of the tag]"
-# date-released: "[AUTHOR TO CONFIRM: date of the tag, YYYY-MM-DD]"
+  - family-names: Nguyen
+    given-names: Thu
+    orcid: "https://orcid.org/0000-0002-0571-2117"
+version: 1.0.0-rc.1
+# date-released: [AUTHOR TO CONFIRM: date of the tag, YYYY-MM-DD]
 repository-code: "https://github.com/datachain-uit/CD3"
 license: Apache-2.0
 abstract: "Code of the TEMPO-MDS experiments (CQ and LO tasks, phases P1-P4) and the analysis of the meta-dataset. The released data tables are licensed separately; see DATA-LICENSE.md."

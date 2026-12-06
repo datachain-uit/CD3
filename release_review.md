@@ -30,7 +30,7 @@ Read on `meta_dataset_seed_level.parquet`, `meta_dataset_seed_agg.parquet` and `
 - No column holds a user, enrollment, course, offering, teacher or school identifier. Columns whose names contain *enrollment* or *offering* (`tr_n_enrollments`, `ev_n_enrollments`, `tr_n_offerings`, `ev_n_offerings`) are counts of the evaluated cohort.
 - Role KEY columns are experiment keys: task, window, pipeline, model, seed, split, phase, subgroup axis and value, and SHA-256 digests (`meta_obs_id`, `rec_group_id`, `run_id_after`, `run_group_id`, `run_id_before`) of experiment configurations. They are not derived from learner identifiers.
 - Role PROV columns carry versions, objective definitions and backend names (for example `model_revision`, `execution_backend = vastai_portable_runner`); no host names, paths or tokens.
-- The tables hold aggregated metrics per run, phase and subgroup. The smallest subgroup cells hold a few learners (flag `small_subgroup_flag`); the number of evaluated samples per cell (`n_eval_samples`) and the class supports are published in the tables. The author should confirm that publishing these counts is acceptable under the terms of the source dataset.
+- The tables hold aggregated metrics per run, phase and subgroup. **Small class counts.** In `meta_dataset_seed_level.parquet`, 15,300 of the 73,440 rows have at least one class with one to nine evaluated samples (class 1 in 6,426 rows, class 2 in 10,710 rows, class 0 in none). These rows belong to subgroup slices and to validation slices; no row of the whole test slice is concerned. Every row has at least 8,615 evaluated samples in total. The column `small_subgroup_flag` is true in the 11,628 rows in which a class has fewer than five evaluated samples. The number of evaluated samples per cell (`n_eval_samples`) and the class supports are published in the tables. Decision of the author (07/12/2026): the counts are published without masking; the public tables are byte-identical to the accepted ones; the paragraph "Small class counts" of `README.md` (section 9) and `DATA-LICENSE.md` states this.
 
 Not checked by this review: the per-sample prediction files (they carry salted hashes of enrollment identifiers and are not part of the release).
 
@@ -112,3 +112,24 @@ Open points, left blank on purpose: the copyright line of `NOTICE`, the title, t
 The text files of the planned assets were scanned for storage identifiers and links, machine paths, e-mail addresses, the user name and venue names. `meta_release_manifest.json` holds 101 absolute machine paths in the `path` field of its `inputs_sha256` entries; the sha256 of each input is a separate field. For the release, those paths are replaced by `<local-root>/...`, which changes the sha256 of the manifest and of `sha256sums.txt` (the sha256 of both parquet tables is unchanged); the values in section "Release assets" of `RELEASE_ASSETS_PLAN.md` are those of the files as accepted.
 
 Added lines of the four commits of 06/12/2026 (`0d23238`, `e46a570`, `80774f0`, `2ab0a3e`) were scanned with the same patterns as in section 7: absolute drive paths, home directories, user name, e-mail addresses, tokens and keys, key-file paths, salt values: no match. On the tree of `release-prep` after them: venue terms 0 lines, storage root identifier 0 files, drive links 0 files.
+
+## 11. Update of 08/12/2026: result of check 52 and supplements (stage A)
+
+Decisions of the author recorded here: copyright line `Copyright 2026 Thu Nguyen`; ORCID 0000-0002-0571-2117; tag `v1.0.0-rc.1` (pre-release), `v1.0.0` when accepted; licence of the tables `GPL-3.0-only`; two archive records (software, Apache-2.0; dataset, GPL-3.0-only) linked to each other; extra assets only in the dataset record; small counts not masked (section 3); the manifest with the 101 machine paths replaced and its `sha256sums.txt` replace the accepted ones (sha256 of the manifest `aeb81746...c4f151d`, of `sha256sums.txt` `3c862bb7...5952a68`).
+
+Handling of the points of check 52:
+
+| Point | Handling |
+|---|---|
+| S1 | The sentence on the smallest subgroup cells is replaced by the paragraph "Small class counts" in `README.md` section 9, section 3 of this file and the description of the archive records. |
+| S2 | The release notes and `ASSETS_CHECKLIST.md` state that `sha256sums.txt` lists 36 files, of which four are among the six Release assets. |
+| S3 | "five subgroup axes" reads "five subgroup slices" in the release notes. |
+| S4 | The scan scripts contain the venue names they search for; they stay in the working folder and are not in the repository or the assets. |
+| S5 | `THIRD_PARTY.md` states, for each package, the file of the installed package from which the licence was read. |
+| S6 | The count "50 passed" in the pull-request description is that of the 06/12 handoff (`tempo_fix/tests`); it is updated when stage B runs the tests. |
+| S7 | The next delivery of this file is taken from the head of the branch. |
+| S8 | The full citation of the source-data paper, with the proceedings name, is in `README.md` section 9 and in the description of the archive records. |
+
+Venue scan: the only line that matches the venue pattern in the tree is the full citation of the source-data paper in `README.md` (section 9), an exception the author accepted; any other match is a defect.
+
+Not in the repository or the records: the code that generated the charts and tables of the report, and the writer-side scripts of the labelled analyses.
