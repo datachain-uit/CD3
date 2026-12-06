@@ -90,3 +90,23 @@ New commits only; nothing is rewritten, `main` is unchanged, the branch is not m
 At the request of the code team, the two clean-up commits of section 8 were applied to `main` as new commits (`97ab16e`, `8f47518`; the same 232 files removed, the same placeholder in `phaseB_orch.py`). Sections 7 and 8 say that `main` is unchanged: that was true when they were written. `main` was not merged with `release-prep`, was not tagged and its history is not rewritten, so the removed files and host addresses remain readable in older commits.
 
 On the tree of `main` after the commits: absolute drive paths 14 files (41 before), home directories 0, local user name 0, host addresses 0, venue scan 0 lines.
+
+## 10. Update of 06/12/2026: licences, citation and release preparation (stage A)
+
+Decisions of the author of 06/12/2026, as recorded here:
+
+| Item | Decision |
+|---|---|
+| Licence of the code | Apache-2.0 (`LICENSE`, `NOTICE`) |
+| Source data terms | the licence of the source-data repository: GPL-3.0 (verified on its GitHub page) |
+| Licence of the released tables | the terms of the source data: GPL-3.0 (`DATA-LICENSE.md`, `licenses/GPL-3.0.txt`) |
+| Merge of pull request 1 | ordinary merge commit (no squash, no rebase) |
+| Release assets | option 1 of `RELEASE_ASSETS_PLAN.md` |
+| Persistent identifier | needed; created on Zenodo in the author's account |
+| Tag | December 2026; the author gives the date and the name |
+
+Files added in stage A: `LICENSE`, `NOTICE`, `DATA-LICENSE.md`, `licenses/GPL-3.0.txt`, `THIRD_PARTY.md`, `CITATION.cff` and the section "Data and code availability" of `README.md`. `.gitattributes` keeps the bytes of `LICENSE` and `licenses/` as delivered.
+
+Open points, left blank on purpose: the copyright line of `NOTICE`, the title, the author list and ORCIDs and the version of `CITATION.cff`, the SPDX identifier `GPL-3.0-only` of the tables, the name and date of the tag, and whether the results of the phase C runs and further packages go into the Release. Nothing is merged, tagged or released; no record is published.
+
+The text files of the planned assets were scanned for storage identifiers and links, machine paths, e-mail addresses, the user name and venue names. `meta_release_manifest.json` holds 101 absolute machine paths in the `path` field of its `inputs_sha256` entries; the sha256 of each input is a separate field. For the release, those paths are replaced by `<local-root>/...`, which changes the sha256 of the manifest and of `sha256sums.txt` (the sha256 of both parquet tables is unchanged); the values in section "Release assets" of `RELEASE_ASSETS_PLAN.md` are those of the files as accepted.

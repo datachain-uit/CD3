@@ -212,3 +212,25 @@ git status
 
 Review `git status` before every commit, especially after downloads or report
 exports.
+
+## 9. Data and code availability
+
+**Source data.** The experiments use the MOOCCubeX dataset (Knowledge Engineering Group, Tsinghua University):
+Yu, J., Wang, Y., Zhong, Q., Luo, G., Mao, Y., Sun, K., Feng, W., Xu, W., Cao, S., Zeng, K., et al. (2021).
+*MOOCCubeX: A Large Knowledge-centered Repository for Adaptive Learning in MOOCs*. Pages 4643-4652. DOI 10.1145/3459637.3482010.
+The data are obtained from the repository of the dataset, https://github.com/THU-KEG/MOOCCubeX, which is released under GPL-3.0.
+**The raw data and every table at the level of individual learners are not released again by this work**; readers obtain them from the source.
+
+**Released tables.** The data release `CQ_LO_full_F1F2F3_seeds42_43_44_5subgroups_r2` holds aggregated results of the model runs: metrics per run, phase and subgroup slice,
+and the experiment configuration of each row. It holds no user, enrollment, course, offering, teacher or school identifier (see `release_review.md`, section 3).
+The smallest subgroup cells hold a few learners; they are marked by `small_subgroup_flag`, and the number of evaluated samples of each cell is published.
+The files are `meta_dataset_seed_level.parquet`, `meta_dataset_seed_agg.parquet`, `meta_column_dictionary.csv`, `meta_release_manifest.json`, `sha256sums.txt`
+and the quality-check table `qa_outcomes_release_r2_v5.csv`. They are attached to the release of the tagged version and are not stored in the git history.
+
+**Licences.** The code is licensed under the Apache License, Version 2.0 (`LICENSE`, `NOTICE`). The released tables follow the terms of the source data and are
+released under GPL-3.0 (`DATA-LICENSE.md`, full text in `licenses/GPL-3.0.txt`). Third-party components used by the code and their licences are listed in `THIRD_PARTY.md`.
+
+**Checking the files.** `sha256sums.txt` lists the sha256 of each file of the release. `handoff_2026-12-06_tree_sha256.txt` and `handoff_2026-11-26_tree_sha256.txt` list the sha256 of the delivered packages
+in this repository; `python run_negative_control_r2.py check` compares the tree with them (see `meta_analysis/README.md`).
+
+**Citation.** See `CITATION.cff`. A persistent identifier of the release will be added here when it exists.
