@@ -11,14 +11,13 @@ The released tables are therefore released under the same licence:
 
 ## Files covered
 
-The data archive record holds the following content; the six files marked (R) are also attached to the Release of the tagged version.
+The data archive record holds eight files; the folders under `results/` hold 609 files.
 
 | Content | Files |
 |---|---|
-| Release tables (R) | `meta_dataset_seed_level.parquet` (73,440 rows), `meta_dataset_seed_agg.parquet` (24,480 rows) |
-| Release documents (R) | `meta_column_dictionary.csv`, `meta_release_manifest.json`, `sha256sums.txt`, `qa_outcomes_release_r2_v5.csv` |
-| Files of the release folder not attached to the Release | `RUN_LOG.md` and the folder `seed_level_parts/` (30 parts of the seed-level table and `parts_manifest.json`) |
-| Results of the ten runs of the meta-level analysis, the negative-control re-runs, the per-class and slice tables of three seeds, the static-layout table, the tables of correlation with the label by phase, and the analysis tables of the study | folders under `results/` of the data record |
+| Documents | `README_DATA.md`, `DATA-LICENSE.md`, `GPL-3.0.txt`, `SHA256SUMS_RECORD.txt`, `CHANGES_FROM_ACCEPTED.json` |
+| Meta-dataset, one archive per task | `meta_dataset_r2_CQ.zip`, `meta_dataset_r2_LO.zip`: the rows of one task of `meta_dataset_seed_level.parquet` (36,720 rows) and `meta_dataset_seed_agg.parquet` (12,240 rows), the fifteen part files of the seed-level table, the column dictionary, the release manifest, the quality-check table and two tables of per-column statistics |
+| Analysis tables | `results_r2.zip`: the folder `results/` with the two complete meta-dataset tables (73,440 and 24,480 rows), the column dictionary, the manifest, `sha256sums.txt`, `RUN_LOG.md`, the 30 parts of the seed-level table, the results of the ten runs of the meta-level analysis, the negative-control re-runs, the per-class and slice tables of three seeds, the static-layout tables, the tables of correlation with the label by phase and the quality-check table; no script |
 
 ## Small class counts
 
