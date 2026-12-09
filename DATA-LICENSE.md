@@ -27,3 +27,5 @@ The data archive record holds eight files; the folders under `results/` hold 609
 
 This licence applies to the files of the data archive record only. It does not apply to the code of this repository, which is licensed under the Apache License,
 Version 2.0 (`LICENSE`). The raw source data and every table at the level of individual learners are not part of the release.
+
+The three course-level tables that the processing and label scripts read (`course.csv`, `course_limit.csv` and `course_ScoreStruct.csv`) were prepared by the research team in an earlier study (TEMPO-DQ) and are reused. They are not redistributed with this repository or with the data record.
