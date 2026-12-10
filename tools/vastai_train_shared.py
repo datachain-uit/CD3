@@ -113,7 +113,7 @@ def parse() -> argparse.Namespace:
                         help="Linear per-update warm-up duration. Must be pre-registered for primary runs.")
     parser.add_argument("--gradient-clip-norm", type=float, default=None,
                         help="Optional global gradient-norm cap. Must be pre-registered for primary runs.")
-    parser.add_argument("--run-purpose", choices=("PRIMARY_GRID", "STABILITY_PILOT_D23", "EXPLORATORY_STATIC_ABLATION"),
+    parser.add_argument("--run-purpose", choices=("PRIMARY_GRID", "STABILITY_PILOT_D23", "EXPLORATORY_STATIC_ABLATION", "R4_REGIME_CONTROL", "R4_CODE_PATH_CHECK"),
                         default="PRIMARY_GRID", help="Explicitly separates diagnostics from a primary grid.")
     parser.add_argument("--prediction-salt", default=os.environ.get("TEMPO_PREDICTION_SALT", ""))
     parser.add_argument("--static-ablation", choices=("none", "no_static", "gender_duration"), default="none",
@@ -128,6 +128,14 @@ def parse() -> argparse.Namespace:
     parser.add_argument("--allow-gpu-mismatch", action="store_true",
                         help="Run on a different GPU anyway; the manifest records it and the cell is not "
                              "comparable with L4 cells for time/energy facts.")
+    # R4 (2026-12-10): feature-regime control runs. A regime drops whole dynamic bases (their four phase variants and their
+    # missing-value masks); the static block and the modality masks stay as in the primary run of the same model and seed.
+    parser.add_argument("--feature-regime", default=None, help="name of the R4 regime (default: the primary regime of the task)")
+    parser.add_argument("--regime-drop-bases", default="", help="comma-separated dynamic bases removed from the layout")
+    parser.add_argument("--regime-definition-source", choices=("LOCKED_DICTIONARY", "LOCKED_REGISTRY", "DEFINED_2026_12_10", "PRIMARY"), default="PRIMARY")
+    parser.add_argument("--regime-defined-on", default=None)
+    parser.add_argument("--expect-dynamic-bases", type=int, default=None, help="stop unless the layout has exactly this many dynamic bases")
+    parser.add_argument("--expect-static-columns", type=int, default=None, help="stop unless the layout has exactly this many static columns")
     parser.add_argument("--energy-sampling-interval-seconds", type=float, default=1.0,
                         help="NVML GPU-power sampling period for an energy estimate; <=0 disables sampling.")
     return parser.parse_args()
@@ -246,6 +254,20 @@ def main() -> None:
         if nonnumeric:
             raise ValueError(f"Historical layout columns are not numeric: {nonnumeric}")
         layout = replace(layout, static_columns=static, mask_static_columns=masks)
+    drop = tuple(x for x in args.regime_drop_bases.split(",") if x)
+    if drop:
+        absent = sorted(set(drop).difference(layout.dynamic_bases))
+        if absent:
+            raise ValueError(f"regime drops bases that are not in the layout: {absent}")
+        masks_dropped = {f"missing__{base}_{phase}" for base in drop for phase in ("P1", "P2", "P3", "P4")}
+        layout = replace(layout, dynamic_bases=tuple(x for x in layout.dynamic_bases if x not in drop),
+                         mask_dynamic_columns=tuple(x for x in layout.mask_dynamic_columns if x not in masks_dropped))
+        if any(x in masks_dropped for x in layout.mask_dynamic_columns):
+            raise ValueError("a mask of a dropped base is still in the layout")
+    if args.expect_dynamic_bases is not None and len(layout.dynamic_bases) != args.expect_dynamic_bases:
+        raise ValueError(f"layout has {len(layout.dynamic_bases)} dynamic bases, expected {args.expect_dynamic_bases}")
+    if args.expect_static_columns is not None and len(layout.static_columns) != args.expect_static_columns:
+        raise ValueError(f"layout has {len(layout.static_columns)} static columns, expected {args.expect_static_columns}")
     model_seed = role_seed(args.seed, "model", task=args.task, window=args.window,
                            pipeline=args.pipeline_id, model=args.model_name)
     loader_seed = role_seed(args.seed, "dataloader", task=args.task, window=args.window,
@@ -302,6 +324,9 @@ def main() -> None:
         "feature_layout_sha256": feature_layout_sha256,
         "run_purpose": "EXPLORATORY_STATIC_ABLATION" if args.static_ablation != 'none' else args.run_purpose,
         "runner_git_commit": detect_runner_git_commit(SCRIPT_PATH),
+        "feature_regime": args.feature_regime, "regime_definition_source": args.regime_definition_source,
+        "regime_defined_on": args.regime_defined_on, "regime_dropped_bases": list(drop),
+        "layout_n_dynamic_bases": len(layout.dynamic_bases), "layout_n_static_columns": len(layout.static_columns),
         "task": args.task, "window_id": args.window, "pipeline_id": args.pipeline_id,
         "parent_pipeline": parent, "model_name": args.model_name, "architecture": architecture,
         "model_revision": ARCHITECTURE_METADATA[architecture]["model_revision"],
