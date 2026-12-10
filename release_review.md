@@ -133,3 +133,11 @@ Handling of the points of check 52:
 Venue scan: the only line that matches the venue pattern in the tree is the full citation of the source-data paper in `README.md` (section 9), an exception the author accepted; any other match is a defect.
 
 Not in the repository or the records: the code that generated the charts and tables of the report, and the writer-side scripts of the labelled analyses.
+
+## 12. Update after check 53: archives per task, data record layout, staging check
+
+Decisions of the author recorded here: the meta-dataset is released as two archives, `meta_dataset_r2_CQ.zip` and `meta_dataset_r2_LO.zip` (rows of one task of the two accepted tables, selected by the column `task`; no value recomputed), which replace the six loose Release assets; the data record holds eight files (five documents, `results_r2.zip`, the two archives) under one DOI; the scripts of two delivered packages live in this repository (`tools/delivery_20261126/static_layout_radius_b34/`, `tools/delivery_20261206/c2_catalog_coverage_label_linkage/export_c2.py`), not in the data record; affiliations of the creator and three keywords are added to the record metadata; the files of both records are checked on a draft Release of this repository before they go to the archive service.
+
+The split is built and checked by `tools/delivery_20261208/split_meta_dataset_by_task/` (checks V1 to V7: row and column counts, names and types, cell-by-cell equality of the concatenated parts with the accepted tables, bitwise for floats, the 30 part files, the copied files, the statistics files of the writing side). Scans of the record, of the content of the two archives and of this tree: zero matches except the full citation of the source-data paper.
+
+`THIRD_PARTY.md` describes the translation step of the comment-sentiment file as machine translation without naming a tool (point C7): the tool could not be established from any archived record.
