@@ -58,7 +58,7 @@ Container images of the Modal jobs and the environment of record also use the pa
 | MOMENT-1-base weights, `AutonLab/MOMENT-1-base` | revision `b0ae575` | MIT | model card at the pinned revision |
 | MOMENT library (`momentfm`), installed from `moment-timeseries-foundation-model/moment` | commit `38f7310a…` | MIT (Copyright 2024 Auton Lab, Carnegie Mellon University) | `LICENSE` file at the pinned commit |
 | `mantis-tsfm` library | version 1.1.0 | Apache-2.0 | PyPI metadata of the version |
-| Sentiment model `cardiffnlp/twitter-roberta-base-sentiment` (scored the comments; see the paragraph below) | revision not recorded; the model has had no commit since 2023-01-20 (head `daefdd1f…`) | **not stated**: the model card has no licence field, its text has no licence statement and the repository has no licence file | model card, metadata and file list read on 2026-12-06 at `https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment` |
+| Sentiment model `cardiffnlp/twitter-roberta-base-sentiment-latest` (scored the comments; see the paragraph below) | exact revision not recorded | **CC-BY-4.0** (model card, accessed 2026-12-10; historical revision not established) | original processing notebook; model card `https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest` |
 
 The weights are downloaded by the jobs from the model hub; they are not stored here.
 
