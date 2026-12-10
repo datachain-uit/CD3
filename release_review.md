@@ -140,4 +140,3 @@ Decisions of the author recorded here: the meta-dataset is released as two archi
 
 The split is built and checked by `tools/delivery_20261208/split_meta_dataset_by_task/` (checks V1 to V7: row and column counts, names and types, cell-by-cell equality of the concatenated parts with the accepted tables, bitwise for floats, the 30 part files, the copied files, the statistics files of the writing side). Scans of the record, of the content of the two archives and of this tree: zero matches except the full citation of the source-data paper.
 
-`THIRD_PARTY.md` describes the translation step of the comment-sentiment file as machine translation without naming a tool (point C7): the tool could not be established from any archived record.
