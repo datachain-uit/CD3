@@ -212,3 +212,32 @@ git status
 
 Review `git status` before every commit, especially after downloads or report
 exports.
+
+## 9. Data and code availability
+
+**Source data.** The experiments use the MOOCCubeX dataset (Knowledge Engineering Group, Tsinghua University):
+
+> Jifan Yu, Yuquan Wang, Qingyang Zhong, Gan Luo, Yiming Mao, Kai Sun, Wenzheng Feng, Wei Xu, Shulin Cao, Kaisheng Zeng, Zijun Yao, Lei Hou, Yankai Lin, Peng Li, Jie Zhou, Bin Xu, Juanzi Li, Jie Tang, and Maosong Sun. 2021. MOOCCubeX: A Large Knowledge-centered Repository for Adaptive Learning in MOOCs. In Proceedings of the 30th ACM International Conference on Information & Knowledge Management (CIKM '21), pages 4643–4652. https://doi.org/10.1145/3459637.3482010
+
+The data are obtained from the repository of the dataset, https://github.com/THU-KEG/MOOCCubeX, which is released under GPL-3.0.
+**The raw data and every table at the level of individual learners are not released again by this work**; readers obtain them from the source.
+
+**Archive records.** The work is archived in two linked records: a code record (the source code of the tagged version) and a data record (the data release and the analysis tables). Their DOIs will be added here when they exist.
+
+**Released tables.** The data release `CQ_LO_full_F1F2F3_seeds42_43_44_5subgroups_r2` holds aggregated results of the model runs: metrics per run, phase and subgroup slice,
+and the experiment configuration of each row. It holds no user, enrollment, course, offering, teacher or school identifier (see `release_review.md`, section 3).
+The number of evaluated samples of each cell is published.
+
+**Small class counts.** The public tables are the accepted tables without any masking. In `meta_dataset_seed_level.parquet`, 15,300 of the 73,440 rows have at least one class with one to nine evaluated samples (class 1 in 6,426 rows, class 2 in 10,710 rows, class 0 in none). These rows belong to subgroup slices and to validation slices; no row of the whole test slice is concerned. In these rows the per-class metrics of the small class (recall, precision, F1 and the other `c{k}_*` columns) rest on fewer than ten samples and should not be read on their own. Every row has at least 8,615 evaluated samples in total. The column `small_subgroup_flag` is true in the 11,628 rows in which a class has fewer than five evaluated samples.
+
+The meta-dataset is one set with two parts, one for early course-quality prediction (CQ) and one for early learning-outcome prediction (LO). It is provided as two archives, `meta_dataset_r2_CQ.zip` and `meta_dataset_r2_LO.zip`, which are the assets attached to the release of the tagged version (they are not stored in the git history). Each archive holds the rows of one task of the two tables (`meta_dataset_seed_level.parquet`, 36,720 rows per task; `meta_dataset_seed_agg.parquet`, 12,240 rows per task), the fifteen part files of the seed-level table of the task, the column dictionary, the release manifest, the quality-check table `qa_outcomes_release_r2_v5.csv` and two tables of per-column statistics, with its own `README.md`, `PART_MANIFEST.json` and `SHA256SUMS.txt`. The data record also holds `results_r2.zip`, the analysis tables, with the two complete tables (73,440 and 24,480 rows).
+
+`sha256sums.txt` of the release folder (inside `results_r2.zip`) lists 36 files: the two complete tables, the dictionary, the manifest, `RUN_LOG.md` and the 31 files of `seed_level_parts/`; it does not list the archives or the quality-check table. The checksums of the archives are in `SHA256SUMS_RECORD.txt` of the data record.
+
+**Licences.** The code is licensed under the Apache License, Version 2.0 (`LICENSE`, `NOTICE`). The released tables follow the terms of the source data and are
+released under `GPL-3.0-only` (`DATA-LICENSE.md`, full text in `licenses/GPL-3.0.txt`). Third-party components used by the code and their licences are listed in `THIRD_PARTY.md`.
+
+**Checking the files.** `sha256sums.txt` lists the sha256 of each file of the release. `handoff_2026-12-06_tree_sha256.txt` and `handoff_2026-11-26_tree_sha256.txt` list the sha256 of the delivered packages
+in this repository; `python run_negative_control_r2.py check` compares the tree with them (see `meta_analysis/README.md`).
+
+**Citation.** See `CITATION.cff`. A persistent identifier of the release will be added here when it exists.

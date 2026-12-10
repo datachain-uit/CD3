@@ -1,0 +1,23 @@
+answered_2026-12-05:
+  Q-58: (a) (decision 69 decided_2026-12-05b)
+  Q-59: (a) (decision 70 decided_2026-12-05b)
+  Q-60: (a) (decision 71 decided_2026-12-05b)
+  Q-61: (a) with the answers D4 to D10 (decision 72 decided_2026-12-05b)
+Q-62:
+  decision: 71
+  summary: 'publication of the repository, points left with the author: licences of
+    the code and of the data; confirmation of the terms of the source dataset, including
+    the publication of the counts of small subgroups; approval of the Release assets
+    (option 1 of the plan of the code team); way of merging release-prep into main
+    (ordinary merge or squash merge); date of the tag; optional persistent identifier'
+for_the_author_2026-12-05b:
+- forward the second issue of the request and the handoff of tempo_fix to the code
+  team
+- answer Q-62 before the tag
+- read Method v0.6 and Online Resource 1 v0.4 when they are delivered
+still_open:
+- Q-20
+- Q-22
+- Q-23
+- Q-24
+- Q-62
