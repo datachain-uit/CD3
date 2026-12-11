@@ -132,6 +132,9 @@ def parse() -> argparse.Namespace:
     # missing-value masks); the static block and the modality masks stay as in the primary run of the same model and seed.
     parser.add_argument("--feature-regime", default=None, help="name of the R4 regime (default: the primary regime of the task)")
     parser.add_argument("--regime-drop-bases", default="", help="comma-separated dynamic bases removed from the layout")
+    # CQ_ONLY_LABEL_PROXIES (2026-12-10 supplementary guidance, A.2): keep only the listed dynamic bases and static columns.
+    parser.add_argument("--regime-keep-bases", default="", help="comma-separated dynamic bases kept (all others removed)")
+    parser.add_argument("--regime-keep-static", default="", help="comma-separated static columns kept (all others removed)")
     parser.add_argument("--regime-definition-source", choices=("LOCKED_DICTIONARY", "LOCKED_REGISTRY", "DEFINED_2026_12_10", "PRIMARY"), default="PRIMARY")
     parser.add_argument("--regime-defined-on", default=None)
     parser.add_argument("--expect-dynamic-bases", type=int, default=None, help="stop unless the layout has exactly this many dynamic bases")
@@ -264,6 +267,25 @@ def main() -> None:
                          mask_dynamic_columns=tuple(x for x in layout.mask_dynamic_columns if x not in masks_dropped))
         if any(x in masks_dropped for x in layout.mask_dynamic_columns):
             raise ValueError("a mask of a dropped base is still in the layout")
+    keep = tuple(x for x in args.regime_keep_bases.split(",") if x)
+    keep_static = tuple(x for x in args.regime_keep_static.split(",") if x)
+    if (keep or keep_static) and drop:
+        raise ValueError("--regime-keep-* and --regime-drop-bases are exclusive")
+    if keep:
+        absent = sorted(set(keep).difference(layout.dynamic_bases))
+        if absent:
+            raise ValueError(f"regime keeps bases that are not in the layout: {absent}")
+        drop = tuple(x for x in layout.dynamic_bases if x not in keep)
+        masks_kept = {f"missing__{base}_{phase}" for base in keep for phase in ("P1", "P2", "P3", "P4")}
+        layout = replace(layout, dynamic_bases=tuple(x for x in layout.dynamic_bases if x in keep),
+                         mask_dynamic_columns=tuple(x for x in layout.mask_dynamic_columns if x in masks_kept))
+    if keep_static:
+        absent = sorted(set(keep_static).difference(layout.static_columns))
+        if absent:
+            raise ValueError(f"regime keeps static columns that are not in the layout: {absent}")
+        layout = replace(layout, static_columns=tuple(x for x in layout.static_columns if x in keep_static),
+                         mask_static_columns=tuple(x for x in layout.mask_static_columns
+                                                   if x.removeprefix("missing__") in keep_static))
     if args.expect_dynamic_bases is not None and len(layout.dynamic_bases) != args.expect_dynamic_bases:
         raise ValueError(f"layout has {len(layout.dynamic_bases)} dynamic bases, expected {args.expect_dynamic_bases}")
     if args.expect_static_columns is not None and len(layout.static_columns) != args.expect_static_columns:
@@ -326,6 +348,7 @@ def main() -> None:
         "runner_git_commit": detect_runner_git_commit(SCRIPT_PATH),
         "feature_regime": args.feature_regime, "regime_definition_source": args.regime_definition_source,
         "regime_defined_on": args.regime_defined_on, "regime_dropped_bases": list(drop),
+        "regime_kept_bases": list(keep), "regime_kept_static_columns": list(keep_static),
         "layout_n_dynamic_bases": len(layout.dynamic_bases), "layout_n_static_columns": len(layout.static_columns),
         "task": args.task, "window_id": args.window, "pipeline_id": args.pipeline_id,
         "parent_pipeline": parent, "model_name": args.model_name, "architecture": architecture,

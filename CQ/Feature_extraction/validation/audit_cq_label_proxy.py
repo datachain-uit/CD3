@@ -14,6 +14,9 @@ import re
 from pyspark.sql import SparkSession, Window, functions as F
 
 
+# 2026-12-10 (R4): CQ_REDUCED_DIRECT is planned, not run. The main-grid S1 input drops its 19 label-proxy columns, so it
+# cannot be run from that input; no run uses this name. The R4 control run CQ_ONLY_LABEL_PROXIES (defined 2026-12-10) uses the
+# 35 dictionary columns of CQ_REDUCED_DIRECT plus video_/problem_/problem_score_catalog_coverage. The locked dictionary is unchanged.
 REGIMES = ("CQ_RAW_EARLY", "CQ_REDUCED_DIRECT", "CQ_EARLY_COMPONENT")
 KEY_OR_CONTEXT = {
     "enrollment_id", "offering_id", "user_id", "course_id", "teacher_id", "school_id",
