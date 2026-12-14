@@ -16,7 +16,7 @@ KEEP = {'tr_n_enrollments', 'ev_n_enrollments', 'tr_imbalance_ratio', 'tr_minori
         'days_train_end_to_test_start', 'train_history_span_days', 'tr_incomplete_history_ratio', 'task', 'feature_regime', 'window_id', 'phase_id', 'cohort', 'eval_split', 'subgroup_axis', 'subgroup_value'}
 BLANK = [c for c in STATE.columns if not c.endswith('_reason') and c not in KEEP]
 CODE = 'R4_REGIME_STATE_NOT_RECOMPUTED'
-G3CODE = 'R4_REGIME_STATE_GROUP3_PENDING_AUTHOR_DEFINITION'
+G3CODE = 'R4_REGIME_STATE_GROUP3_DEPENDS_ON_DROPPED_BASE'   # event-count columns whose source counts (segment/problem/comment) are bases the regime drops
 NOBINCODE = 'R4_REGIME_STATE_NO_FROZEN_BIN_SCHEME'
 KEYS = ['task', 'window_id', 'pipeline_id', 'model_name', 'seed', 'eval_split', 'phase_id', 'subgroup_axis', 'subgroup_value']
 r3 = {n: pd.read_parquet(R3 / f'{n}.parquet') for n in ('meta_dataset_seed_level', 'meta_dataset_seed_agg')}
@@ -56,12 +56,12 @@ for REG in sys.argv[1:]:
             except (TypeError, ValueError): pass
         blank = [c for c in BLANK if c in new.columns]
         filled, group3, nobin = [], [], []
-        PROF = ROOT / 'work/r4_s0/pack/profiles' / f's0_profile_{REG}.parquet'
+        PROF = ROOT / 'work/r4_s0/pack/profiles_group3' / f's0_profile_{REG}.parquet'
         if PROF.exists():   # state features recomputed for the regime (tools/r4_s0_regime.py, parity-gated on the primary regime): fill them, keep the rest blank
             prof = pd.read_parquet(PROF); pk = [k for k in ('window_id', 'phase_id', 'eval_split', 'subgroup_axis', 'subgroup_value') if k in new.columns and k in prof.columns]
             filled = [c for c in blank if c in prof.columns and prof[c].notna().any()]
             G3 = ('tr_zero_activity_ratio', 'tr_mean_events_per_enrollment', 'ev_mean_observed_length', 'ev_mean_observed_fraction')
-            group3 = [c for c in blank if c in G3]; nobin = [c for c in blank if c in prof.columns and prof[c].isna().all() and not c.endswith('_reason') and c not in G3]
+            group3 = [c for c in blank if c in G3 and c in prof.columns and prof[c].isna().all()]; nobin = [c for c in blank if c in prof.columns and prof[c].isna().all() and not c.endswith('_reason') and c not in G3]
             cols = filled + [c + '_reason' for c in filled if c + '_reason' in prof.columns and c + '_reason' in new.columns]
             mg = new[pk].merge(prof[pk + cols].drop_duplicates(pk), on=pk, how='left'); assert len(mg) == len(new)
             for c in cols:
