@@ -35,13 +35,14 @@ ap.add_argument('--salt-files', required=True, nargs='+', help='candidate predic
 ap.add_argument('--flags', default=WORK + '/phaseB/seen_flags_{task}.parquet')
 ap.add_argument('--out', required=True)
 ap.add_argument('--pipelines', nargs='*')
+ap.add_argument('--regime', default=None, help='feature_regime written to the rows (default: the primary regime of the task; R4 passes its regime name)')
 args = ap.parse_args()
 
 TASK = args.task
 CLASSES = {'CQ': ('warning', 'average', 'good'), 'LO': ('I/D', 'G', 'E')}[TASK]
 LABEL_COL = {'CQ': 'CQ_label_final', 'LO': 'LO_performance_label_3'}[TASK]
 VIEW = {'CQ': 'CQ/phase_views_v2_2', 'LO': 'LO/phase_views_v3_1_scored_signal_excluded'}[TASK]
-REGIME = {'CQ': 'CQ_RAW_EARLY', 'LO': 'LO_FULL_EARLY'}[TASK]
+REGIME = args.regime or {'CQ': 'CQ_RAW_EARLY', 'LO': 'LO_FULL_EARLY'}[TASK]
 COPY_COLS = ['parent_pipeline', 's_eff', 's_leak', 's_leak_probe_auc', 's_eff_definition_version', 's_eff_train_source', 's_eff_observed_rate', 's_eff_availability_rate', 's_leak_probe_fit_once',
              'probe_seed', 's_leak_source', 'probe_fit_scope', 'probe_fit_rows', 's_leak_probe_n_eval', 'probe_score_scope', 'probe_fit_rows_source', 'model_tier', 'variant_role', 'run_purpose']
 REPORT_ONLY = {'log_loss', 'pr_auc_macro', 'top_label_ece_15', 'multiclass_nll', 'cross_entropy', 'multiclass_brier'}   # metrics whose accepted values come from an older implementation (probability clip 1e-7; older average-precision): difference reported, not an error
