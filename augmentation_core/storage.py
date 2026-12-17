@@ -10,6 +10,7 @@ BALANCE_PIPELINES = {
     "V6": ("V5", "CDSMOTE"), "V7": ("V5", "SASMOTE"), "V8": ("V5", "RADIUS_SMOTE"),
     "V10": ("V9", "CDSMOTE"), "V11": ("V9", "SASMOTE"), "V12": ("V9", "RADIUS_SMOTE"),
     "V14": ("V13", "CDSMOTE"), "V15": ("V13", "SASMOTE"), "V16": ("V13", "RADIUS_SMOTE"),
+    "V17": ("V1", "KSGAN_FLAT"),
 }
 
 
