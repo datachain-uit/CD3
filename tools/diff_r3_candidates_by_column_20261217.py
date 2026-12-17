@@ -20,14 +20,15 @@ for name in ('meta_dataset_seed_level', 'meta_dataset_seed_agg'):
     assert not a.duplicated(key).any() and not b.duplicated(key).any()
     m = a.merge(b, on=key, how='outer', suffixes=('_o','_n'), indicator=True)
     assert (m._merge == 'both').all(), m._merge.value_counts().to_dict()
-    scope = (m.task == 'CQ') & (m.window_id == 'W2') & (m.model_name.str.upper().str.contains('MANTIS'))
+    cell_all_seeds = (m.task == 'CQ') & (m.window_id == 'W2') & (m.model_name.str.upper().str.contains('MANTIS'))
+    scope = cell_all_seeds & (m.seed == 42) if 'seed' in m.columns else cell_all_seeds  # the re-run set: (CQ, W2, MantisV2, seed 42); the aggregate table has no seed
     for c in [c for c in a.columns if c not in key]:
         if c + '_o' not in m or c + '_n' not in m: continue
         d = ~same(m[c+'_o'], m[c+'_n'])
         if d.any():
             both = pd.to_numeric(m.loc[d, c+'_o'].astype(object), errors='coerce').astype(float) - pd.to_numeric(m.loc[d, c+'_n'].astype(object), errors='coerce').astype(float)
-            rows.append(dict(table=name, column=c, rows_changed=int(d.sum()), rows_changed_in_W2_Mantis=int((d & scope).sum()),
-                             rows_changed_outside=int((d & ~scope).sum()), max_abs_diff=float(both.abs().max()) if both.notna().any() else np.nan))
+            rows.append(dict(table=name, column=c, rows_changed=int(d.sum()), rows_changed_in_rerun_set=int((d & scope).sum()),
+                             rows_changed_outside_rerun_set=int((d & ~scope).sum()), rows_changed_outside_cell_all_seeds=int((d & ~cell_all_seeds).sum()), max_abs_diff=float(both.abs().max()) if both.notna().any() else np.nan))
         if name == 'meta_dataset_seed_level':
             pass
     if name == 'meta_dataset_seed_level':
@@ -35,9 +36,9 @@ for name in ('meta_dataset_seed_level', 'meta_dataset_seed_agg'):
         for c in [c for c in a.columns if c not in key and c+'_o' in m]:
             chg |= ~same(m[c+'_o'], m[c+'_n'])
         g = m[scope].assign(chg=chg[scope]).groupby(['pipeline_id','seed']).agg(rows=('chg','size'), rows_changed=('chg','sum')).reset_index()
-        g['rows_changed_outside_scope'] = int(chg[~scope].sum())
+        g['rows_changed_outside_rerun_set'] = int(chg[~scope].sum()); g['rows_changed_outside_cell_all_seeds'] = int(chg[~cell_all_seeds].sum())
         perrun = g
 pd.DataFrame(rows).sort_values(['table','rows_changed'], ascending=[True, False]).to_csv(f'{out}/diff_by_column.csv', index=False)
 perrun.to_csv(f'{out}/rows_per_run.csv', index=False)
-print(pd.DataFrame(rows).groupby('table').agg(cols=('column','size'), outside=('rows_changed_outside','sum')))
+print(pd.DataFrame(rows).groupby('table').agg(cols=('column','size'), outside=('rows_changed_outside_rerun_set','sum')))
 print(perrun[perrun.seed == 42].to_string())
