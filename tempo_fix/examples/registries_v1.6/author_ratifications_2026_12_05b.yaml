@@ -1,0 +1,39 @@
+date: '2026-12-05'
+pass: second
+source: answers of the author of 2026-12-05 to the consolidated list of 2026-12-05
+  put to the author by the writing side (working/Documents/Tong_hop_de_duyet_2026-12-05.md);
+  written into the registry on 2026-12-05
+answers:
+  D1-D3: 'approved: the rewritten paragraph of Method v0.5.2, the three passages of
+    Online Resource 1 v0.3 and the sentence of Experiments v0.1'
+  D4: 'approved: the positioning sentence for the new target journal'
+  D5: 'approved: the main research question and the four sub-questions'
+  D6: (a)
+  D7: approved
+  D8: agreed
+  D9: no pre-submission inquiry
+  D10: submission within December 2026; the date may move if the study is not complete
+  D11: 'approved: the request of 2026-12-05 for the code team, with the three additions
+    of the writing side (item C2, the provenance part of item B1, the proposed dates)'
+  D12: 'agreed: decision 69, option (a)'
+  D13: 'agreed: decision 70, option (a)'
+  D14: 'agreed: decision 71, option (a)'
+further_instructions:
+  '1': the author checked the open-access charge of the target journal and prepared
+    the ORCID identifiers of the three authors; they are in the manuscript source,
+    outside this package
+  '2': the instructions of the writing project are updated to the new target journal
+  '3': 'request for the code team: the repository is made neutral so that the submission
+    can move between journals if the first journal rejects the paper (decision 73)'
+decisions:
+  '69': 'DECIDED 2026-12-05 [Q-58]: (a)'
+  '70': 'DECIDED 2026-12-05 [Q-59]: (a)'
+  '71': 'DECIDED 2026-12-05 [Q-60]: (a); sub-items with the author as Q-62'
+  '72': 'DECIDED 2026-12-05 [Q-61]: (a) with the answers D4 to D10'
+  '73': 'DECIDED 2026-12-05: venue neutrality, instruction of the author'
+consequences:
+- the request for the code team is reissued as a second issue with the items E3, E4
+  and R1 (check 50 criteria_2026-12-05b)
+- tempo_fix is handed over again in a venue-neutral revision (2026-12-05b)
+- Method v0.6 with a problem-setting section and Online Resource 1 v0.4 are written
+  next; the Experiments outline v0.2 follows the approval of Method v0.6

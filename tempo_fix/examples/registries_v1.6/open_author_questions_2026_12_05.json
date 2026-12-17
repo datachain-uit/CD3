@@ -1,0 +1,28 @@
+{
+  "Q-61": {
+    "decision": 72,
+    "summary": "writing plan for the new target journal: page budget of 25 pages including references, Method v0.6 condensed with the detail moved to Online Resource 1, short problem-setting section in place of Foundations, reference list capped",
+    "recommendation": "(a)"
+  },
+  "answered_2026-12-05": {
+    "Q-56": "decided: option proposed by the re-check (decision 67 decided_2026-12-05)",
+    "Q-57": "closed: no ablation (decision 68 closed_2026-12-05)"
+  },
+  "for_the_author_2026-12-05": [
+    "forward Yeu_cau_doi_code_2026-12-05.docx to the code team",
+    "approve or amend the writing plan (Q-61) and the positioning sentence of section 0 of 00_contributions.md",
+    "answer Q-58, Q-59, Q-60",
+    "check the article processing charge and the waiver rules of the target journal",
+    "update the instructions of the writing project, which still name the earlier target journal"
+  ],
+  "still_open": [
+    "Q-20",
+    "Q-22",
+    "Q-23",
+    "Q-24",
+    "Q-58",
+    "Q-59",
+    "Q-60",
+    "Q-61"
+  ]
+}

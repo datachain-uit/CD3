@@ -1,0 +1,45 @@
+date: '2026-11-26'
+pass: fourth
+source: 'answer of the author of 26/11 to the summary of the third pass of round 35
+  (''Q-51: a; Q-52 to Q-55: (a) as recommended; update the records''); written into
+  the registry on 2026-11-26'
+decisions:
+  '62': RATIFIED (a) [Q-51], 2026-11-26
+  '63': RATIFIED (a) [Q-52], 2026-11-26
+  '64': RATIFIED (a) [Q-53], 2026-11-26
+  '65': RATIFIED (a) [Q-54], 2026-11-26
+  '66': RATIFIED (a) [Q-55], 2026-11-26
+answers_2026-11-26_fourth_pass:
+  Q-51: (a)
+  Q-52: (a)
+  Q-53: (a)
+  Q-54: (a)
+  Q-55: (a)
+consequences:
+- 'the request of 26/11 (third pass) is reissued as version 2 without the conditions
+  that the answers settle: option --permutations 5 (A1) and the push (C1 prime) are
+  requested; a new item E asks for the two errata files of release r2; version 1 is
+  kept as history'
+- check 49 opened for the deliveries of that request
+- 'the sensitivity of decision 64 computed by the writing side (labelled, descriptive):
+  MacroF1: the four mixed-layout CQ recurrent families 0.8028 to 0.9791, the eight
+  shared-layout families 0.8220 to 0.9928; M3 cal: 0.8418 to 1.0006 against 0.7569
+  to 1.0090; no mixed-layout family lies above the largest shared-layout value; the
+  mean signed difference of seed 42 from the mean of seeds 43 and 44 is at most 0.00121
+  (MacroF1) and 0.00083 (M3 cal) in absolute value'
+- 00_contributions.md v0.20 records how the four deviations of C1 and the reading
+  constraint of C4 are handled; C1 to C5 unchanged; 03_claims.md v1.17 section D.12
+- no change to the manuscript in this pass
+conditional_follow_ups:
+- 'decision 63: the author registers, or not, a reviewed exemption for the LO coverage
+  columns once the provenance statement shows prefix-only data, and accepts, or not,
+  the cost of the labelled ablation once the team estimates it'
+- 'decision 63: if a coverage column uses information after the phase cutoff, the
+  scope of the paper for LO returns to the author'
+not_decided:
+- Q-20
+- Q-22
+- Q-23
+- Q-24
+- licence of the code and of the data, time of the release tag, a persistent identifier
+  for the data, and docs/ of the public repository

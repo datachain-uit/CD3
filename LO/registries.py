@@ -498,6 +498,7 @@ LO_PROXY_CONTRACT = {
                             'columns': ['score_sum', 'score_mean', 'score_std', 'score_fraction_mean', 'score_fraction_std',
                                         'correct_problem_count', 'incorrect_problem_count', 'correct_ratio', 'correct_ratio_std'],
                             'regimes': {'LO_FULL_EARLY': 'included', 'LO_NO_CURRENT_GRADE': 'removed', 'LO_NO_PROGRESS': 'per PLAN §2.6'},
+                            'regimes_status_2026_12_10': {'LO_NO_PROGRESS': 'planned, not run: no column list was locked; the R4 control run uses LO_NO_VIDEO_COVERAGE (drops unique_video_count and video_catalog_coverage, the progress term of the label) instead'},
                             'note': 'attempt-level, not catalog-normalised; problem_score_catalog_coverage stays a label proxy in every '
                                     'regime; QA23 (Spearman |rho|, NMI vs final_score) is run per phase on this group and reported'},
 }

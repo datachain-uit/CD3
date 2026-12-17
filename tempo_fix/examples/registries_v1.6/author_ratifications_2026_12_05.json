@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "source": "five numbered answers of the author of 2026-12-05 to the summary of the re-check of 2026-11-30 (round 37); written into the registry on 2026-12-05",
+  "answers": {
+    "1": "the author changes the target journal; the guidelines of the new target journal are read and the positioning adjusted",
+    "2": "handling of the coverage families: agreed as proposed by the re-check (kept as inputs observed up to the cutoff, dated decision taken after the runs, inputs described as executed, per-phase linkage table published, no ablation, no re-run)",
+    "3": "the records are updated after the re-check: the review marker is removed where the figures were confirmed, the overstated passages on the label proxy are corrected, the six points of the re-check are recorded",
+    "4": "QA14: the question on the logs of the six sanity tests of October goes into the request for the code team",
+    "5": "the request of 2026-11-28 is not sent; a reduced request is issued (no ablation items; item B1 becomes the CQ layouts; administrative items kept)"
+  },
+  "decisions": {
+    "67": "DECIDED 2026-12-05 [Q-56]: option proposed by the re-check, see decided_2026-12-05",
+    "68": "CLOSED 2026-12-05 [Q-57]: no ablation"
+  },
+  "target_journal": {
+    "changed_on": "2026-12-05",
+    "name": "kept in the records of the writing side, outside this package (decision 73: the repository and this package name no publication venue)",
+    "guidelines_read_on": "2026-12-05",
+    "category": "regular paper",
+    "regular_paper_max_pages_including_references": 25,
+    "encouraged_length": "about 10,000 words; lengthy papers are rejected automatically; additional detail may go to a separate appendix",
+    "supplementary_material": "accepted with the submission",
+    "editorial_decisions": "a paper rejected at the initial decision cannot be resubmitted"
+  },
+  "consequences": [
+    "main.tex, cover letter and project notes: journal name changed; 00_contributions.md v0.22 (section 0: positioning for the new target journal, proposal waiting for the author)",
+    "the writing plan of 2026-12-05 replaces the plan of 2026-11-24 for the journal-specific parts (decision 72, Q-61)",
+    "Method v0.5.2, Online Resource 1 v0.3 and Experiments v0.1: the three sentences that stated the exclusion of the flagged columns are corrected",
+    "Yeu_cau_doi_code_2026-12-05.docx replaces the unsent request of 2026-11-28 (check 50 criteria_2026-12-05)"
+  ]
+}
